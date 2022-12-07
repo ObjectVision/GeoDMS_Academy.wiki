@@ -5,7 +5,7 @@
 -   [0: Install GeoDMS GUI and setup a
     configuration](Module_Install_GeoDMS_GUI_and_setup_a_configuration "wikilink")
 -   [1: Learning the basic concepts of
-    GeoDMS](Module_1:_Learning_the_basic_concepts_of_GeoDMS "wikilink")
+    GeoDMS](Module 1 Install GeoDMS GUI and setup a configuration "wikilink")
     -   [1a: Naming items and
         namespaces](Module_1a:_Learning_the_basic_concepts_of_GeoDMS,_naming_items_and_namespaces "wikilink")
     -   [1b: Understanding
