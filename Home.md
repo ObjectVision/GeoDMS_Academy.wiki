@@ -1,3 +1,5 @@
+![](https://www.geodms.nl/images/4/4d/Academy.png)
+
 ## introduction
 
 Welcome to the wonderful world of the *Geo Data and Model Software
