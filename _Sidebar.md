@@ -1,3 +1,5 @@
+![](https://www.geodms.nl/images/4/4d/Academy.png)
+
 ### **Modules:**
 
 -   [0: Install GeoDMS GUI and setup a
