@@ -1,5 +1,3 @@
-https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS
-
 ![](https://www.geodms.nl/images/4/4d/Academy.png)
 
 ## introduction
