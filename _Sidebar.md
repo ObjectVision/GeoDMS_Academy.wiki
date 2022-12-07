@@ -1,4 +1,4 @@
-![](https://www.geodms.nl/images/6/6e/Logo_%28235x100%29.gif)
+![](https://www.geodms.nl/images/3/3e/Logo_ov.png)
 
 ### **Modules:**
 
