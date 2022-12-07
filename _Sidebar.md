@@ -3,7 +3,7 @@
 ### **Modules:**
 
 -   [0: Install GeoDMS GUI and setup a
-    configuration](Module_0:_Install_GeoDMS_GUI_and_setup_a_configuration "wikilink")
+    configuration](Module_Install_GeoDMS_GUI_and_setup_a_configuration "wikilink")
 -   [1: Learning the basic concepts of
     GeoDMS](Module_1:_Learning_the_basic_concepts_of_GeoDMS "wikilink")
     -   [1a: Naming items and
