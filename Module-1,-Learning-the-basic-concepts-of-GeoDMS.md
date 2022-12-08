@@ -49,10 +49,13 @@ unit](/domain_unit "wikilink").
 
 examples:
 
-[`attribute`](/attribute "wikilink")`<`[`string`](/string "wikilink")`> name           (province)`
-[`attribute`](/attribute "wikilink")<nr_inh>` inhabitants    (province)`
-[`attribute`](/attribute "wikilink")<m2>`     surface        (province)`
-[`attribute`](/attribute "wikilink")<rdc>`    geometry (poly, province) // `<span style="color:#008800">` poly (short for polygon) is a `[`composition`` ``type`](/Composition "wikilink")` needed to inform the GeoDMS the coordinates need to be interpreted as a polygon.`
+`attribute<string> name           (province)`
+
+`attribute<nr_inh> inhabitants    (province)`
+
+`attribute<m2>     surface        (province)`
+`attribute<rdc>    geometry (poly, province)`
+// <span style="color:#008800"> poly (short for polygon) is a [composition type](/Composition "wikilink")` needed to inform the GeoDMS the coordinates need to be interpreted as a polygon.</span>
 
 Except from attributes, a [data item](/data_item "wikilink") can also be
 a [parameter](/parameter "wikilink"). A
