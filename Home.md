@@ -30,7 +30,7 @@ with one or more of the following characteristics:
     compare their results;
 -   discrete allocation under capacity restrictions,
     [accessibility](accessibility "wikilink") and network
-    calculations/assignments
+    calculations/assignments;
 -   being able to reproduce and understand what you calculated last
     week, and transfer your model logic to your successor.
 
