@@ -78,9 +78,9 @@ examples:
 container region
 {
    attribute&lt;string&gt; name           (province);
-   attribute&lt;nr_inh&gt inhabitants    (province);
-   attribute&lt;m2&gt     surface        (province);
-   attribute&lt;rdc&gt    geometry   (poly, province);
+   attribute&lt;nr_inh&gt; inhabitants    (province);
+   attribute&lt;m2&gt;     surface        (province);
+   [[attribute]]&lt;rdc&gt;    geometry   (poly, province);
 }</pre>
 
 
