@@ -72,7 +72,6 @@ reference in how to work with the [GeoDMS GUI](GeoDMS_GUI "wikilink").
 
 ## outline of this academy
 
-
 This [GeoDMS](GeoDMS_GUI "wikilink") Academy is structured in way that
 it enables you to accumulate the knowledge when you work through it
 front to back, or you can just dive into certain topics when you are
