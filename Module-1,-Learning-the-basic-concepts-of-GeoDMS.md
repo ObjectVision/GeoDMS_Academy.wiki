@@ -45,8 +45,12 @@ fixed order) is he domain unit and the
 columns represent attribute of that domainunit
 
 examples:
-
-`attribute<string> name           (province)`<BR>`attribute<nr_inh> inhabitants    (province)`<BR>`attribute<m2>     surface        (province)`<BR>`attribute<rdc>    geometry (poly, province) //`<sub>`poly (short for polygon) indicates coordinates need to be interpreted as a polygon.`<sub>
+<pre>
+attribute<string> name           (province);
+attribute<nr_inh> inhabitants    (province);
+attribute<m2>     surface        (province);
+attribute<rdc>    geometry (poly, province); //poly (short for polygon) indicates coordinates need to be interpreted as a polygon
+</pre>
 
 Except from attributes, a data item can also be
 a [parameter](/parameter "wikilink"). A
@@ -77,10 +81,10 @@ examples:
 <pre>unit<uint32> province: nrofrows = 12 
 container region
 {
-   attribute&lt;string&gt; name           (province);
-   attribute&lt;nr_inh&gt; inhabitants    (province);
-   attribute&lt;m2&gt;     surface        (province);
-   [[attribute]]&lt;rdc&gt;    geometry   (poly, province);
+   attribute&lt;string&gt; name             (province);
+   attribute&lt;nr_inh&gt; inhabitants      (province);
+   attribute&lt;m2&gt;     surface          (province);
+   attribute&lt;rdc&gt;    geometry   (poly, province);
 }</pre>
 
 
