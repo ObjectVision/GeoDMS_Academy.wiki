@@ -46,10 +46,10 @@ columns represent attribute of that domainunit
 
 examples:
 <pre>
-attribute<string> name           (province);
-attribute<nr_inh> inhabitants    (province);
-attribute<m2>     surface        (province);
-attribute<rdc>    geometry (poly, province); //poly (short for polygon) indicates coordinates need to be interpreted as a polygon
+attribute&lt;string&gt; name           (province);
+attribute&lt;nr_inh&gt; inhabitants    (province);
+attribute&lt;m2&gt;     surface        (province);
+attribute&lt;rdc&gt;    geometry (poly, province); //<sub>poly (short for polygon) indicates coordinates need to be interpreted as a polygon.</sub>
 </pre>
 
 Except from attributes, a data item can also be
