@@ -46,7 +46,7 @@ columns represent attribute of that domainunit
 
 examples:
 
-`attribute<string> name           (province)`<BR>`attribute<nr_inh> inhabitants    (province)`<BR>`attribute<m2>     surface        (province)`<BR>`attribute<rdc>    geometry (poly, province) // `<sub>` poly indicates coordinates need to be interpreted as a polygon.`<sub>
+`attribute<string> name           (province)`<BR>`attribute<nr_inh> inhabitants    (province)`<BR>`attribute<m2>     surface        (province)`<BR>`attribute<rdc>    geometry (poly, province) //`<sub>`poly (short for polygon) indicates coordinates need to be interpreted as a polygon.`<sub>
 
 Except from attributes, a data item can also be
 a [parameter](/parameter "wikilink"). A
