@@ -74,9 +74,11 @@ comparable to folders and files in the Windows explorer.
 
 examples:
 
-`unit<uint32> province: nrofrows = 12 `<BR>`container region `<BR>`{`<BR>   `    attribute<string> name           (province);`<BR>   ` 
+`unit<uint32> province: nrofrows = 12 `<BR>`container region `<BR>`{`<BR>   &nbsp;&nbsp;&nbsp;`    attribute<string> name           (province);`<BR>   ` 
   attribute<nr_inh> inhabitants    (province);`<BR>   ` attribute<m2>     surface        (province);`<BR>` attribute<rdc>  
      geometry   (poly, province);`<BR>`}`
+
+<pre>unit<uint32> province: nrofrows = 12</pre>
 
 [`unit`](/unit "wikilink")`<`[`uint32`](/uint32 "wikilink")`> province: nrofrows = 12`
 `{`
