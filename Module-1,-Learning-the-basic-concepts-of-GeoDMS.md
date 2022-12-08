@@ -78,7 +78,7 @@ comparable to folders and files in the Windows explorer.
 
 examples:
 
-<pre>unit&lt;uint32&gt province: nrofrows = 12 
+<pre>unit&lt;uint32&gt; province: nrofrows = 12 
 container region
 {
    attribute&lt;string&gt; name             (province);
@@ -87,7 +87,7 @@ container region
    attribute&lt;rdc&gt;    geometry   (poly, province);
 }</pre>
 
-<pre>unit&lt;uint32&gt province: nrofrows = 12 
+<pre>unit&lt;uint32&gt; province: nrofrows = 12 
 {
    attribute&lt;string&gt; name;
    attribute&lt;nr_inh&gt; inhabitants;
