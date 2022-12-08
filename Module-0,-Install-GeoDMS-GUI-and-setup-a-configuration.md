@@ -124,4 +124,4 @@ This is a common way of working with [GeoDMS](GeoDMS "wikilink")
 ------------------------------------------------------------------------
 
 [Go to **next** module: Module 1: Learning the basic concepts of
-GeoDMS](Module_1:_Learning_the_basic_concepts_of_GeoDMS "wikilink")
+GeoDMS](Module_1_Learning_the_basic_concepts_of_GeoDMS "wikilink")
