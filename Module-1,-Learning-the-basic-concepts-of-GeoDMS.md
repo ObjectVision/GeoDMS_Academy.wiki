@@ -130,7 +130,7 @@ an [expression](/expression "wikilink"). To configure an
 [expression](/expression "wikilink") for an
 [attribute](/attribute "wikilink"), use the following syntax:
 
-[`attribute`](/attribute "wikilink")`<`[`ValuesUnit`](/ValuesUnit "wikilink")`> name (`[`DomainUnit`](/DomainUnit "wikilink")`) := `[`expression`](/expression "wikilink")`;`
+<pre>attribute&lt;ValuesUnit&gt; name (DomainUnit) := _expression_;</pre>
 
 We already learned that attribute have a
 [values unit](/values_unit "wikilink"), a
