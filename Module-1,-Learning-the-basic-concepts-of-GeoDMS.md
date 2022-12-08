@@ -49,7 +49,7 @@ examples:
 attribute&lt;string&gt; name           (province);
 attribute&lt;nr_inh&gt; inhabitants    (province);
 attribute&lt;m2&gt;     surface        (province);
-attribute&lt;rdc&gt;    geometry (poly, province); //<sub>poly (short for polygon) indicates coordinates need to be interpreted as a polygon.</sub>
+attribute&lt;rdc&gt;    geometry (poly, province); //<I>poly indicates coordinates need to be interpreted as a polygon.</I>
 </pre>
 
 Except from attributes, a data item can also be
@@ -130,7 +130,7 @@ an [expression](/expression "wikilink"). To configure an
 [expression](/expression "wikilink") for an
 [attribute](/attribute "wikilink"), use the following syntax:
 
-<pre>attribute&lt;ValuesUnit&gt; name (DomainUnit) := _expression_;</pre>
+<pre>attribute&lt;ValuesUnit&gt; name (DomainUnit) := <I>expression</I>;</pre>
 
 We already learned that attribute have a
 [values unit](/values_unit "wikilink"), a
