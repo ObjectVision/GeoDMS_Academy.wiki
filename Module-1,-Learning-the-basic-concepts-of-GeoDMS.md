@@ -78,7 +78,7 @@ comparable to folders and files in the Windows explorer.
 
 examples:
 
-<pre>unit<uint32> province: nrofrows = 12 
+<pre>unit&lt;uint32&gt province: nrofrows = 12 
 container region
 {
    attribute&lt;string&gt; name             (province);
@@ -87,14 +87,13 @@ container region
    attribute&lt;rdc&gt;    geometry   (poly, province);
 }</pre>
 
-
-[`unit`](/unit "wikilink")`<`[`uint32`](/uint32 "wikilink")`> province: nrofrows = 12`
-`{`
-`    `[`attribute`](/attribute "wikilink")`<`[`string`](/string "wikilink")`> name;`
-`    `[`attribute`](/attribute "wikilink")<nr_inh>` inhabitants;`
-`    `[`attribute`](/attribute "wikilink")<m2>`     surface;`
-`    `[`attribute`](/attribute "wikilink")<rdc>`    geometry (poly);`
-`}`
+<pre>unit&lt;uint32&gt province: nrofrows = 12 
+{
+   attribute&lt;string&gt; name;
+   attribute&lt;nr_inh&gt; inhabitants;
+   attribute&lt;m2&gt;     surface;
+   attribute&lt;rdc&gt;    geometry (poly);
+}</pre>
 
 The first example uses as a generic structuring element, the
 [container](/container "wikilink"). In the second example, the
