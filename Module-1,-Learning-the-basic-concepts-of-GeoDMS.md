@@ -6,34 +6,32 @@ expressions on attributes of the same domain*
 We start with some key concepts, fundamental to understand the
 [GeoDMS](/GeoDMS "wikilink").
 
-The [GeoDMS](/GeoDMS "wikilink") structures all elements for modelling
+The GeoDMS structures all elements for modelling
 in a hierarchical structure (a tree). Therefore all items are called
 [tree items. Each tree item has a](/Tree_item "wikilink")
 [name.](/Naming_conventions "wikilink")
 
-[Tree items](/Tree_item "wikilink") can have different roles, we will
+Tree items can have different roles, we will
 discuss them in the different modules. Items that refer to data, with
 which calculations can be made, are called [data
 items](/Data_item "wikilink").
 
 ### data item
 
-Every [data item](/data_item "wikilink") item has:
+Every data item item has:
 
 -   a [domain unit](/domain_unit "wikilink"), which defines the entity
     (the table). For example, we have a data set with provinces in the
-    Netherlands. As the Netherlands has 12 provinces, the [domain
-    unit](/domain_unit "wikilink") has 12 rows, one row for each
-    province. For this [domain unit](/domain_unit "wikilink") we have
+    Netherlands. As the Netherlands has 12 provinces, the domain unit has 12 rows, one row for each
+    province. For this domain unit we have
     data about each province: for example: name, number of inhabitants,
     surface, and [geometry](/geometry "wikilink"). In the
-    [GeoDMS](/GeoDMS "wikilink"), these are different
-    [attribute](/attribute "wikilink")s for the same [domain
-    unit](/domain_unit "wikilink"): province.
+    GeoDMS, these are different
+    [attribute](/attribute "wikilink")s for the same domain unit: province.
 
-[Attributes](/Attribute "wikilink") refer to data, which can be numbers,
+attribute refer to data, which can be numbers,
 text, booleans or coordinates. To inform the
-[GeoDMS](/GeoDMS "wikilink") about the kind of data, each [data
+GeoDMS about the kind of data, each [data
 item](/data_item "wikilink") has also:
 
 -   a [values unit](/values_unit "wikilink"), which defines the [value
@@ -43,15 +41,14 @@ item](/data_item "wikilink") has also:
     semantic of the values (meter, second, euro).
 
 So, if we would see a data set as a table, the number of rows (and its
-fixed order) is he [domain unit](/domain_unit "wikilink") and the
-columns represent [attributes](/attribute "wikilink") of that [domain
-unit](/domain_unit "wikilink").
+fixed order) is he domain unit and the
+columns represent attribute of that domainunit
 
 examples:
 
-`attribute<string> name           (province)`<BR>`attribute<nr_inh> inhabitants    (province)`<BR>`attribute<m2>     surface        (province)`<BR>`attribute<rdc>    geometry (poly, province) // _poly (short for polygon) informs the GeoDMS coordinates need to be interpreted as a polygon._`
+`attribute<string> name           (province)`<BR>`attribute<nr_inh> inhabitants    (province)`<BR>`attribute<m2>     surface        (province)`<BR>`attribute<rdc>    geometry (poly, province) // poly (short for polygon) informs the GeoDMS coordinates need to be interpreted as a polygon.`
 
-Except from attributes, a [data item](/data_item "wikilink") can also be
+Except from attributes, a data item can also be
 a [parameter](/parameter "wikilink"). A
 [parameter](/parameter "wikilink") is a [data
 item](/data_item "wikilink") with a [domain
@@ -61,7 +58,7 @@ unit](/DomainUnit "wikilink") has to be configured.
 
 ### structuring items
 
-[GeoDMS](/GeoDMS "wikilink") configurations tend to have a lot of [data
+GeoDMS configurations tend to have a lot of [data
 items](/data_item "wikilink"). To structure a configuration, we use
 structuring [tree items.](/Tree_item "wikilink")
 
@@ -96,14 +93,14 @@ examples:
 
 The first example uses as a generic structuring element, the
 [container](/container "wikilink"). In the second example, the
-[unit](/unit "wikilink") is the [domain unit](/domain_unit "wikilink")
-for the [attributes](/Attribute "wikilink") but also has the similar
+[unit](/unit "wikilink") is the domain unit
+for the attribute but also has the similar
 structuring function.
 
 As the unit is the [parent item](/parent_item "wikilink") and the
-[domain unit](/domain_unit "wikilink") of all the configured attributes,
-the [GeoDMS](/GeoDMS "wikilink") derives the domain unit for these
-[attributes](/Attribute "wikilink") from the [parent
+domain unit of all the configured attributes,
+the GeoDMS derives the domain unit for these
+attribute from the [parent
 item](/parent_item "wikilink") and does not have to be configured.
 
 Some basic syntax rules:
@@ -115,7 +112,7 @@ Some basic syntax rules:
     [name](/Tree_item_name "wikilink").
 -   [Subitems](/Subitem "wikilink") are configured between { }
     characters.
--   [Tree items](/Tree_item "wikilink") end with a ; character, unless
+-   Tree items end with a ; character, unless
     they are are used as [parent item](/parent_item "wikilink")
 
 *Reading tip: for more information see the section: [configuration
@@ -131,10 +128,9 @@ an [expression](/expression "wikilink"). To configure an
 
 [`attribute`](/attribute "wikilink")`<`[`ValuesUnit`](/ValuesUnit "wikilink")`> name (`[`DomainUnit`](/DomainUnit "wikilink")`) := `[`expression`](/expression "wikilink")`;`
 
-We already learned that [attributes](/Attribute "wikilink") have a
+We already learned that attribute have a
 [values unit](/values_unit "wikilink"), a
-[name](/Tree_item_name "wikilink") and a [domain
-unit](/domain_unit "wikilink"). More [properties](/Property "wikilink")
+[name](/Tree_item_name "wikilink") and a domainunit More [properties](/Property "wikilink")
 can be configured for a [tree item](/tree_item "wikilink") after the
 colon (:).
 
@@ -187,7 +183,7 @@ section: [operators and functions](/operators_and_functions "wikilink")*
 ## try it yourself!
 
 In this exercise, you will learn to make calculations with the
-[GeoDMS](/GeoDMS "wikilink") on [attributes](/attribute "wikilink") of
+GeoDMS on attribute of
 the same [domain](/Domain_unit "wikilink"):
 
 -   Download the project
