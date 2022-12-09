@@ -70,7 +70,7 @@ In configurations %SourceDataDir% and %LocalDataDir% are
 The machine specific drives/folders for SourceDataDir and LocalDataDir,
 can be set with the Tools \> Options \> Advanced Dialog:
 
-![](ToolsOptionsAdvanced.png "ToolsOptionsAdvanced.png")
+[[images/ToolsOptionsAdvanced.png]]
 
 By default, [GeoDMS](GeoDMS "wikilink") looks for SourceData in
 C:/SourceData and LocalData in C:/LocalData. You can configure your
@@ -103,7 +103,7 @@ section, for example:
 
 `C:\Program Files\Notepad++\Notepad++.exe "%F" -n%L`
 
-![](ToolsOptionsAdvancedEditor.png "ToolsOptionsAdvancedEditor.png")
+[[images/ToolsOptionsAdvancedEditor.png]]
 
 To test this, select the item: *my_first_param* in the treeview and
 activate from the pop-up menu (right mouse click) the option: Edit
@@ -113,7 +113,7 @@ The file editor should now be opened with the cursor on the line of the
 selected item. If you installed the GeoDMS language files, your editor
 should look like this
 
-![](Academy_module0_screen2.png "Academy_module0_screen2.png")
+[[images/Academy_module0_screen2.png]]
 
 Edit the text: *Welcome in the GeoDMS world*, save the changes and
 reopen the configuration.
