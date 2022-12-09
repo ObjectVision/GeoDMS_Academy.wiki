@@ -41,7 +41,7 @@ configuration on your local machine*
 
 Your GeoDMS GUI should now look like this:
 
-![](Academy_module0_screen1.png "Academy_module0_screen1.png")
+[[images/Academy_module0_screen1.png]]
 
 ## set options
 
