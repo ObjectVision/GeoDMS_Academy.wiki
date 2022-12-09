@@ -1,6 +1,6 @@
 ## Welcome to the GeoDMS Academy
 
-[[images/logo_ov.png]]
+[[images/academy.png]]
 
 ## introduction
 
