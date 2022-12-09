@@ -1,4 +1,4 @@
-![](https://www.geodms.nl/images/4/4d/Academy.png) ![](https://www.geodms.nl/images/b/be/Install.png)
+[[images/academy.png]] [[images/install.png]]
 
 *learning objective: Install a GeoDMS version and work with a
 configuration on your local machine*
