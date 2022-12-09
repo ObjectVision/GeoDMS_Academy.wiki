@@ -41,7 +41,7 @@ configuration on your local machine*
 
 Your GeoDMS GUI should now look like this:
 
-[[images/Academy_module0_screen1.png]]
+[[images/academy.png]]
 
 ## set options
 
