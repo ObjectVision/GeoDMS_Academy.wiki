@@ -76,7 +76,7 @@ The [lookup](https://github.com/ObjectVision/GeoDMS/wiki/lookup "wikilink") func
     municipality, with a construction like:  
 
 <pre>
-attribute &lt;nr_inh&gt; nr_inhabitants (municipality) := sum(neighboorhoud/nr_inhabitants, neighboorhoud/municipality_rel);
+attribute &lt;nr_inh&gt; nr_inhabitants (municipality) := sum(district/nr_inhabitants, district/municipality_rel);
 </pre>
 
 ## try it yourself!
