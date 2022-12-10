@@ -1,5 +1,7 @@
 [[images/logo_ov.png]]
 
+[[Home]]
+
 ### **Modules:**
 
 -   [[Module 0, Install GeoDMS GUI and setup a configuration]]
