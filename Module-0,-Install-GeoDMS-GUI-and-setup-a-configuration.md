@@ -121,5 +121,5 @@ This is a common way of working with GeoDMS configuration files.
 
 ------------------------------------------------------------------------
 
-[Go to **next** module: Module 1: Learning the basic concepts of
-GeoDMS](Module_1_Learning_the_basic_concepts_of_GeoDMS "wikilink")
+[[Go to **next** module: Module 1: Learning the basic concepts of
+GeoDMS Module 1, Learning the basic concepts of GeoDMS]]
