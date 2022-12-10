@@ -1,14 +1,12 @@
 [[images/academy.png]][[images/unit.png]]
 
-*learning objective: understanding units and how to use them in the
-GeoDMS*
+*learning objective: understanding units and how to use them in the GeoDMS*
 
 ## introduction
 
 The [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") calculates with [data
-items.](https://github.com/ObjectVision/GeoDMS/wiki/data_item "wikilink") To understand the semantics of those [data
-items](https://github.com/ObjectVision/GeoDMS/wiki/data_item "wikilink"), items are structured and in order to check
-the calculation logic, units are used.
+items.](https://github.com/ObjectVision/GeoDMS/wiki/data_item "wikilink") To understand the semantics of those data
+items, items are structured and in order to check the calculation logic, units are used.
 
 A [unit](https://github.com/ObjectVision/GeoDMS/wiki/unit "wikilink") in the [GeoDMS](GeoDMS "wikilink") defines
 type, meaning and the range of the data used in the model.
