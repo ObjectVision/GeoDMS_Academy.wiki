@@ -1,5 +1,4 @@
-[[File:images/academy.png]] [[File:images/basics.png]]
-
+[[images/academy.png]] [[images/basics.png]]
 
 *learning objective: learning key concepts of the GeoDMS and work with
 expressions on attributes of the same domain*
