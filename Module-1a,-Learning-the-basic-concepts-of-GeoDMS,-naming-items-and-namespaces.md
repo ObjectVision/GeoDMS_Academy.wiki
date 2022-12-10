@@ -113,4 +113,4 @@ possible.
 
 Go to **previous** module: [[Module 1, Learning the basic concepts of GeoDMS]]
 
-Go to **next** module: [[Module 1b, Learning the basic concepts of GeoDMS, understanding]]
+Go to **next** module: [[Module 1b, Learning the basic concepts of GeoDMS, understanding units]]
