@@ -118,6 +118,7 @@ Edit the text: *Welcome in the GeoDMS world*, save the changes and
 reopen the configuration.
 
 This is a common way of working with GeoDMS configuration files.
+
 ------------------------------------------------------------------------
 
 [Go to **next** module: Module 1: Learning the basic concepts of
