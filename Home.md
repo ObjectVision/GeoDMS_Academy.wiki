@@ -31,7 +31,7 @@ with one or more of the following characteristics:
 -   parameterise calculation schemes to perform scenario analyses and
     compare their results;
 -   discrete allocation under capacity restrictions,
-    [accessibility](accessibility "wikilink") and network
+    [accessibility](https://github.com/ObjectVision/GeoDMS/wiki/accessibility "wikilink") and network
     calculations/assignments;
 -   being able to reproduce and understand what you calculated last
     week, and transfer your model logic to your successor.
