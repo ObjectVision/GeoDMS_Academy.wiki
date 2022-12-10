@@ -116,4 +116,4 @@ The result configuration shows an example for a working implementation.
 
 Go to **previous** module: [[Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces]]
 
-Go to **next** module: [[Module 1c Learning the basic concepts of GeoDMS, calculations over multiple domains]]
+Go to **next** module: [[Module 1c, Learning the basic concepts of GeoDMS, calculations over multiple domains]]
