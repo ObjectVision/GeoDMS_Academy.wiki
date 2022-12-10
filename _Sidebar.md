@@ -4,7 +4,7 @@
 
 ### **Modules:**
 
--   [[Install GeoDMS GUI and setup a configuration|Module 0, Install GeoDMS GUI and setup a configuration]]
+-   [[0, Install GeoDMS GUI and setup a configuration|Module 0, Install GeoDMS GUI and setup a configuration]]
 -   [[Module 1, Learning the basic concepts of GeoDMS]]
     -   [[Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces]]
     -   [[Module 1b, Learning the basic concepts of GeoDMS, understanding units]]
