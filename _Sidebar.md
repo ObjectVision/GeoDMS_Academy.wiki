@@ -5,10 +5,8 @@
 -   [[Module 0, Install GeoDMS GUI and setup a configuration]]
 -   [[Module 1, Learning the basic concepts of GeoDMS]]
     -   [[Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces]]
-    -   [1b: Understanding
-        units](Module_1b:_Learning_the_basic_concepts_of_GeoDMS,_understanding_units "wikilink")
-    -   [1c: Calculations over multiple
-        domains](Module_1c:_Learning_the_basic_concepts_of_GeoDMS,_calculations_over_multiple_domains "wikilink")
+    -   [[Module 1b, Learning the basic concepts of GeoDMS, understanding]]
+    -   (Module_1c:_Learning_the_basic_concepts_of_GeoDMS,_calculations_over_multiple_domains "wikilink")
     -   [1d: Classifying and visualising
         data](Module_1d:_Learning_the_basic_concepts_of_GeoDMS,_classifying_and_visualising_data "wikilink")
 -   [2: Loading and storing data
