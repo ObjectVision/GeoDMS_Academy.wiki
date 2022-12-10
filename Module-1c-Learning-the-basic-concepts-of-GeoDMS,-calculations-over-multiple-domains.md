@@ -11,7 +11,7 @@ database model this is done by joins and group by statements.
 
 In [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") configurations, usually multiple [domain
 units](https://github.com/ObjectVision/GeoDMS/wiki/Domain_unit "wikilink") occur. Explicitly configured
-[relations](https://github.com/ObjectVision/GeoDMS/wiki/Relation "wikilink") are used to make calculations over
+[relations](https://github.com/ObjectVision/GeoDMS/wiki/relation "wikilink") are used to make calculations over
 these different domain units.
 
 ## relation
