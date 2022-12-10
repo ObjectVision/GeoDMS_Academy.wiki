@@ -6,10 +6,10 @@ configuration on your local machine*
 ## install GeoDMS
 
 1.  [Download a version](GeoDms_Setups "wikilink") of the
-    [GeoDMS](GeoDMS "wikilink"), we usually advice the most recent
+    [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink"), we usually advice the most recent
     version
 2.  Install the software, see [Installation
-    Instructions](Installation_Instructions "wikilink") up to and
+    Instructions](https://github.com/ObjectVision/GeoDMS/wiki/Installation_Instructions "wikilink") up to and
     including part I.
 
 ## load configuration
@@ -26,11 +26,11 @@ configuration on your local machine*
     something like:
     "C:/ProjDir/FirstConfig/cfg/basics_my_first_geodms_project.dms". For
     a broader overview of the suggested folder structures see [Folders
-    and Placeholders](Folders_and_Placeholders "wikilink").
+    and Placeholders](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders "wikilink").
 
 ## open configuration
 
-1.  Start the installed [GeoDMS GUI.](GeoDMS_GUI "wikilink")
+1.  Start the installed [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS_GUI "wikilink")
 2.  Go to the menu option: *File \> Open Configuration File*, navigate
     to and open the *basics_my_first_geodms_project.dms* file.
 3.  Select the *my_first_param* parameter in the treeview (at the left)
@@ -45,7 +45,7 @@ Your GeoDMS GUI should now look like this:
 
 ## set options
 
-In the [GeoDMS GUI](GeoDMS_GUI "wikilink"), with the menu option: Tools
+In the GeoDMS GUI, with the menu option: Tools
 \> Options, relevant options can be set.
 
 -   Make sure the option: *Show Hidden Items* is enabled to show the
@@ -57,37 +57,36 @@ overruled.
 
 #### 1) Your machine specific drives/folders
 
-In the [GeoDMS](GeoDMS "wikilink") we often refer to a
-[SourceData](SourceDataDir "wikilink")
-[folder](Folders_and_Placeholders "wikilink") (for read-only source
-files) and a [LocalData](LocalDataDir "wikilink")
-[folder](Folders_and_Placeholders "wikilink") (for (intermediary)
-results and the [CalcCache](CalcCache "wikilink")).
+In the GeoDMS we often refer to a
+[SourceData](https://github.com/ObjectVision/GeoDMS/wiki/SourceDataDir "wikilink")
+[folder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders "wikilink") (for read-only source
+files) and a [LocalData](https://github.com/ObjectVision/GeoDMS/wiki/LocalDataDir "wikilink")
+[folder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders "wikilink") (for (intermediary)
+results and the [CalcCache](https://github.com/ObjectVision/GeoDMS/wiki/CalcCache "wikilink")).
 
-In configurations %SourceDataDir% and %LocalDataDir% are
-[placeholders](Folders_and_Placeholders "wikilink").
+In configurations %SourceDataDir% and %LocalDataDir% are Placeholders.
 
 The machine specific drives/folders for SourceDataDir and LocalDataDir,
 can be set with the Tools \> Options \> Advanced Dialog:
 
 [[images/ToolsOptionsAdvanced.png]]
 
-By default, [GeoDMS](GeoDMS "wikilink") looks for SourceData in
+By default, GeoDMS looks for SourceData in
 C:/SourceData and LocalData in C:/LocalData. You can configure your
 machine specific folders here.
 
 Do not configure the LocalDataDir on a network drive, as the
-[CalcCache](CalcCache "wikilink") will be stored in this folder.
+CalcCache "wikilink" will be stored in this folder.
 
 #### 2) setup a configuration file editor
 
-From the [GeoDMS GUI](GeoDMS_GUI "wikilink") treeview you can activate
+From the GeoDMS GUI treeview you can activate
 the corresponding line in a configuration file for a selected item. Use
 the CTRL + e keyboard combination, or the pop-up menu option (mouse
 right-clicking) \> *Edit Config Source*.
 
 We recommend using the [text
-editor](Configuration_File_Editor "wikilink")
+editor](https://github.com/ObjectVision/GeoDMS/wiki/Configuration_File_Editor "wikilink")
 [Notepad++,](https://notepad-plus-plus.org/downloads). We also advise to
 download the GeoDMS language file here:
 [http://svn.objectvision.nl/public/geodms/trunk/res/NotePadPlusPlus/GeoDMS_npp_def.xml
@@ -95,7 +94,7 @@ GeoDMS/dev/res/NotePadPlusPlus](http://svn.objectvision.nl/public/geodms/trunk/r
 (username: guest, password: guest, if you see the xml-code, go back and
 save target as). For instructions on how to import this language file
 into Notepad++ see [Setup GeoDMS language file in
-Notepad++.](Setup_GeoDMS_language_file_in_Notepad++ "wikilink")
+Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup_GeoDMS_language_file_in_Notepad++ "wikilink")
 
 To make sure GeoDMS understands where Notepad++ is installed, make your
 the reference is correct in the Advanced options, External programs
@@ -118,9 +117,7 @@ should look like this
 Edit the text: *Welcome in the GeoDMS world*, save the changes and
 reopen the configuration.
 
-This is a common way of working with [GeoDMS](GeoDMS "wikilink")
-[configuration files](Configuration_File "wikilink")
-
+This is a common way of working with GeoDMS configuration files.
 ------------------------------------------------------------------------
 
 [Go to **next** module: Module 1: Learning the basic concepts of
