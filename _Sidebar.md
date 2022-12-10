@@ -4,7 +4,7 @@
 
 -   [[Module 0, Install GeoDMS GUI and setup a configuration]]
 -   [[Module 1, Learning the basic concepts of GeoDMS]]
-    -   [1a: Naming items and namespaces](Module_1a:_Learning_the_basic_concepts_of_GeoDMS,_naming_items_and_namespaces "wikilink")
+    -   [[Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces]]
     -   [1b: Understanding
         units](Module_1b:_Learning_the_basic_concepts_of_GeoDMS,_understanding_units "wikilink")
     -   [1c: Calculations over multiple
