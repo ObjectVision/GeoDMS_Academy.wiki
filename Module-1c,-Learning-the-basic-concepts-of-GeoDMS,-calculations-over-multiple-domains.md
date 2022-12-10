@@ -21,7 +21,7 @@ The relation attribute indicates for each element in domain unit A, what the rel
 number)](https://github.com/ObjectVision/GeoDMS/wiki/Index_numbers "wikilink") in domain unit B is. So, for example, the first row in a
 municipality table relates to the third row in a province table.
 
-The [values unit](https://github.com/ObjectVision/GeoDMS/wiki/Domain_unit/Values_unit "wikilink") of the relation are the positions in the related domain unit.
+The [values unit](https://github.com/ObjectVision/GeoDMS/wiki/Values_unit "wikilink") of the relation are the positions in the related domain unit.
 
 In module 1b, we learned that the domain unit defines the positions in a domain. Combining this, results in the definition of a relation:
 
