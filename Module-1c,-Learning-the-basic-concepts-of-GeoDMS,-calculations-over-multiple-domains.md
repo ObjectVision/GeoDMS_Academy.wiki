@@ -25,8 +25,7 @@ The [values unit](https://github.com/ObjectVision/GeoDMS/wiki/Values_unit "wikil
 
 In module 1b, we learned that the domain unit defines the positions in a domain. Combining this, results in the definition of a relation:
 
-*A relation is an attribute with as domain unit unit A and as [values
-unit](https://github.com/ObjectVision/GeoDMS/wiki/values_unit "wikilink") domain unit: unit B. This attribute is
+*A relation is an attribute with as domain unit unit A and as values unit the domain unit: unit B. This attribute is
 needed to relate attributes between domain units A and B.*
 
 *It is a [naming convention](https://github.com/ObjectVision/GeoDMS/wiki/Naming_conventions "wikilink") to use the
