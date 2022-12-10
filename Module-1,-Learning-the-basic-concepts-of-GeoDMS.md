@@ -214,4 +214,4 @@ file with the GeoDMS GUI in the cfg subfolder of your downloaded project.
 
 Go to **previous** module:  [[Module 0, Install GeoDMS GUI and setup a configuration]]
 
-Go to **next** module: [[Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces]
+Go to **next** module: [[Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces]]
