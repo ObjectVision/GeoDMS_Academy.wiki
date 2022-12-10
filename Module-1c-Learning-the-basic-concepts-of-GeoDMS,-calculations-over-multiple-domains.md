@@ -109,10 +109,6 @@ of your downloaded project.
 
 ------------------------------------------------------------------------
 
-[Go to **previous** module: Module 1b: Learning the basic concepts of
-GeoDMS, understanding
-units](Module_1b:_Learning_the_basic_concepts_of_GeoDMS,_understanding_units "wikilink")
+Go to **previous** module: [[Module 1b, Learning the basic concepts of GeoDMS, understanding units]]
 
-[Go to **next** module: Module 1d: Learning the basic concepts of
-GeoDMS, classifying and visualising
-data](Module_1d:_Learning_the_basic_concepts_of_GeoDMS,_classifying_and_visualising_data "wikilink")
+Go to **next** module: [[Module 1d: Learning the basic concepts of GeoDMS, classifying and visualising data]
