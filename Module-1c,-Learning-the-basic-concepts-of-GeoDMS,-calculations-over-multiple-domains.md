@@ -6,12 +6,11 @@ domains*
 ## introduction
 
 In modelling, data often needs to be related and or (dis)aggregated
-between multiple [domain units](Domain_unit "wikilink"). In a relational
+between multiple [domain units](https://github.com/ObjectVision/GeoDMS/wiki/Domain_unit/Domain_unit "wikilink"). In a relational
 database model this is done by joins and group by statements.
 
-In [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") configurations, usually multiple [domain
-units](https://github.com/ObjectVision/GeoDMS/wiki/Domain_unit "wikilink") occur. Explicitly configured
-[relations](https://github.com/ObjectVision/GeoDMS/wiki/Relation "wikilink") are used to make calculations over
+In [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") configurations, usually multiple domain
+units occur. Explicitly configured [relations](https://github.com/ObjectVision/GeoDMS/wiki/Relation "wikilink") are used to make calculations over
 these different domain units.
 
 ## relation
@@ -22,7 +21,7 @@ The relation attribute indicates for each element in domain unit A, what the rel
 number)](https://github.com/ObjectVision/GeoDMS/wiki/Index_numbers "wikilink") in domain unit B is. So, for example, the first row in a
 municipality table relates to the third row in a province table.
 
-The values unit of the relation are the positions in the related domain unit.
+The [values unit](https://github.com/ObjectVision/GeoDMS/wiki/Domain_unit/Values_unit "wikilink") of the relation are the positions in the related domain unit.
 
 In module 1b, we learned that the domain unit defines the positions in a domain. Combining this, results in the definition of a relation:
 
