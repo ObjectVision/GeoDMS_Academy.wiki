@@ -111,9 +111,6 @@ possible.
 
 ------------------------------------------------------------------------
 
-[Go to **previous** module: Module 1: Learning the basic concepts of
-GeoDMS](Module_1:_Learning_the_basic_concepts_of_GeoDMS "wikilink")
+Go to **previous** module: [[Module 1, Learning the basic concepts of GeoDMS]]
 
-[Go to **next** module: Module 1b: Learning the basic concepts of
-GeoDMS, understanding
-units](Module_1b:_Learning_the_basic_concepts_of_GeoDMS,_understanding_units "wikilink")
+Go to **next** module: [[Module 1b, Learning the basic concepts of GeoDMS, understanding]]
