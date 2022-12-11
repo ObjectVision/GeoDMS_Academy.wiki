@@ -69,4 +69,4 @@ First try to figure it out yourself. The configuration with the results is also 
 
 Go to **previous** module: [[Module 2A, Loading different data sources]]
 
-Go to **next** module: [[Module 2C: GeoDMS own data formats]]
+Go to **next** module: [[Module 2C, GeoDMS own data formats]]
