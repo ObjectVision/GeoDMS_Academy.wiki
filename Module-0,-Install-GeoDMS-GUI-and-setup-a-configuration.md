@@ -5,37 +5,24 @@
 ## install GeoDMS
 
 1.  [Download a version](https://github.com/ObjectVision/GeoDMS/releases "wikilink") of the
-    [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink"), we usually advice the most recent
-    version
-2.  Install the software, see [Installation
-    Instructions](https://github.com/ObjectVision/GeoDMS/wiki/Installation_Instructions "wikilink") up to and
+    [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink"), we usually advice the most recent version.
+2.  Install the software, see [Installation Instructions](https://github.com/ObjectVision/GeoDMS/wiki/Installation_Instructions "wikilink") up to and
     including part I.
 
 ## load configuration
 
-1.  Download your first configuration
-    [here](https://www.geodms.nl/downloads/GeoDMS_Academy/geodms_academy_my_first_configuration_20210510.zip)
-2.  Unzip it in a project specific folder, which we call the
-    ProjDir-[folder](Folders_and_Placeholders "wikilink"), for example
-    "C:/ProjDir/FirstConfig"
-3.  The root configuration file to be opened is usually located in the
-    cfg subfolder of the ProjDir, also called the ConfigDir, and often
-    called something like stam.dms. In this example the file is called:
-    *basics_my_first_geodms_project.dms.* So the file to be opened is
-    something like:
-    "C:/ProjDir/FirstConfig/cfg/basics_my_first_geodms_project.dms". For
-    a broader overview of the suggested folder structures see [Folders
-    and Placeholders](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders "wikilink").
+1.  Download your first configuration [here](https://www.geodms.nl/downloads/GeoDMS_Academy/geodms_academy_my_first_configuration_20210510.zip)
+2.  Unzip it in a project specific folder, which we call the ProjDir-folder, for example "C:/ProjDir/FirstConfig".
+3.  The root configuration file to be opened is usually located in the cfg subfolder of the ProjDir, also called the ConfigDir, and often
+    called something like stam.dms. In this example the file is called: *basics_my_first_geodms_project.dms.* So the file to be opened is
+    something like: "C:/ProjDir/FirstConfig/cfg/basics_my_first_geodms_project.dms". For a broader overview of the suggested folder structures see [Folders and Placeholders](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders "wikilink").
 
 ## open configuration
 
 1.  Start the installed [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS_GUI "wikilink")
-2.  Go to the menu option: *File \> Open Configuration File*, navigate
-    to and open the *basics_my_first_geodms_project.dms* file.
-3.  Select the *my_first_param* parameter in the treeview (at the left)
-    and double click in this item to see the contents in a table. Moving
-    your mouse to the right border of the table presents a mouse pointer
-    with two arrows. Keep the mouse pressed to adjust the column width,
+2.  Go to the menu option: *File \> Open Configuration File*, navigate to and open the *basics_my_first_geodms_project.dms* file.
+3.  Select the *my_first_param* parameter in the treeview (at the left) and double click in this item to see the contents in a table. Moving
+    your mouse to the right border of the table presents a mouse pointer with two arrows. Keep the mouse pressed to adjust the column width,
     to make the text fit in the table.
 
 Your GeoDMS GUI should now look like this:
@@ -44,20 +31,16 @@ Your GeoDMS GUI should now look like this:
 
 ## set options
 
-In the GeoDMS GUI, with the menu option: Tools
-\> Options, relevant options can be set.
+In the GeoDMS GUI, with the menu option: Tools > Options, relevant options can be set.
 
--   Make sure the option: *Show Hidden Items* is enabled to show the
-    *Advanced* tab
+-   Make sure the option: *Show Hidden Items* is enabled to show the *Advanced* tab
 -   The *Configuration* tab is only shown if a configuration is loaded.
 
-Most default settings are fine, but some settings are regularly
-overruled.
+Most default settings are fine, but some settings are regularly overruled.
 
 #### 1) Your machine specific drives/folders
 
-In the GeoDMS we often refer to a
-[SourceData](https://github.com/ObjectVision/GeoDMS/wiki/SourceDataDir "wikilink")
+In the GeoDMS we often refer to a [SourceData](https://github.com/ObjectVision/GeoDMS/wiki/SourceDataDir "wikilink")
 [folder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders "wikilink") (for read-only source
 files) and a [LocalData](https://github.com/ObjectVision/GeoDMS/wiki/LocalDataDir "wikilink")
 [folder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders "wikilink") (for (intermediary)
@@ -65,8 +48,7 @@ results and the [CalcCache](https://github.com/ObjectVision/GeoDMS/wiki/CalcCach
 
 In configurations %SourceDataDir% and %LocalDataDir% are Placeholders.
 
-The machine specific drives/folders for SourceDataDir and LocalDataDir,
-can be set with the Tools \> Options \> Advanced Dialog:
+The machine specific drives/folders for SourceDataDir and LocalDataDir, can be set with the Tools \> Options \> Advanced Dialog:
 
 [[images/ToolsOptionsAdvanced.png]]
 
