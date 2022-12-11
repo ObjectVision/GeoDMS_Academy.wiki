@@ -1,4 +1,4 @@
-[[files/academy.png]] [[files/open-file-folder.png]]
+[[images/academy.png]] [[images/open-file-folder.png]]
 
 *learning objective: How to configure reading data from data sources in a [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") project*
 
