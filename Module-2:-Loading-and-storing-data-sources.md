@@ -33,6 +33,6 @@ In the following three modules you will learn how to configure data sources for:
 
 ----
 
-Go to '''previous''' module: [[Module 1d, Learning the basic concepts of GeoDMS, classifying and visualising data]]
+Go to '''previous''' module: [[Module 1d: Learning the basic concepts of GeoDMS, classifying and visualising data]]
 
 Go to '''next''' module: [[Module 2A, Loading different data sources]]
