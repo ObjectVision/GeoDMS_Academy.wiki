@@ -110,4 +110,4 @@ First try to figure it out yourself. The configuration with the results is also 
 
 Go to **previous** module: [[Module 1c, Learning the basic concepts of GeoDMS, calculations over multiple domains]]
 
-Go to **next** module: [[Module 2: Loading and storing data sources]]
+Go to **next** module: [[Module 2, Loading and storing data sources]]
