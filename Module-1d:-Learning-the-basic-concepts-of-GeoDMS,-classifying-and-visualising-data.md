@@ -13,29 +13,21 @@ downloaded project with the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/
 
 Double click on the item: *SourceData/province/inwoners* in the Treeview, a map appears, with a default classification made by the GeoDMS GUI.
 
-In this map we see that the [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute "wikilink"): *nrinhabitants* is classified into 8 classes. In the legend we see for
-the layer the class number (0..7), the lower class break and the number of occurrences of the provinces for this class.
+In this map we see that the [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute "wikilink"): *nrinhabitants* is classified into 8 classes. In the legend we see for the layer the class number (0..7), the lower class break and the number of occurrences of the provinces for this class.
 
-So in this example the original [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain_unit "wikilink") province with 12 entries is classified to a new class 
-domain unit with 8 entries.
+So in this example the original [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain_unit "wikilink") province with 12 entries is classified to a new class domain unit with 8 entries.
 
-*Classifying your data in the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") means an original numeric attribute is related to a class
-unit with a class breaks attribute.*
+*Classifying your data in the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") means an original numeric attribute is related to a class unit with a class breaks attribute.*
 
 The number of classes is usually (much) smaller than the number of entries in the original domain. A class unit is therefore useful for
 instance to configure [visualisation style](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation_Style "wikilink"), like colors, symbols or pen styles.
 
 ## class unit
 
-In the example, the class unit was configured implicitly. This is nice
-to make a default map, but if we want to configure our own number of
-classes, class breaks and visualisation styles, we need to configure a class
-unit explicitly.
+In the example, the class unit was configured implicitly. This is nice to make a default map, but if we want to configure our own number of
+classes, class breaks and visualisation styles, we need to configure a class unit explicitly.
 
-See the m4_k domain unit of example 1 on the
-[classification](https://github.com/ObjectVision/GeoDMS/wiki/classification "wikilink") page for an example on how
-to configure a class unit. Some relevant characteristics of such a class
-domain unit are:
+See the m4_k domain unit of example 1 on the [classification](https://github.com/ObjectVision/GeoDMS/wiki/classification "wikilink") page for an example on how to configure a class unit. Some relevant characteristics of such a class domain unit are:
 
 -   The [value type](https://github.com/ObjectVision/GeoDMS/wiki/value_type "wikilink") of the domain unit is usually uint8, as the number of classes is usually less than 256.
 -   The number of rows is usually explicitly configured with the [NrofRows](https://github.com/ObjectVision/GeoDMS/wiki/NrofRows "wikilink") property or with the
@@ -57,7 +49,7 @@ There are two ways how attributes in the original domain unit can be related to 
     In the example the configuration would look like this (assume we configured a province_size class unit with a ClassBreaks attribute) in the Classifications
     [container](https://github.com/ObjectVision/GeoDMS/wiki/container "wikilink"):  
     <pre>
-    attribute&gt;Classifications/province_size&lt;province_size_rel (.) := classify (inwoners, Classifications/province_size/ClassBreaks);  
+    attribute&lt;Classifications/prov_size&gt; province_size_rel (.) := classify (inhabitants, Classifications/province_size/ClassBreaks);  
     </pre>  
 2.  by using the [cdf](https://github.com/ObjectVision/GeoDMS/wiki/cdf "wikilink") property. The cdf [property](https://github.com/ObjectVision/GeoDMS/wiki/property "wikilink") can be
     configured for the orginal item (inwoners) with a reference to the same ClassBreaks item. The cdf property could also be configured for the values unit (in this case nr_inh).
