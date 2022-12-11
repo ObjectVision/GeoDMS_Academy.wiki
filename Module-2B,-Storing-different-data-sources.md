@@ -34,7 +34,8 @@ Assume we now want to export this data in new shape files. The configuration for
 <pre>
 unit&lt;uint32&gt; CoropExport := Corop, StorageName = "%LocalDataProjDir%/CBS_COROP_2012.dbf"`  
 { 
-   attribute&lt;Geography/rdc&gt; geometry (polygon) := Corop/geometry, StorageName = "%LocalDataProjDir%/CBS_COROP_2012.shp";
+   attribute&lt;Geography/rdc&gt; geometry (polygon) := Corop/geometry
+   ,  StorageName = "%LocalDataProjDir%/CBS_COROP_2012.shp";
    attribute&lt;string&gt;        label              := Corop/statnaam;
 }
 </pre>
