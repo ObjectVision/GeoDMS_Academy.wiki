@@ -4,6 +4,7 @@
 
 For now you can look at:
 
+
 [Simplify geometry](https://github.com/ObjectVision/GeoDMS/wiki/Simplify_geometry "wikilink")
 
 [Dissolve (merge geometries)](https://github.com/ObjectVision/GeoDMS/wiki/Dissolve_(merge_geometries) "wikilink")
@@ -11,6 +12,7 @@ For now you can look at:
 [Cut out polygon from other polygon](https://github.com/ObjectVision/GeoDMS/wiki/Cut_out_polygon_from_other_polygon "wikilink")
 
 [Spatial Overlap](https://github.com/ObjectVision/GeoDMS/wiki/Spatial_Overlap "wikilink")
+
 
 
 [Buffer processing example](https://github.com/ObjectVision/GeoDMS/wiki/Buffer_processing_example "wikilink")
