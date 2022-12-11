@@ -89,7 +89,7 @@ unit &lt;uint8&gt; EnergyLabel: nrofrows = 7
 {  
    attribute&lt;string&gt; code      : DialogType = "LabelText", ['A','B','C','D','E','F','G'];`  
    attribute&lt;uint32&gt; BrushColor: DialogType = "BrushColor",
-    [rgb(0,255,0),rgb(35,215,0),rgb(70,175,0),rgb(105,140,0),rgb(140,105,0),rgb(175,70,0),rgb(210,35,10)];
+     [rgb(0,255,0),rgb(35,215,0),rgb(70,175,0),rgb(105,140,0),rgb(140,105,0),rgb(175,70,0),rgb(210,35,10)];
 }
 </pre>
 *Class units (with a class break attribute) are in use to classify numerical attribute, code units define the set of unique occurences of categorized attributes.*
@@ -108,6 +108,6 @@ First try to figure it out yourself. The configuration with the results is also 
 
 ------------------------------------------------------------------------
 
-Go to **previous** module: [[Module 1c, Learning the basic concepts of GeoDMS, calculations over multiple domains]
+Go to **previous** module: [[Module 1c, Learning the basic concepts of GeoDMS, calculations over multiple domains]]
 
-Go to **next** module: [[Module 2: Loading and storing data sources]
+Go to **next** module: [[Module 2: Loading and storing data sources]]
