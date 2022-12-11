@@ -22,4 +22,4 @@ For now you can look at: <BR>
 
 Go to **previous** module: [[Module 2C, GeoDMS own data formats]]
 
-Go to **next** module: [[Module 4, Basic analyses with grid data]
+Go to **next** module: [[Module 4, Basic analyses with grid data]]
