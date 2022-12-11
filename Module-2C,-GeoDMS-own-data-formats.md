@@ -17,7 +17,7 @@ FSS is a fast binary format, that is e.g. used to store BAG snapshots (with the 
 An configuration example of reading IC stations in FSS format would look like this:
 
 <pre>
-unit&lt;uint32&lt; FSS_PointData 
+unit&lt;uint32&gt; FSS_PointData 
 : StorageName     = "%ProjDir%/Data/IC_Stations_2019.fss"
 , StorageReadOnly = "True"
 {
