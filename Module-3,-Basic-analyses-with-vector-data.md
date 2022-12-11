@@ -2,7 +2,7 @@
 
 **Work-in-progress**
 
-For now you can look at: <BR><BR>
+For now you can look at: <BR>
 
 [Simplify geometry](https://github.com/ObjectVision/GeoDMS/wiki/Simplify_geometry "wikilink")
 
