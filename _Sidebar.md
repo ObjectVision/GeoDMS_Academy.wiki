@@ -14,8 +14,7 @@
     -   [[2a: loading different data sources|Module 2A, Loading different data sources]]
     -   [[2b: storing different data sources|Module 2B, Storing different data sources]]
     -   [[2c: GeoDMS own data formats|Module 2C, GeoDMS own data formats]]
--   [3: Doing basic analyses with vector data (WORK IN
-    PROGRESS)](Module_3:_Doing_basic_analyses_with_vector_data "wikilink")
+-   [[3: Basic analyses with vector data (WORK IN PROGRESS)][[Module 3, Basic analyses with vector data]]
 -   [4: Doing basic analyses with grid data (WORK IN
     PROGRESS)](Module_4:_Doing_basic_analyses_with_grid_data "wikilink")
 -   [5a: Working with networks over a road
