@@ -9,8 +9,7 @@
     -   [[1a: naming items and namespaces|Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces]]
     -   [[1b: understanding units|Module 1b, Learning the basic concepts of GeoDMS, understanding units]]
     -   [[1c: calculations over multiple domains|Module 1c, Learning the basic concepts of GeoDMS, calculations over multiple domains]]
-    -   [1d: Classifying and visualising
-        data](Module_1d:_Learning_the_basic_concepts_of_GeoDMS,_classifying_and_visualising_data "wikilink")
+    -   [[1d: Classifying and visualising data|Module 1d: Learning the basic concepts of GeoDMS, classifying and visualising data]]
 -   [2: Loading and storing data
     sources](Module_2:_Loading_and_storing_data_sources "wikilink")
     -   [2a: Loading different data
