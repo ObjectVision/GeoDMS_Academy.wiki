@@ -109,4 +109,4 @@ of your downloaded project.
 
 Go to **previous** module: [[Module 1b, Learning the basic concepts of GeoDMS, understanding units]]
 
-Go to **next** module: [[Module 1d: Learning the basic concepts of GeoDMS, classifying and visualising data]]
+Go to **next** module: [[Module 1d, Learning the basic concepts of GeoDMS, classifying and visualising data]]
