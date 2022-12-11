@@ -12,7 +12,7 @@ For now you can look at: <BR><BR>
 
 [Spatial Overlap](https://github.com/ObjectVision/GeoDMS/wiki/Spatial_Overlap "wikilink")
 
-<BR><BR>
+<BR>
 
 [Buffer processing example](https://github.com/ObjectVision/GeoDMS/wiki/Buffer_processing_example "wikilink")
 
