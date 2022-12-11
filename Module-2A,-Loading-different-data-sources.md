@@ -27,12 +27,12 @@ Assume we have a .[csv](csv "wikilink") file with three attributes: *municipalit
 
 Configuring such a file look as follows: 
 <pre>
-unit&lt;uint32&gt;municipality 
+unit&lt;uint32&gt; municipality 
 :   StorageName     = "%ProjDir%/Data/municipality.csv"`  
 ,   StorageType     = "gdal.vect"`  
 ,   StorageReadOnly = "True"`  
 {  
-    attribute &lt;nr_inh&gt; nr_inhabitants := nrinhabitants[nr_inh];
+    attribute&lt;nr_inh&gt; nr_inhabitants := nrinhabitants[nr_inh];
 }
 </pre>
 
