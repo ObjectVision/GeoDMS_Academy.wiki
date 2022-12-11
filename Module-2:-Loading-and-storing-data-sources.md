@@ -1,4 +1,4 @@
-[[images/academy.png]] [[images/Database-file.png]]
+[[images/academy.png]] [[images/database-file.png]]
 
 *learning objective: How to configure data sources in a [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") project*
 
