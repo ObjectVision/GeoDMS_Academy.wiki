@@ -1,11 +1,10 @@
 [[images/academy.png]] [[images/install.png]]
 
-*learning objective: Install a GeoDMS version and work with a
-configuration on your local machine*
+*learning objective: Install a GeoDMS version and work with a configuration on your local machine*
 
 ## install GeoDMS
 
-1.  [Download a version](GeoDms_Setups "wikilink") of the
+1.  [Download a version](https://github.com/ObjectVision/GeoDMS/releases "wikilink") of the
     [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink"), we usually advice the most recent
     version
 2.  Install the software, see [Installation
