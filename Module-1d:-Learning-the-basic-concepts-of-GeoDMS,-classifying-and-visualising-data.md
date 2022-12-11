@@ -1,18 +1,14 @@
 [[images/academy.png]] [[images/class.png]]
 
-*learning objective: Learning how to classify your data and or use code
-units for visualisations*
+*learning objective: Learning how to classify your data and or use code units for visualisations*
 
 ## introduction
 
-An intuitive way of working with multiple [domain
-units](Domain_unit "wikilink") is classifying your data, e.g. to
-visualise data in maps.
+An intuitive way of working with multiple [domain units](Domain_unit "wikilink") is classifying your data, e.g. to visualise data in maps.
 
-Start this module by downloading the example project
+Start this module by downloading the example project 
 [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_classify_and_visualise.zip),
-unzip the downloaded project file to a projDir like C:/prj/GeoDMSAcadamy
-and open the file: *exercise.dms* in the cfg subfolder of your
+unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_ and open the file: *exercise.dms* in the cfg subfolder of your
 downloaded project with the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS_GUI "wikilink").
 
 Double click on the item: *SourceData/province/inwoners* in the Treeview, a map appears, with a default classification made by the GeoDMS GUI.
