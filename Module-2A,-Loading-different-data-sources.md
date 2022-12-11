@@ -166,6 +166,6 @@ First try to figure it out yourself. The configuration with the results is also 
 
 ------------------------------------------------------------------------
 
-Go to **previous** module: [[Module_2,_Loading_and_storing_data_sources "wikilink"]]
+Go to **previous** module: [[Module 2, Loading and storing data sources]]
 
 Go to **next** module: [[Module_2B,_Storing_different_data_sources "wikilink"]]
