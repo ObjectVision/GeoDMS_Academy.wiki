@@ -4,8 +4,7 @@
 
 ## sourceData
 
-It is a good convention to configure [data sources](Data_source "wikilink") in a SourceData section of your configuration. This results in a natural division between the original
-data and the calculated data/results.
+It is a good convention to configure [data sources](Data_source "wikilink") in a SourceData section of your configuration. This results in a natural division between the original data and the calculated data/results.
 
 For many data formats we use [GDAL](https://gdal.org/) for reading, GDAL supports many formats, in this academy we will only describe the most used formats.
 
@@ -28,7 +27,7 @@ Assume we have a .[csv](csv "wikilink") file with three attributes: *municipalit
 
 Configuring such a file look as follows: 
 <pre>
-unit&lt;uint32&gt; municipality 
+unit&lt;uint32&gt;municipality 
 :   StorageName     = "%ProjDir%/Data/municipality.csv"`  
 ,   StorageType     = "gdal.vect"`  
 ,   StorageReadOnly = "True"`  
