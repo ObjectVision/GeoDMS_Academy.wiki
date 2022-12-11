@@ -2,8 +2,7 @@
 
 **Work-in-progress**
 
-For now you can look at:
-
+For now you can look at: <BR><BR>
 
 [Simplify geometry](https://github.com/ObjectVision/GeoDMS/wiki/Simplify_geometry "wikilink")
 
@@ -13,7 +12,7 @@ For now you can look at:
 
 [Spatial Overlap](https://github.com/ObjectVision/GeoDMS/wiki/Spatial_Overlap "wikilink")
 
-
+<BR><BR>
 
 [Buffer processing example](https://github.com/ObjectVision/GeoDMS/wiki/Buffer_processing_example "wikilink")
 
