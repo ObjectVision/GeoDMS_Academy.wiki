@@ -6,7 +6,7 @@
 
 Welcome to the wonderful world of the *Geo Data and Model Software ([GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink"))*.
 
-The GeoDMS is an open source [GIS](wikipedia:Geographic_information_system "wikilink") modelling framework which can be used to make fast calculations in a controlled, transparent and reproducible way on (very) large (geographical) datasets.
+The GeoDMS is an open source [GIS](https://en.wikipedia.org/wiki/Geographic_information_system "wikilink") modelling framework which can be used to make fast calculations in a controlled, transparent and reproducible way on (very) large (geographical) datasets.
 
 The software is continuously in development and is, amongst others, being used by the [The Netherlands Environmental Assessment Agency](http://www.pbl.nl), the [Joint Research Centre of the European Commission](https://ec.europa.eu/jrc/en/about/jrc-site/ispra), the
 [Vrije Universiteit Amsterdam](http://www.vu.nl) and multiple Dutch municipalities.
@@ -24,7 +24,7 @@ The GeoDMS is especially suitable for applications with one or more of the follo
 
 The GeoDMS is less suitable to:
 
--   make a fast (simple) thematic map. Desktop [GIS](wikipedia:Geographic_information_system "wikilink") applications like QGIS or ArcGIS are more suitable for this purpose;
+-   make a fast (simple) thematic map. Desktop GIS applications like QGIS or ArcGIS are more suitable for this purpose;
 -   manage data; a [database](wikipedia:Database#Database_management_system "wikilink") (management system) or version management system is more useful for this.
 
 ## GUI and scripts
@@ -35,7 +35,7 @@ With the GeoDMS GUI you open a GeoDMS [configuration file](https://github.com/Ob
 [visualisation styles](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation_Style "wikilink") to show data and
 export outputs are specified.
 
-In desktop [GIS](wikipedia:Geographic_information_system "wikilink") applications (QGIS, ArcGIS) analysing and modelling can be done with
+In desktop GIS applications (QGIS, ArcGIS) analysing and modelling can be done with
 menu functions. in the GeoDMS all analysis steps need to be scripted.
 
 This academy focuses on how to read, understand and write these scripts, the key concepts of the GeoDMS and the grammar of the GeoDMS language.
