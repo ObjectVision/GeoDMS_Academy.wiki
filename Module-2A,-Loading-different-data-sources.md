@@ -168,4 +168,4 @@ First try to figure it out yourself. The configuration with the results is also 
 
 Go to **previous** module: [[Module 2, Loading and storing data sources]]
 
-Go to **next** module: [[Module_2B,_Storing_different_data_sources "wikilink"]]
+Go to **next** module: [[Module 2B, Storing different data sources]]
