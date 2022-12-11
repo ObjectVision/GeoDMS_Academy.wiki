@@ -11,8 +11,8 @@
     -   [[1c: calculations over multiple domains|Module 1c, Learning the basic concepts of GeoDMS, calculations over multiple domains]]
     -   [[1d: classifying and visualising data|Module 1d, Learning the basic concepts of GeoDMS, classifying and visualising data]]
 -   [[2: Loading and storing data sources|Module 2, Loading and storing data sources]]
-    -   [[2a: Loading different data sources|Module 2A, Loading different data sources]]
-    -   [[2b: Storing different data sources|Module 2B, Storing different data sources]]
+    -   [[2a: loading different data sources|Module 2A, Loading different data sources]]
+    -   [[2b: storing different data sources|Module 2B, Storing different data sources]]
     -   [[2c: GeoDMS own data formats](Module_2C:_GeoDMS_own_data_formats]]
 -   [3: Doing basic analyses with vector data (WORK IN
     PROGRESS)](Module_3:_Doing_basic_analyses_with_vector_data "wikilink")
