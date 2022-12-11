@@ -52,51 +52,35 @@ The machine specific drives/folders for SourceDataDir and LocalDataDir, can be s
 
 [[images/ToolsOptionsAdvanced.png]]
 
-By default, GeoDMS looks for SourceData in
-C:/SourceData and LocalData in C:/LocalData. You can configure your
-machine specific folders here.
+By default, GeoDMS looks for SourceData in C:/SourceData and LocalData in C:/LocalData. You can configure your machine specific folders here.
 
-Do not configure the LocalDataDir on a network drive, as the
-CalcCache "wikilink" will be stored in this folder.
+We advise to configure the LocalDataDir not to a network drive, as the CalcCache will be stored in this folder.
 
 #### 2) setup a configuration file editor
 
-From the GeoDMS GUI treeview you can activate
-the corresponding line in a configuration file for a selected item. Use
-the CTRL + e keyboard combination, or the pop-up menu option (mouse
-right-clicking) \> *Edit Config Source*.
+From the GeoDMS GUI treeview you can activate the corresponding line in a configuration file for a selected item. Use the CTRL + e keyboard combination, or the pop-up menu option (mouse right-clicking) \> *Edit Config Source*.
 
-We recommend using the [text
-editor](https://github.com/ObjectVision/GeoDMS/wiki/Configuration_File_Editor "wikilink")
-[Notepad++,](https://notepad-plus-plus.org/downloads). We also advise to
-download the GeoDMS language file here:
+We recommend using the [text editor](https://github.com/ObjectVision/GeoDMS/wiki/Configuration_File_Editor "wikilink") [Notepad++,](https://notepad-plus-plus.org/downloads). We also advise to download the GeoDMS language file here:
 [http://svn.objectvision.nl/public/geodms/trunk/res/NotePadPlusPlus/GeoDMS_npp_def.xml
 GeoDMS/dev/res/NotePadPlusPlus](http://svn.objectvision.nl/public/geodms/trunk/res/NotePadPlusPlus/GeoDMS_npp_def.xml_GeoDMS/dev/res/NotePadPlusPlus "wikilink")
-(username: guest, password: guest, if you see the xml-code, go back and
-save target as). For instructions on how to import this language file
-into Notepad++ see [Setup GeoDMS language file in
-Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup_GeoDMS_language_file_in_Notepad++ "wikilink")
+(username: guest, password: guest, if you see the xml-code, go back and save target as). For instructions on how to import this language file
+into Notepad++ see [Setup GeoDMS language file in Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup_GeoDMS_language_file_in_Notepad++ "wikilink")
 
-To make sure GeoDMS understands where Notepad++ is installed, make your
-the reference is correct in the Advanced options, External programs
+To make sure GeoDMS understands where Notepad++ is installed, make your the reference is correct in the Advanced options, External programs
 section, for example:
 
 `C:\Program Files\Notepad++\Notepad++.exe "%F" -n%L`
 
 [[images/ToolsOptionsAdvancedEditor.png]]
 
-To test this, select the item: *my_first_param* in the treeview and
-activate from the pop-up menu (right mouse click) the option: Edit
-Config Source (you can also use the Crtl - E key combination).
+To test this, select the item: *my_first_param* in the treeview and activate from the pop-up menu (right mouse click) the option: Edit Config Source (you can also use the Crtl - E key combination).
 
-The file editor should now be opened with the cursor on the line of the
-selected item. If you installed the GeoDMS language files, your editor
+The file editor should now be opened with the cursor on the line of the selected item. If you installed the GeoDMS language files, your editor
 should look like this
 
 [[images/Academy_module0_screen2.png]]
 
-Edit the text: *Welcome in the GeoDMS world*, save the changes and
-reopen the configuration.
+Edit the text: *Welcome in the GeoDMS world*, save the changes and reopen the configuration.
 
 This is a common way of working with GeoDMS configuration files.
 
