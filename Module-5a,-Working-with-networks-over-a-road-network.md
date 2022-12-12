@@ -129,7 +129,7 @@ Then the the four arguments that are need for the specified options we gave (the
 
 <pre>
 unit &lt;uint64&gt; Dijkstra_cut := 
-dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel);endPoint(Node_rel);cut(OrgZone_max_imp);od:OrgZone_rel,DstZone_rel'  
+<sub>dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel);endPoint(Node_rel);cut(OrgZone_max_imp);od:OrgZone_rel,DstZone_rel'</sub>  
   , NetworkSpec/impedance
   , NetworkSpec/F1
   , NetworkSpec/F2  
