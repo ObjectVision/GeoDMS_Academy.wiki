@@ -29,3 +29,7 @@
         Background](Module_6:_Appendix_1_-_Land_Use_Scanner_Background "wikilink")
     -   [Module 6: Appendix 2 - Description of the four
         scenarios](Module_6:_Appendix_2_-_Description_of_the_four_scenarios "wikilink")
+
+### **Deepening:**
+
+-   [[I: [How to make a network]]
