@@ -113,9 +113,7 @@ its corresponding impedance (or travel speed). With this done, we can actually b
 For this case we will use a Dijkstra algorithm ([dijkstra_m64](Dijkstra_functions "wikilink"), this is actually one of many different dijkstra variants. We will not go into that at this point) and is specified with a couple of options. 
 In this case, a string with several settings separated by a semi-colon, additional settings for an option are specified using a colon. This string is followed by 7 arguments separated by a comma:
 
-<pre>
-dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel):
-max_imp;endPoint(Node_rel);cut(OrgZone_max_imp);od:OrgZone_rel,DstZone_rel'
+<pre><sub>dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel):max_imp;endPoint(Node_rel);cut(OrgZone_max_imp);od:OrgZone_rel,DstZone_rel'</sub>
 </pre>
 
 1.  The first argument is *bidirectional(link_flag)*, this tells the algorithm that all roads are bidirectional except those specified using the *link flag*. 
@@ -130,8 +128,8 @@ That is the impedance (travel time in seconds) over a link (a connection between
 Then the the four arguments that are need for the specified options we gave (the ones between brackets): *link_flag*, *nr_orgNode*, *nr_destNode*, and *MaxTravelTime*.
 
 <pre>
-unit &lt;uint64&gt; Dijkstra_cut := dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel);endPoint(Node_rel);
-cut(OrgZone_max_imp);od:OrgZone_rel,DstZone_rel'  
+unit &lt;uint64&gt; Dijkstra_cut := 
+dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel);endPoint(Node_rel);cut(OrgZone_max_imp);od:OrgZone_rel,DstZone_rel'  
   , NetworkSpec/impedance
   , NetworkSpec/F1
   , NetworkSpec/F2  
