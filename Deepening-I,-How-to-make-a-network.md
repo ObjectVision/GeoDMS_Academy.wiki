@@ -4,7 +4,7 @@
 
 In this section we will do a deep dive in how to create a connected work and all the consequential items we need to create before using Dijkstra algoritms.
 
-This module is a continuation/deepening of [[Module 5, Working with networks]].
+This module is a continuation/deepening of [[Module 5a, Working with networks over a road network]].
 
 ### template instantiation to create the network
 
