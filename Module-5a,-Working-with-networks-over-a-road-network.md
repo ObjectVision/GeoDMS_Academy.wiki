@@ -75,7 +75,7 @@ container NetworkSpec :=  templates/MakeNetwork(
   , org/geometry
   , dest/geometry
   , network/geometry
-  , 'car'`  
+  , 'car'
 );
 </pre>
 
