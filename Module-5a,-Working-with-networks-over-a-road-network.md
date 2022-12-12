@@ -68,7 +68,7 @@ arguments:
 A template is always instantiated using a container, and then the template name followed by all its arguments. In this case, this will look like this:
 
 <pre>
-container NetworkSpec :=  templates/MakeNetwork(  
+container NetworkSpec := templates/MakeNetwork(  
     org  
   , dest
   , network
