@@ -32,4 +32,4 @@
 
 ### **Deepening:**
 
--   [[I: [How to make a network]]
+-   [[I: How to make a network|Deepening I, How to make a network]]
