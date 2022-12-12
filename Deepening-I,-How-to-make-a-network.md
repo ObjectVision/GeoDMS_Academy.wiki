@@ -94,7 +94,7 @@ Then by determining the maximum value ([max](https://github.com/ObjectVision/Geo
 
 <pre>
 parameter&lt;uint32&gt; MaxNrOfNodes := max(NrOfNodes);  
-parameter&lt;.&gt      Main         := rlookup(MaxNrOfNodes, NrOfNodes);
+parameter&lt;.&gt;      Main         := rlookup(MaxNrOfNodes, NrOfNodes);
 </pre>
 
 We then create a [subset](https://github.com/ObjectVision/GeoDMS/wiki/subset "wikilink") of the nodes which are not connected to that main network. When creating a subset based on a certain condition, we can lookup and add attributes using that selection with the nr_OrgEntity. 
@@ -112,7 +112,8 @@ This is a compound expression, first we do a [rlookup](https://github.com/Object
 Since these are nodes that are *not* connected, we create a boolean of those points that are not in the NodesNotConnected domain. And finally, we want the arc not the points. So we use the inverted relation of the SequenceNr to find those arcs.
 
 <pre>
-attribute&lt;bool&gt; IsConnected (roadDomain) := isNull(rlookup(Pointset/point, NodesNotConnected/point))[invert(Pointset/SequenceNr)];
+attribute&lt;bool&gt; IsConnected (roadDomain) := 
+   isNull(rlookup(Pointset/point, NodesNotConnected/point))[invert(Pointset/SequenceNr)];
 </pre>
 
 As mentioned earlier, we now only need to take a subset to get all the connected roads:
@@ -144,9 +145,11 @@ And finally we use the [connect](https://github.com/ObjectVision/GeoDMS/wiki/con
 We therefore manually assign a roadtype called 'connecting link' to those, the index number of that road type is 99.
 
 <pre>
-unit&lt;uint32&gt; RoadsWithLocations := connect(MakeConnectedRoads/result/line, OrgToDest/UniqueLocation/values)  
+unit&lt;uint32&gt; RoadsWithLocations := 
+   connect(MakeConnectedRoads/result/line, OrgToDest/UniqueLocation/values)  
 {  
-    attribute&lt;OSM/roadtype&gt; roadtype := MakeDefined(MakeConnectedRoads/result/roadtype[nr_OrgEntity], value(99, OSM/roadtype));  
+    attribute&lt;OSM/roadtype&gt; roadtype := 
+       MakeDefined(MakeConnectedRoads/result/roadtype[nr_OrgEntity], value(99, OSM/roadtype));  
 }
 </pre>
 
