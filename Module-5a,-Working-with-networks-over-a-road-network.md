@@ -194,7 +194,7 @@ Instead of using the *dijkstra_m* we will now use the *dijkstra_s* variant:
 
 <pre>
 dijkstra_s('bidirectional(link_flag);startPoint(Node_rel)
-<pre>
+</pre>
 
 ### What else?
 
