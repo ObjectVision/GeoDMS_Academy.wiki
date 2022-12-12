@@ -166,7 +166,8 @@ unit&lt;uint32&gt; LinkSet := arc2segm(RoadsWithLocations/UnionData)
 ,   DialogData = "segments"  
 ,   DialogType = "Map"  
 {  
-   attribute&lt;rdc&gt;          segments (arc) := points2sequence(PointSet/Point, PointSet/SequenceNr, PointSet/Ordinal);  
+   attribute&lt;rdc&gt;          segments (arc) := 
+      points2sequence(PointSet/Point, PointSet/SequenceNr, PointSet/Ordinal);  
    attribute&lt;OSM/roadtype&gt; roadtype       := RoadsWithLocations/roadtype[SequenceNr];  
    attribute&lt;second&gt;       impedance_link := arc_length(segments, m) / OSM/roadtype/CarSpeedOutside_ms[roadtype];  
    
@@ -179,8 +180,7 @@ unit&lt;uint32&gt; LinkSet := arc2segm(RoadsWithLocations/UnionData)
 }
 </pre>
 
-The Dijkstra algorithm we will use to do the actual network analysis needs several attributes to run. First, it needs a unit that contains all the nodes in the network,
-the NodeSet. In order to create this, we will. like we have done before, create a point set with all points using union_unit and union_data. 
+The Dijkstra algorithm we will use to do the actual network analysis needs several attributes to run. First, it needs a unit that contains all the nodes in the network, the NodeSet. In order to create this, we will. like we have done before, create a point set with all points using union_unit and union_data. 
 The second and third item are the F1 and F2, which are the starting and end point of each link (segment). The fourth item we need is the previously created impedance, here we only link to that item. 
 The fifth and sixth items are the index numbers of origin and destination nodes in the NodeSet.
 
