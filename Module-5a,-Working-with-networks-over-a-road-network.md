@@ -51,7 +51,7 @@ parameter&lt;s&gt; MaxTravelTime := 1800[s]; // 1800 seconds is 30 minutes`
 </pre>
 
 Now it is time to create the network. For this we will make use a template that is already present in your downloaded project folder. It is called *MakeNetwork* and is located in the folder *Templates*. 
-This template is quite complex to go over at this stage. However, if you are interested to see how it works, look here: [Module 5: How to make a network](Module_5:_How_to_make_a_network "wikilink").
+This template is quite complex to go over at this stage. However, if you are interested to see how it works, look here: [[Annex I: How to make a network|Deepening I, How to make a network]]
 
 What we are going to do, is simply use that [template](https://github.com/ObjectVision/GeoDMS/wiki/template "wikilink"). This is called a *template instantiation*. 
 A template is a set of calculation rules with at least one [case parameter](https://github.com/ObjectVision/GeoDMS/wiki/case_parameter "wikilink"). In this case, the calculation rules to create a usable network. This specific template needs 7
