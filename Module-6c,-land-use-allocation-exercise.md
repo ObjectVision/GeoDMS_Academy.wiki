@@ -87,15 +87,24 @@ We ask you to follow the steps below:
 <td><p>Data layer</p></td>
 <td><p><strong>Residential</strong></p></td>
 <td><p><strong>Industrial</strong></p></td>
+<td><p><strong>Recreation</strong></p></td>
+<td><p><strong>Nature</strong></p></td>
+<td><p><strong>Agriculture</strong></p></td>
 </tr>
 <tr class="odd">
 <td><p><strong>Policy_maps</strong></p></td>
+<td></td>
+<td></td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="even">
 <td><p>Spatial_plans</p></td>
 <td><p>Residential</p></td>
+<td></td>
+<td></td>
+<td></td>
 <td></td>
 </tr>
 <tr class="odd">
