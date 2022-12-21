@@ -135,7 +135,7 @@ unit&lt;uint64&gt; OD_traveltime_W_OV_W :=
    attribute&lt;Combine_OrgDest&gt; OD_number       := combine_data(Combine_OrgDest, OrgZone_rel, DstZone_rel);
    attribute&lt;float32&gt;         jobs            := dest/nr_jobs[float32][DstZone_rel];
    attribute&lt;float32&gt;         decay_function  := 
-       traveltime_min == 0ft? 1fm: 1f / (1f + exp(ov_a + ov_b*log(traveltime_min) + ov_c*traveltime_min));
+       traveltime_min == 0ft ? 1fm : 1f / (1f + exp(ov_a + ov_b*log(traveltime_min) + ov_c*traveltime_min));
    attribute&lt;float32&gt;         jobs_decayed    := MakeDefined(jobs* decay_function,0f);
    attribute&lt;float32&gt;         jobs_reached_decayed (Org) := 
       sum(UniqueOD/highest_jobs_decayed, value(UniqueOD/values / uint64(#dest), org));
