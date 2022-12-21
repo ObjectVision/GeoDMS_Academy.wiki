@@ -18,8 +18,7 @@
 -   [[4: Basic analyses with grid data (WORK IN PROGRESS)|Module 4, Basic analyses with grid data]]
 -   [[5a: Working with networks over a road network|Module 5a, Working with networks over a road network]]
 -   [[5b: Working with networks in a public transport setting|Module 5b, Working with networks in a public transport setting]]
--   [6: Doing land-use
-    allocation](Module_6:_Doing_land-use_allocation "wikilink")
+-   [[6: Allocating land-use|Module 6, Allocating land-use]]
     -   [Module 6b: Getting to know Land Use
         Scanner](Module_6b:_Getting_to_know_Land_Use_Scanner "wikilink")
     -   [Module 6c: Doing land-use allocation -
