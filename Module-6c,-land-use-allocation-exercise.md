@@ -81,6 +81,10 @@ We ask you to follow the steps below:
 <td></td>
 <td></td>
 <td><p><strong>Values in scenario script</strong></p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 <tr class="even">
 <td><p>Main group / Theme</p></td>
@@ -92,7 +96,8 @@ We ask you to follow the steps below:
 <td><p><strong>Agriculture</strong></p></td>
 </tr>
 <tr class="odd">
-<td><p><strong>Policy_maps</strong></p></td>
+<td><p><strong>Policy Maps</strong></p></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -100,8 +105,9 @@ We ask you to follow the steps below:
 <td></td>
 </tr>
 <tr class="even">
-<td><p>Spatial_plans</p></td>
+<td><p>Spatial Plans</p></td>
 <td><p>Residential</p></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -110,6 +116,11 @@ We ask you to follow the steps below:
 <tr class="odd">
 <td></td>
 <td><p>Industrial</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 <td></td>
 </tr>
 <tr class="even">
