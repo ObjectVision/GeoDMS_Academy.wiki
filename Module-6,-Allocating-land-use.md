@@ -41,8 +41,8 @@ In short, focus and purposes of land use modelling are:
 
 ### Introducing the Land Use Scanner
 
-[[images/LU_m100_m500.png]]
-*Current dominant land use per cell at the 100m (left) and 500m raster resolution.*
+[[images/LU_m100_m500.png]]<BR>
+_Current dominant land use per cell at the 100m (left) and 500m raster resolution._
 
 In this assignment we will use *Land Use Scanner*, an integrated land-use model that has been used for various policy related research projects. 
 Early applications include, among others, the simulation of future land use following different scenarios (e.g. Borsboom-van Beurden et al., 2007) and the evaluation of alternatives for a new national airport (Scholten et al., 1999). 
