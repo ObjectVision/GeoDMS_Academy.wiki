@@ -135,4 +135,4 @@ per cell from these calculation results are visually similar to the outcomes of 
 
 ------------------------------------------------------------------------
 
-Go to **next** module: [[Module 6b, Getting to know Land Use Scanner]]
+Go to **next** module: [[Module 6b, Getting to know the Land Use Scanner]]
