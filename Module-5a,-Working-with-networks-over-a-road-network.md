@@ -104,7 +104,7 @@ template MakeNetwork
 So this template interprets the first 7 arguments as these units/[attributes](attribute "wikilink")/parameters.
 Within this template you can refer to these case parameters as you would refer to any other item.
 
-<big>**If you want to deep dive into how the network is created, go to the following page [[Module 5, How to make a network]]. Otherwise, we skip that part for now and continue with the created network.**</big>
+<big>**If you want to deep dive into how the network is created, go to the following page [[I: How to make a network|Deepening I, How to make a network]]. Otherwise, we skip that part for now and continue with the created network.**</big>
 
 ## using a Dijkstra algorithm
 
