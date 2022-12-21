@@ -57,8 +57,8 @@ The model offers an integrated view on all types of land use. It deals with urba
 Edition comes in two versions: the version that is recommended for slower computers uses 351,000 cells of 500 by 500 meter to cover the Netherlands. The second version of the model covers the country at a 100 by 100 meter resolution (8,775,000 cells). 
 Because this version has much more spatial detail, calculation times are longer. 
 
-[[images/composition_m500.png]]
-"Example composition of a 500m cell"
+[[images/composition_m500.png]]<BR>
+_Example composition of a 500m cell_
 
 In the provided model version, each cell describes the relative proportion of all land-use types present at a location. 
 So, a cell can contain more than one type of land use, presenting a highly disaggregated description of the whole country. An individual cell with a 500m-resolution can, for example, have the composition as seen here on the right.
@@ -123,8 +123,8 @@ The demand for land is matched with the supply of suitable land, resulting in a 
 1.  a *continuous* description using heterogeneous cells to indicate the amount of land for each land-use type present at a specific location (as was explained previously).
 2.  a *discrete* description using homogenous cells to indicate the single dominant land use at a particular location.
 
-[[images/LUS_model.png]]
-*Basic layout Land Use Scanner model*
+[[images/LUS_model.png]]<BR>
+_Basic layout Land Use Scanner model_
 
 Each description of land use has its own allocation procedure. The continuous allocation uses a logit function to calculate the most probable land use at that location
 , whereas the discrete allocation uses a spatial optimization procedure that is solved though a form of linear programming. Appendix 1 briefly explains these different allocation procedures.
