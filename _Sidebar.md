@@ -19,7 +19,7 @@
 -   [[5a: Working with networks over a road network|Module 5a, Working with networks over a road network]]
 -   [[5b: Working with networks in a public transport setting|Module 5b, Working with networks in a public transport setting]]
 -   [[6: Allocating land-use|Module 6, Allocating land-use]]
-    -   [[6b: Getting to know Land Use Scanner|Module 6b, Getting to know Land Use Scanner]]
+    -   [[6b: Getting to know the Land Use Scanner|Module 6b, Getting to know the Land Use Scanner]]
     -   [Module 6c: Doing land-use allocation -
         Exercise](Module_6c:_Doing_land-use_allocation_-_Exercise "wikilink")
     -   [Module 6: Appendix 1 - Land Use Scanner
