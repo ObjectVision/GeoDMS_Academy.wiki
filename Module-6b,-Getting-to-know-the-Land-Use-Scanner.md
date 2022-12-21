@@ -144,6 +144,6 @@ In the menu-bar, click on File \> Exit and do not save the changes made to the c
 
 ------------------------------------------------------------------------
 
-Go to **previous** module: [[Module 6, Getting to know the Land Use Scanner]]
+Go to **previous** module: [[Module 6, Allocating land-use]]
 
 Go to **next** module: [[Module 6c, land-use allocation exercise]]
