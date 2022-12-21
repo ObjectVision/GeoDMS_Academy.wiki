@@ -86,6 +86,7 @@ We ask you to follow the steps below:
 <td><p>Main group / Theme</p></td>
 <td><p>Data layer</p></td>
 <td><p><strong>Residential</strong></p></td>
+<td><p><strong>Industrial</strong></p></td>
 </tr>
 <tr class="odd">
 <td><p><strong>Policy_maps</strong></p></td>
