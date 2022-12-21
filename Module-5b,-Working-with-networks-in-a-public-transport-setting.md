@@ -88,13 +88,15 @@ set of first stops as created in the step 'Creating the road network'. And simil
 
 <pre>
 unit&lt;uint64&gt; OD_traveltime_W_OV_W := 
-   dijkstra_m64('directed;startPoint(Node_rel,impedance,OrgZone_rel);endPoint(Node_rel,impedance,DstZone_rel);cut(OrgZone_max_imp);od:impedance,OrgZone_rel,DstZone_rel'
+   dijkstra_m64('directed;startPoint(Node_rel,impedance,OrgZone_rel);endPoint(Node_rel,impedance,DstZone_rel);cut(OrgZone_max_imp)
+
+;od:impedance,OrgZone_rel,DstZone_rel'
   ,StaticNet_subset/Duration[float32]
   ,StaticNet_subset/F1
   ,StaticNet_subset/F2
   //////
-  ,TransitionTypes/Org2StopWalk/Transition/NodeRef_O2S, TransitionTypes/Org2StopWalk/Transition/Duration[float32], TransitionTypes/Org2StopWalk/Transition/Org_rel
-  ,TransitionTypes/Stop2DestWalk/Transition/NodeRef_S2D, TransitionTypes/Stop2DestWalk/Transition/Duration[float32], TransitionTypes/Stop2DestWalk/Transition/Dest_rel
+  ,Org2StopWalk/Transition/NodeRef_O2S, Org2StopWalk/Transition/Duration[float32], Org2StopWalk/Transition/Org_rel
+  ,Stop2DestWalk/Transition/NodeRef_S2D, Stop2DestWalk/Transition/Duration[float32], Stop2DestWalk/Transition/Dest_rel
   ,MaxOVDuration
 );
 </pre>
