@@ -121,7 +121,6 @@ We ask you to follow the steps below:
 <td></td>
 <td></td>
 <td></td>
-<td></td>
 </tr>
 <tr class="even">
 <td></td>
