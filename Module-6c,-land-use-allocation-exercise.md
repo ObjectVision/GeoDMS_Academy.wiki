@@ -142,7 +142,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="even">
 <td></td>
-<td><p>Net_EHS03</p></td>
+<td><p>Net EHS03</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -151,7 +151,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="odd">
 <td><p>Water</p></td>
-<td><p>Intake_reservoir</p></td>
+<td><p>Intake reservoir</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -160,7 +160,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="even">
 <td></td>
-<td><p>Disaster_retention</p></td>
+<td><p>Disaster retention</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -169,7 +169,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="odd">
 <td></td>
-<td><p>Space_for_rivers</p></td>
+<td><p>Space for rivers</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -178,7 +178,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="even">
 <td></td>
-<td><p>Groundwater_protection</p></td>
+<td><p>Groundwater protection</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -187,7 +187,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="odd">
 <td></td>
-<td><p>Groundwater_intrusion</p></td>
+<td><p>Groundwater intrusion</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -195,7 +195,7 @@ We ask you to follow the steps below:
 <td></td>
 </tr>
 <tr class="even">
-<td><p><strong>Thematic_maps</strong></p></td>
+<td><p><strong>Thematic maps</strong></p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -223,7 +223,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="odd">
 <td><p>Accessibility</p></td>
-<td><p>Dist_mainports</p></td>
+<td><p>Dist mainports</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -232,7 +232,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="even">
 <td></td>
-<td><p>Dist_TrainStation</p></td>
+<td><p>Dist TrainStation</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -241,7 +241,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="odd">
 <td></td>
-<td><p>Dist_HighwayEntry</p></td>
+<td><p>Dist HighwayEntry</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -250,7 +250,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="even">
 <td></td>
-<td><p>Dist_100000inh</p></td>
+<td><p>Dist 100000 inh</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -259,7 +259,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="odd">
 <td></td>
-<td><p>Dist_100000jobs</p></td>
+<td><p>Dist 100000 jobs</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -268,7 +268,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="even">
 <td><p>Noise</p></td>
-<td><p>Perc_opp_gt_50dba</p></td>
+<td><p>Perc opp > 50dba</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -277,7 +277,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="odd">
 <td><p>NatureLandscape</p></td>
-<td><p>Landscape_quality4K</p></td>
+<td><p>Landscape quality4K</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -286,7 +286,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="even">
 <td></td>
-<td><p>Landscape_experience</p></td>
+<td><p>Landscape experience</p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -339,7 +339,7 @@ We ask you to follow the steps below:
 <td></td>
 </tr>
 <tr class="even">
-<td><p><strong>Distance_decay</strong></p></td>
+<td><p><strong>Distance decay</strong></p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -370,7 +370,7 @@ We ask you to follow the steps below:
 </tr>
 <tr class="odd">
 <td></td>
-<td><p>Amount of net_EHS03</p>
+<td><p>Amount of net EHS03</p>
 <p>area within 1km</p></td>
 <td></td>
 <td></td>
