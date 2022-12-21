@@ -133,5 +133,4 @@ This assignment uses the continuous allocation procedure, but the discrete alloc
 The outcomes of the continuous model version can be interpreted as the expected proportions of land to be used for the various types of land use. The predominant land-use maps depicting a single dominant land use
 per cell from these calculation results are visually similar to the outcomes of the discrete allocation process that - by definition - results in one land use type per grid cell.
 
-[ Go to next page
-](Module_6b:_Getting_to_know_Land_Use_Scanner "wikilink")
+Go to **next** module: [[Module 6b, Getting to know Land Use Scanner]]
