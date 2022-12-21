@@ -120,23 +120,25 @@ of decayed jobs that can be reach using public transport (or by foot or bike) at
 
 <pre>
 unit&lt;uint64&gt; OD_traveltime_W_OV_W :=
-   dijkstra_m64('directed;startPoint(Node_rel,impedance,OrgZone_rel);endPoint(Node_rel,impedance,DstZone_rel);cut(OrgZone_max_imp);od:impedance,OrgZone_rel,DstZone_rel'
+   dijkstra_m64('directed;startPoint(Node_rel,impedance,OrgZone_rel);endPoint(Node_rel,impedance,DstZone_rel)
+   ;cut(OrgZone_max_imp);od:impedance,OrgZone_rel,DstZone_rel'
   ,StaticNet_subset/Duration[float32]
   ,StaticNet_subset/F1
   ,StaticNet_subset/F2
   //////
-  ,TransitionTypes/Org2StopWalk/Transition/NodeRef_O2S, TransitionTypes/Org2StopWalk/Transition/Duration[float32], TransitionTypes/Org2StopWalk/Transition/Org_rel
-  ,TransitionTypes/Stop2DestWalk/Transition/NodeRef_S2D, TransitionTypes/Stop2DestWalk/Transition/Duration[float32], TransitionTypes/Stop2DestWalk/Transition/Dest_rel
+  ,Org2StopWalk/NodeRef_O2S, Org2StopWalk/Duration[float32], Org2StopWalk/Org_rel
+  ,Stop2DestWalk/NodeRef_S2D, Stop2DestWalk/Duration[float32], Stop2DestWalk/Dest_rel
   ,MaxOVDuration
 )
 {
    attribute&lt;float32&gt;         traveltime_min  := impedance / 60f;
    attribute&lt;Combine_OrgDest&gt; OD_number       := combine_data(Combine_OrgDest, OrgZone_rel, DstZone_rel);
    attribute&lt;float32&gt;         jobs            := dest/nr_jobs[float32][DstZone_rel];
-   attribute&lt;float32&gt;         decay_function  := traveltime_min == 0ft? 1fm: 1f / (1f + exp(ov_a + ov_b*log(traveltime_min) + ov_c*traveltime_min));
+   attribute&lt;float32&gt;         decay_function  := 
+       traveltime_min == 0ft? 1fm: 1f / (1f + exp(ov_a + ov_b*log(traveltime_min) + ov_c*traveltime_min));
    attribute&lt;float32&gt;         jobs_decayed    := MakeDefined(jobs* decay_function,0f);
-
-   attribute&lt;float32&gt;        jobs_reached_decayed (Org) := sum(UniqueOD/highest_jobs_decayed, value(UniqueOD/values / uint64(#dest), org));
+   attribute&lt;float32&gt;         jobs_reached_decayed (Org) := 
+      sum(UniqueOD/highest_jobs_decayed, value(UniqueOD/values / uint64(#dest), org));
 
    unit&lt;uint64&gt; UniqueOD := unique(OD_nummer)
    {
