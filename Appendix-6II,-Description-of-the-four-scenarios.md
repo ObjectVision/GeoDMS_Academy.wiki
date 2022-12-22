@@ -126,7 +126,7 @@ A more extensive description of the related basic assumptions and spatial implic
 <td><p><strong>Global Economy</strong></p><p><strong>A1_GE</strong></p></td><td><p><strong>Transatlantic Market</strong></p>
 <p><strong>A2_TM</strong></p></td><td><p><strong>Strong Europe</strong></p><p><strong>B1_SE</strong></p></td><td><p><strong>Regional Communities</strong></p><p><strong>B2_RC</strong></p></td></tr>
 <tr class="even">
-<td><h4 id="socio_economic_conditions">Socio-economic
+<td colspan="5"><h4 id="socio_economic_conditions">Socio-economic
 conditions</h4></td>
 <td></td>
 <td></td>
