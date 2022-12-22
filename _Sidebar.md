@@ -21,7 +21,7 @@
 -   [[6: Allocating land-use|Module 6, Allocating land-use]]
     -   [[6b: Getting to know the Land Use Scanner|Module 6b, Getting to know the Land Use Scanner]]
     -   [[6c: Land-use allocation example|Module 6c, land use allocation exercise]]
-    -   [[[Appendix I, Land Use Scanner Background|Appendix 6I, Land Use Scanner Background]]
+    -   [[Appendix I, Land Use Scanner Background|Appendix 6I, Land Use Scanner Background]]
     -   [Module 6: Appendix 2 - Description of the four
         scenarios](Module_6:_Appendix_2_-_Description_of_the_four_scenarios "wikilink")
 
