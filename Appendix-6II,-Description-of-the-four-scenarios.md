@@ -159,14 +159,7 @@ areas, but some nature areas are restricted. Accessibility by road and
 by rail are important</p></td>
 <td><p>Valuable, people also like to go into nature areas</p></td>
 </tr>
-<tr class="odd">
-<td><h4 id="general_and_sector_specific_spatial_policy">General and
-sector-specific spatial policy</h4></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
+<tr class="odd"><td colspan="5"><h4 id="general_and_sector_specific_spatial_policy">General and sector-specific spatial policy</h4></td></tr>
 <tr class="even">
 <td><p><em>Economic orientation</em></p></td>
 <td><p>Free market prevails, globalisation</p></td>
@@ -227,14 +220,7 @@ management</p></td>
 <td><p>Restrictions on urbanisation in designated areas</p></td>
 <td><p>Restrictions on urbanisation in designated areas</p></td>
 </tr>
-<tr class="even">
-<td><h4 id="expected_spatial_developments">Expected spatial
-developments</h4></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
+<tr class="even"><td colspan="5"><h4 id="expected_spatial_developments">Expected spatial developments</h4></td></tr>
 <tr class="odd">
 <td><p>Urbanisation</p></td>
 <td><p>Urban sprawl in rural areas. Accessibility by road to and from
