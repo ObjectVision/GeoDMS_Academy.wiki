@@ -4,10 +4,9 @@
 ## introduction
 
 The
-['Startanalyse'](https://www.pbl.nl/publicaties/startanalyse-aardgasvrije-buurten-2020) calculates and presents the national costs of five strategies to heat buildings without the use of natural gas. 
-It is an important instrument in the energy transition in the Netherlands.
+['Startanalyse'](https://www.pbl.nl/publicaties/startanalyse-aardgasvrije-buurten-2020) calculates and presents the national costs of five strategies to heat buildings without the use of natural gas. It is an important instrument in the energy transition in the Netherlands.
 
-The results are calculated with the [Vesta model](https://www.pbl.nl/modellen/vesta), implemented in the [[GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink")
+The results are calculated with the [Vesta model](https://www.pbl.nl/modellen/vesta), implemented in the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink")
 
 In this module you will learn how to install the model, understand the basic components and how to make small adjustments to the model. 
 We advice to first finish the modules 0, 1 and 2 of the [GeoDMS Academy](Home "wikilink") before starting this module.
