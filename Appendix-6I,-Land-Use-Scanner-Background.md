@@ -47,6 +47,6 @@ The regions for which the claims are specified may partially overlap, but for ea
 
 ----------------------------------------------------------------------------------------------------
 
-Go to **previous** module: [[Module 6b, Getting to know the Land Use Scanner]]
+Go to **previous** module: [[Module 6c, land use allocation exercise]]
 
-Go to **next** page: [[Appendix 6I, Land Use Scanner Background]]
+Go to **next** page: [[Appendix 6II, Description of the four scenarios]]
