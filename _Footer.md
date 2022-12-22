@@ -1,2 +1,2 @@
-[[images/footer_academy.png]]
+_GeoDMS Academy_ (c) Object Vision BV
 
