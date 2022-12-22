@@ -19,11 +19,11 @@ _**X<sub>cj</sub> := a<sub>j</sub> · b<sub>c</sub> · exp (ß·s<sub>cj</sub>)*
 
 In which:
 
--   X<sub>cj</sub> is the expected amount of land in cell c that will be used for land-use type j.
--   a<sub>j</sub> is the demand balancing factor that ensures that the total amount of allocated land for land-use type j equals the sector-specific claim.
--   b<sub>c</sub> is the supply balancing factor that makes sure the total amount of allocated land in cell c does not exceed the amount of land that is available for that particular cell.
--   ß is a parameter that allows for the tuning of the model. A higher value for ß makes the suitability more important in the allocation and will lead to a more mixed use land pattern, strongly following the suitability pattern. A low value will produce a more homogenous land-use pattern.
--   s<sub>cj</sub> is the suitability of cell c for land-use type
+-   _**X<sub>cj</sub>**_ is the expected amount of land in cell c that will be used for land-use type j.
+-   _**a<sub>j</sub>**_ is the demand balancing factor that ensures that the total amount of allocated land for land-use type j equals the sector-specific claim.
+-   _**b<sub>c</sub> **_is the supply balancing factor that makes sure the total amount of allocated land in cell c does not exceed the amount of land that is available for that particular cell.
+-   _**ß**_ is a parameter that allows for the tuning of the model. A higher value for ß makes the suitability more important in the allocation and will lead to a more mixed use land pattern, strongly following the suitability pattern. A low value will produce a more homogenous land-use pattern.
+-   _**s<sub>cj</sub>**_ is the suitability of cell c for land-use type
     j, based on its physical properties, operative policies and neighbourhood relations.
 
 The outcomes of the model are thus based on various external model results, a probability approach and many operational choices of the model user. 
