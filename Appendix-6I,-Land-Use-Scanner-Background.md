@@ -15,7 +15,7 @@ This probability is, given its definition, expressed as a value between 0 and 1,
 that location for that specific type of use, in relation to the total utility of all possible uses. The utility of a location is in our case expressed as the suitability for a certain use. In combination with the constraints related to demand for land and the amount of available land
 per cell the following doubly constrained logit-model can be formulated:
 
-*X*<sub>*c**j*</sub> := *a*<sub>*j*</sub> · *b*<sub>*c*</sub> · exp (*ß*·*s*<sub>*c**j*</sub>)
+_X<sub>cj</sub> := a<sub>j</sub> · b<sub>c</sub> · exp (ß·s<sub>cj</sub>)_
 
 In which:
 
