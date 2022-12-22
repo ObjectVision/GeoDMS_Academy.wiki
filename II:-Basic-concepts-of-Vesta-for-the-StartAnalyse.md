@@ -7,7 +7,7 @@ The
 ['Startanalyse'](https://www.pbl.nl/publicaties/startanalyse-aardgasvrije-buurten-2020) calculates and presents the national costs of five strategies to heat buildings without the use of natural gas. 
 It is an important instrument in the energy transition in the Netherlands.
 
-The results are calculated with the [Vesta model](https://www.pbl.nl/modellen/vesta), implemented in the [GeoDMS.](GeoDMS "wikilink")
+The results are calculated with the [Vesta model](https://www.pbl.nl/modellen/vesta), implemented in the [[GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink")
 
 In this module you will learn how to install the model, understand the basic components and how to make small adjustments to the model. 
 We advice to first finish the modules 0, 1 and 2 of the [GeoDMS Academy](Home "wikilink") before starting this module.
@@ -17,7 +17,7 @@ We advice to first finish the modules 0, 1 and 2 of the [GeoDMS Academy](Home "w
 Perform the following steps to make the Vesta model run on your local
 machine:
 
-1.  Install a recent version of the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") software from the [Software Setup](https://github.com/ObjectVision/GeoDMS/wiki/GeoDms_Setups "wikilink") page, we tested  this module with version 7.311.
+1.  Install a recent version of the GeoDMS software from the [Software Setup](https://github.com/ObjectVision/GeoDMS/wiki/GeoDms_Setups "wikilink") page, we tested  this module with version 7.311.
 2.  Download the model from: [<https://github.com/RuudvandenWijngaart/VestaDV>](https://github.com/RuudvandenWijngaart/VestaDV). If your use GIT, you can make a GIT clone of the project. If not, you can also download the project as a zip file. 
     Activate the green Code button and select the option: *Download ZIP*. Unzip the downloaded project on your local machine to a project folder, e.g. *D:\prj\Vesta*.
 3.  Download the SourceData. The whole dataset can be downloaded from: <https://dataportaal.pbl.nl/downloads/VESTA/>. For this module we make a small dataset available to get you acquainted with the model, 
