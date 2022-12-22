@@ -12,11 +12,11 @@ X_{cj} := a_j \cdot b_c \cdot \exp(\beta \cdot s_{cj})
 $$
 
 In which:
-* _**X<sub>cj</sub>**_ is the expected amount of land in cell c that will be used for land-use type j.
+* $X_cj</sub>$ is the expected amount of land in cell c that will be used for land-use type j.
 * $a_j$ is the demand balancing factor that ensures that the total amount of allocated land for land-use type j equals the sector-specific claim.
-* $$b_c$$ is the supply balancing factor that makes sure the total amount of allocated land in cell c does not exceed the amount of land that is available for that particular cell.
-* $$(\beta$$ is a parameter that allows for the tuning of the model. A higher value for \(\beta\) makes the suitability more important in the allocation and will lead to a more mixed use land pattern, strongly following the suitability pattern. A low value will produce a more homogenous land-use pattern.
-* $$(s_{cj}$$ is the suitability of cell c for land-use type j, based on its physical properties, operative policies and neighbourhood relations.
+* $b_c$ is the supply balancing factor that makes sure the total amount of allocated land in cell c does not exceed the amount of land that is available for that particular cell.
+* $(\beta$ is a parameter that allows for the tuning of the model. A higher value for \(\beta\) makes the suitability more important in the allocation and will lead to a more mixed use land pattern, strongly following the suitability pattern. A low value will produce a more homogenous land-use pattern.
+* $(s_{cj}$ is the suitability of cell c for land-use type j, based on its physical properties, operative policies and neighbourhood relations.
 
 The outcomes of the model are thus based on various external model results, a probability approach and many operational choices of the model user. The results should therefore not be interpreted as an exact prediction for a particular location but rather as a probable spatial pattern of land-use change.
 
@@ -30,7 +30,7 @@ This allocation is subject to the following constraints:
 
 or, mathematically:
 
-\( \max ( s_{cj} \cdot X_{cj} ) \)
+$$ \max ( s_{cj} \cdot X_{cj} )$$
 
 subject to: 
 * \(X_{cj} \ge 0 \)  for each c and j;
