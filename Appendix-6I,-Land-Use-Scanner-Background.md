@@ -44,3 +44,9 @@ in which:
 * $H_{jr}$ is the maximum claim for land-use type j in region r.
 
 The regions for which the claims are specified may partially overlap, but for each land-use type j, a grid cell c can only be related to one pair of minimum and maximum claims. Since all of these constraints relate Xcj to one minimum claim, one maximum claim (which cannot both be binding) and one grid cell with a capacity of 1 hectare, it follows that if all minimum and maximum claims are integers and feasible solutions exist, the set of optimal solutions is not empty and cornered by basic solutions in which each Xcj is either 0 or 1 hectare.
+
+----------------------------------------------------------------------------------------------------
+
+Go to **previous** module: [[Module 6b, Getting to know the Land Use Scanner]]
+
+Go to **next** page: [[Appendix 6I, Land Use Scanner Background]]
