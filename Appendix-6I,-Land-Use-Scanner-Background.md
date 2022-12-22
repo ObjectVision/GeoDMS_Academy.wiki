@@ -20,7 +20,7 @@ In which:
 
 The outcomes of the model are thus based on various external model results, a probability approach and many operational choices of the model user. The results should therefore not be interpreted as an exact prediction for a particular location but rather as a probable spatial pattern of land-use change.
 
-#Discrete allocation
+# Discrete allocation
 The discrete allocation approach allocates equal units of land (cells) to those land-use types that have the highest suitability, taking into account the regional land-use demand. This discrete allocation problem defined as a form of linear programming. The solution of which is considered optimal when the sum of all suitability values corresponding to the allocated land use is maximal. 
 
 This allocation is subject to the following constraints:
