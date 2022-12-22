@@ -96,5 +96,4 @@ In the new file an attribute name is different, edit your configuration (not the
 3.  Configure a new indicator: H0 at a logical place, with the percentage of the current houses (*bestaande Woningen)* with label B relative to all *bestaande woningen*. *Tip: aggregate the item:
     BeginSituatie/Bebouwing/BestaandeWoning/energielabel/DataValue over  the [relation](https://github.com/ObjectVision/GeoDMS/wiki/relation "wikilink") BeginSituatie/Bebouwing/BestaandeWoning/PlanRegio_rel* with an
     [aggregation function](https://github.com/ObjectVision/GeoDMS/wiki/Aggregation_functions "wikilink"). The [iif](https://github.com/ObjectVision/GeoDMS/wiki/iif "wikilink") function may also come in handy.
-4.  Export the *LeidraadResultaten/StartJaar/PlanregioResults/Hoofdindicatoren/Table* at the neighborhood level to an [ESRI Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI_Shapefile "wikilink"). Tip: see module: [Module 2B:
-    Storing different data sources](https://github.com/ObjectVision/GeoDMS/wiki/Module_2B:_Storing_different_data_sources "wikilink").
+4.  Export the *LeidraadResultaten/StartJaar/PlanregioResults/Hoofdindicatoren/Table* at the neighborhood level to an [ESRI Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI_Shapefile "wikilink"). Tip: see module: [[Module 2B, Storing different data sources]].
