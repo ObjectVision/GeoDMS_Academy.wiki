@@ -1,2 +1,2 @@
-_GeoDMS Academy_ (c) Object Vision BV
+_GeoDMS Academy_ &copy;  Object Vision BV
 
