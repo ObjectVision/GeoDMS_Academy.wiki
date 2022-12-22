@@ -33,14 +33,14 @@ or, mathematically:
 $$ max ( s_{cj} \cdot X_{cj} $$
 
 subject to: 
-* $(X_{cj} \ge 0 $  for each c and j;
-* $(\sum_j M_{cj} = 1ha $  for each c;
-* $(L_{jr} \le \sum_{c \in r} M_{cj} \le H_{jr} $  for each j and r for which claims are specified;
+* $X_{cj} \ge 0$  for each c and j;
+* $\sum_j M_{cj} = 1ha$  for each c;
+* $L_{jr} \le \sum_{c \in r} M_{cj} \le H_{jr}$  for each j and r for which claims are specified;
 
 in which:
-* $(X_{cj}$ is the amount of land allocated to cell c to be used for land-use type j;
-* $(s_{cj}$ is the suitability of cell c for land-use type j;
-* $(L_{jr}$ is the minimum claim for land-use type j in region r; and
-* $(H_{jr}$ is the maximum claim for land-use type j in region r.
+* $X_{cj}$ is the amount of land allocated to cell c to be used for land-use type j;
+* $s_{cj}$ is the suitability of cell c for land-use type j;
+* $L_{jr}$ is the minimum claim for land-use type j in region r; and
+* $H_{jr}$ is the maximum claim for land-use type j in region r.
 
 The regions for which the claims are specified may partially overlap, but for each land-use type j, a grid cell c can only be related to one pair of minimum and maximum claims. Since all of these constraints relate Xcj to one minimum claim, one maximum claim (which cannot both be binding) and one grid cell with a capacity of 1 hectare, it follows that if all minimum and maximum claims are integers and feasible solutions exist, the set of optimal solutions is not empty and cornered by basic solutions in which each Xcj is either 0 or 1 hectare.
