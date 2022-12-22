@@ -30,7 +30,7 @@ This allocation is subject to the following constraints:
 
 or, mathematically:
 
-$$ max ( s_{cj} \cdot X_{cj} $$
+$$ max ( s_{cj} \cdot X_{cj}) $$
 
 subject to: 
 * $X_{cj} \ge 0$  for each c and j;
