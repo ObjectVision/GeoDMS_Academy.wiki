@@ -384,12 +384,10 @@ We ask you to follow the steps below:
 *Note Building lots supply ready-to-build land to urban types of use. Since it only supplies land and no new building lots are created in simulation, the total area of this land-use type will decrease to around 0 hectares in most scenarios. In scenarios with limited demand for new
 developments building lots may remain vacant at their current locations. Therefore, you do not need to fill in suitability values for building lots.*
 
-[Module 6: Appendix 1 - Land Use Scanner
-Background](Module_6:_Appendix_1_-_Land_Use_Scanner_Background "wikilink")
-
-[Module 6: Appendix 2 - Description of the four
-scenarios](Module_6:_Appendix_2_-_Description_of_the_four_scenarios "wikilink")
-
 ------------------------------------------------------------------------
+
+Go to **previous** module: [[Module 6b, Loading different data sources]]
+
+Go to **next** page: [[Appendix 6I, Land Use Scanner Background]]
 
 
