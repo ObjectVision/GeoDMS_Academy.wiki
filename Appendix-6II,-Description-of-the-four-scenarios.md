@@ -245,3 +245,7 @@ promoted</p></td>
 </tr>
 </tbody>
 </table>
+
+------------------------------------------------------------------------
+
+Go to **previous** page: [[Appendix 6I, Land Use Scanner Background]]
