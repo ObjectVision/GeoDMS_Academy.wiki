@@ -1,2 +1,2 @@
-_GeoDMS Academy_ &copy;  Object Vision BV
+_GeoDMS Academy_ <p align="right">&copy;  Object Vision BV</p>
 
