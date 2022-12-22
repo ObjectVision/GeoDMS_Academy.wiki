@@ -117,24 +117,14 @@ A more extensive description of the related basic assumptions and spatial implic
 </tr>
 </tbody>
 </table>
-<p>Expected land use (hectares) in 2040 following the four scenarios,
-compared to the current situation (2010), source: WLO (2006), adapted by
-SPINlab - Vrije Universiteit Amsterdam</p>
+<p>Expected land use (hectares) in 2040 following the four scenarios, compared to the current situation (2010), source: WLO (2006), adapted by SPINlab - Vrije Universiteit Amsterdam</p>
 <table>
-<caption>Basic assumptions and related spatial implications for the
-scenarios</caption>
+<B>Basic assumptions and related spatial implications for the scenarios</B>
 <tbody>
 <tr class="odd">
 <td></td>
-<td><p><strong>Global Economy</strong></p>
-<p><strong>A1_GE</strong></p></td>
-<td><p><strong>Transatlantic Market</strong></p>
-<p><strong>A2_TM</strong></p></td>
-<td><p><strong>Strong Europe</strong></p>
-<p><strong>B1_SE</strong></p></td>
-<td><p><strong>Regional Communities</strong></p>
-<p><strong>B2_RC</strong></p></td>
-</tr>
+<td><p><strong>Global Economy</strong></p><p><strong>A1_GE</strong></p></td><td><p><strong>Transatlantic Market</strong></p>
+<p><strong>A2_TM</strong></p></td><td><p><strong>Strong Europe</strong></p><p><strong>B1_SE</strong></p></td><td><p><strong>Regional Communities</strong></p><p><strong>B2_RC</strong></p></td></tr>
 <tr class="even">
 <td><h4 id="socio_economic_conditions">Socio-economic
 conditions</h4></td>
