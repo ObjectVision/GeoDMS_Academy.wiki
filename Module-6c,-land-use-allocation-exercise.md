@@ -386,7 +386,7 @@ developments building lots may remain vacant at their current locations. Therefo
 
 ------------------------------------------------------------------------
 
-Go to **previous** module: [[Module 6b, Loading different data sources]]
+Go to **previous** module: [[Module 6b, Getting to know the Land Use Scanner]]
 
 Go to **next** page: [[Appendix 6I, Land Use Scanner Background]]
 
