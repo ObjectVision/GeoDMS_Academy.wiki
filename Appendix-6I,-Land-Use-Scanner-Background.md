@@ -42,7 +42,7 @@ This allocation is subject to the following constraints:
 
 or, mathematically:
 
-max (s<sub>cj</sub>·X<sub>cj</sub>)
+_**max(s<sub>cj</sub>·X<sub>cj</sub>)**_
 
 subject to:
 
