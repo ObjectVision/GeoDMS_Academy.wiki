@@ -2,14 +2,14 @@
 
 *learning objective: How to use the GeoDMS to allocate land use*
 
-### Land Use Scanner – Student Edition
+### Land Use Scanner – demo version
 
 The Land Use Scanner Student Edition provides an example model configuration and the geographic data. 
 It allows you to experiment with land-use modelling and contains an assignment that serves as a first introduction to the modelling environment that is used at various research institutes worldwide to support spatial planning.
 
 *This exercise is created by the SPINlab of the Vrije Universiteit Amsterdam (Eric Koomen) and is adapted for this Academy.*
 
-[DOWNLOAD PROJECT HERE](https://surfdrive.surf.nl/files/index.php/s/OGm4qFCFgulzqVw)
+[[DOWNLOAD PROJECT HERE|https://github.com/ObjectVision/LandUseModelling/archive/refs/heads/main.zip]]
 
 ### Introduction: What is Land Use Modelling?
 
