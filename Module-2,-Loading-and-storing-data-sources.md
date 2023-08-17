@@ -21,7 +21,7 @@ For both loading and storing data, we use a software component, called a [Storag
 
 In the following three modules you will learn how to configure data sources for:
 
-[[Module 2A, Loading different data sources]
+[[Module 2A, Loading different data sources]]
 
 [[Module 2B, Storing different data sources]]
 
