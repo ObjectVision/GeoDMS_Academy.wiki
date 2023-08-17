@@ -160,9 +160,9 @@ Instead of looking at the travel time to multiple destinations, we could also be
 
 Instead of using the *impedance_matrix* we will now use the *impedance_table* variant:
 
-<pre>
-dijkstra_s('bidirectional(link_flag);startPoint(Node_rel)
-</pre>
+```
+impedance_table('bidirectional(link_flag);startPoint(Node_rel)
+```
 
 ### What else?
 
