@@ -29,15 +29,9 @@ The GeoDMS is less suitable to:
 
 ## GUI and scripts
 
-Working and modelling with GeoDMS consists of two components, the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS_GUI) graphical user interface (GUI) and a [text editor](https://github.com/ObjectVision/GeoDMS/wiki/Configuration_File_Editor).
+Working and modelling with GeoDMS consists of two components, the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS_GUI) graphical user interface (GUI) and a [text editor](https://github.com/ObjectVision/GeoDMS/wiki/Configuration_File_Editor). With the GeoDMS GUI you open a GeoDMS [configuration file](https://github.com/ObjectVision/GeoDMS/wiki/Configuration_File). In such a file, commands to read data, [expressions](https://github.com/ObjectVision/GeoDMS/wiki/Expression) to perform analyses, [visualisation styles](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation_Style) to show data and export outputs are specified.
 
-With the GeoDMS GUI you open a GeoDMS [configuration file](https://github.com/ObjectVision/GeoDMS/wiki/Configuration_File). In such a file, commands to read data, [expressions](https://github.com/ObjectVision/GeoDMS/wiki/Expression) to perform analyses, [visualisation styles](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation_Style) to show data and export outputs are specified.
-
-In desktop GIS applications (QGIS, ArcGIS) analysing and modelling can be done with menu functions. In the GeoDMS all analysis steps need to be scripted.
-
-This academy focuses on how to read, understand and write these scripts, the key concepts of the GeoDMS and the grammar of the GeoDMS language.
-
-The [User Guide](https://github.com/ObjectVision/GeoDMS/wiki/User_Guide) can be used as a guide and reference on how to work with the GeoDMS GUI.
+In desktop GIS applications (QGIS, ArcGIS) analysing and modelling can be done with menu functions. In the GeoDMS all analysis steps need to be scripted. This academy focuses on how to read, understand and write these scripts, the key concepts of the GeoDMS and the grammar of the GeoDMS language. The [User Guide](https://github.com/ObjectVision/GeoDMS/wiki/User_Guide) can be used as a guide and reference on how to work with the GeoDMS GUI.
 
 ## outline of this academy
 
