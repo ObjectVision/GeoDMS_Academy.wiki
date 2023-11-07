@@ -14,7 +14,7 @@ A big difference between a public transport model and a 'simple' road model, is 
 
 The figure below gives an example of possible routes we can take from point A to B if we depart at exactly 7.00h in the morning. In route A, we first have to walk a bit to reach a tram stop, and a relevant tram departs at 7.11h, whereas a relevant train departs at 7.12h at the train stop. In both instances, departing at exactly 7.00h is not needed, so we first wait a couple of minutes and then set off (of course, in reality, we might depart earlier to get ourselves a buffer). From the four possible routes in this example, route A will us there the earliest. However, route A takes 18 minutes without the initial waiting and route B takes 15 minutes. So, while route B has the shortest travel time, the model chooses route A because that will get us there the earliest from our set departure time. This is an important factor to remember when using such a model.
 
-[[images/OVtransport.png]]
+![image](https://github.com/ObjectVision/GeoDMS_Academy/assets/48675272/d1b71ee0-9682-46b2-80ee-c439981471cd)
 
 ## Components
 
