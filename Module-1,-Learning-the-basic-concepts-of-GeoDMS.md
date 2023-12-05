@@ -13,13 +13,13 @@ Data items in the GeoDMS can be parameters or attributes.
 Each attribute has:
 -   a [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain_unit), which defines the entity (the table). For example, we have a data set with provinces in the Netherlands. As the Netherlands has 12 provinces, the domain unit has 12 rows, one row for each province. For this domain unit, we have data about each province: for example name, number of inhabitants, surface, and [geometry](https://github.com/ObjectVision/GeoDMS/wiki/geometry). In the GeoDMS, these are different [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute)s for the same domain unit: province.
 
-A parameter is always single value, not belonging to a defined domain. 
+So, if we would see a data set as a table, the number of rows (and its fixed order) is the domain unit and the columns represent an attribute of that domain unit
+
+Except for attributes, a data item can also be a [parameter](https://github.com/ObjectVision/GeoDMS/wiki/parameter). A parameter is a data item with a domain unit of just one row (one value). For a parameter, no domain unit has to be configured.
 
 Data items refer to data, which can be numbers, text, booleans or coordinates. To inform the GeoDMS about the kind of data, each data item has also:
 
--   a [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values_unit), which defines the [value type](https://github.com/ObjectVision/GeoDMS/wiki/Value_Type) and the [metric](https://github.com/ObjectVision/GeoDMS/wiki/metric). The Value_Type defines the type of values (string, integer, boolean), the metric the semantics of the values (meter, second, euro).
-
-So, if we would see a data set as a table, the number of rows (and its fixed order) is the domain unit and the columns represent an attribute of that domain unit
+-   a [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values_unit), which defines the [value type](https://github.com/ObjectVision/GeoDMS/wiki/Value_Type) and the [metric](https://github.com/ObjectVision/GeoDMS/wiki/metric). The value type defines the type of values (string, integer, boolean), the metric the semantics of the values (meter, second, euro).
 
 examples:
 
@@ -29,8 +29,6 @@ attribute&lt;nr_inh&gt; inhabitants    (province);
 attribute&lt;m2&gt;     surface        (province);
 attribute&lt;rdc&gt;    geometry (poly, province); //<I>poly indicates coordinates need to be interpreted as a polygon.</I>
 </pre>
-
-Except for attributes, a data item can also be a [parameter](https://github.com/ObjectVision/GeoDMS/wiki/parameter). A parameter is a data item with a domain unit of just one row (one value). For a parameter, no domain unit has to be configured.
 
 ### structuring items
 
