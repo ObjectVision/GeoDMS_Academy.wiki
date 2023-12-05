@@ -18,7 +18,7 @@ The GeoDMS is especially suitable for applications with one or more of the follo
 -   modelling/analysing with large geographical datasets, such as large grids, building registers, or road networks;
 -   combining multiple calculation steps to reach a certain result;
 -   parameterise calculation schemes to perform scenario analyses and compare their results;
--   discrete allocation under capacity restrictions, [accessibility](https://github.com/ObjectVision/GeoDMS/wiki/accessibility) and network
+-   discrete allocation under capacity restrictions, [accessibility](https://github.com/ObjectVision/AccessibilityModelling/wiki/home) and network
     calculations/assignments;
 -   being able to reproduce and understand what you calculated last week, and transfer your model logic to your successor.
 
