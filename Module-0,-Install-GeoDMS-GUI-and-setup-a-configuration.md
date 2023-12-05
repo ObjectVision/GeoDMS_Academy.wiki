@@ -24,10 +24,9 @@ Your GeoDMS GUI should now look like this:
 
 [[images/Academy_module0_screen1.png]]
 
-## Settings
+## settings
 
-In the GeoDMS GUI, with the menu option: Settings, relevant options can be set.
-Most default settings are fine, but some settings are regularly overruled.
+In the GeoDMS GUI, with the menu option: Settings, relevant options can be set. Most default settings are fine, but some settings are regularly overruled.
 
 #### 1) Your machine-specific drives/folders
 
