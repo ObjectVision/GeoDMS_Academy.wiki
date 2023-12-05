@@ -47,7 +47,7 @@ From the GeoDMS GUI treeview, you can activate the corresponding line in a confi
 
 We recommend using the [text editor:](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-File-Editor) [Notepad++,](https://notepad-plus-plus.org/downloads). A language file for each software release is available in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDmsVersion).  
 
-For instructions on how to import the language file into Notepad++ see [Setup GeoDMS language file in Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup_GeoDMS_language_file_in_Notepad++)
+For instructions on how to import the language file into Notepad++ see [Setup GeoDMS language file in Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup-GeoDMS-language-file-in-Notepad++)
 
 To make sure GeoDMS understands where Notepad++ is installed, select your application with the folder button next to application. 
 The application control shows the path of the editor, e.g.: "C:/Program Files/Notepad++/Notepad++.exe"
