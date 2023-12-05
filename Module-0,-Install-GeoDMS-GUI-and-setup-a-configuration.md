@@ -12,7 +12,7 @@
 
 1.  Download your first configuration [here](https://www.geodms.nl/downloads/GeoDMS_Academy/geodms_academy_my_first_configuration_20210510.zip)
 2.  Unzip it in a project-specific folder, which we call the ProjDir-folder, for example "C:/ProjDir/FirstConfig".
-3.  The root configuration file to be opened is usually located in the cfg subfolder of the ProjDir, also called the ConfigDir, and often called something like stam.dms. In this example, the file is called: *basics_my_first_geodms_project.dms.* So the file to be opened is something like: "C:/ProjDir/FirstConfig/cfg/basics_my_first_geodms_project.dms". For a broader overview of the suggested folder structures see [Folders and Placeholders](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders).
+3.  The root configuration file to be opened is usually located in the cfg subfolder of the ProjDir, also called the ConfigDir, and often called something like stam.dms. In this example, the file is called: *basics_my_first_geodms_project.dms.* So the file to be opened is something like: "C:/ProjDir/FirstConfig/cfg/basics_my_first_geodms_project.dms". For a broader overview of the suggested folder structures see [Folders and Placeholders](https://github.com/ObjectVision/GeoDMS/wiki/Folders-and-Placeholders).
 
 ## open configuration
 
