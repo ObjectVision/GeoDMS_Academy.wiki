@@ -4,7 +4,7 @@
 
 ## key concepts
 
-We start with some key concepts, fundamental to understand the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki). The GeoDMS structures all elements for modelling in a hierarchical structure (a tree). Therefore all items are called [tree items. Each tree item has a](https://github.com/ObjectVision/GeoDMS/wiki/Tree-item) [name](https://github.com/ObjectVision/GeoDMS/wiki/Naming-conventions). Tree items can have different roles, we will discuss them in the different modules. Items that refer to data, with which calculations can be made, are called [data items](https://github.com/ObjectVision/GeoDMS/wiki/Data-item).
+We start with some key concepts, fundamental to understand the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki). The GeoDMS structures all elements for modelling in a hierarchical structure (a tree). Therefore all items are called [tree items](https://github.com/ObjectVision/GeoDMS/wiki/Tree-item) . Each tree item has a [name](https://github.com/ObjectVision/GeoDMS/wiki/Naming-conventions). Tree items can have different roles, we will discuss them in the different modules. Items that refer to data, with which calculations can be made, are called [data items](https://github.com/ObjectVision/GeoDMS/wiki/Data-item).
 
 ### data item
 
