@@ -16,7 +16,7 @@
 
 ## open configuration
 
-1.  Start the installed [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS_GUI)
+1.  Start the installed [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-GUI)
 2.  Go to the menu option: *File \> Open Configuration File*, navigate to and open the *basics_my_first_geodms_project.dms* file.
 3.  Select the *my_first_param* parameter in the treeview (at the left) and double-click on this item to see the contents in a table. Moving your mouse to the right border of the table presents a mouse pointer with two arrows. Keep the mouse pressed to adjust the column width, to make the text fit in the table.
 
