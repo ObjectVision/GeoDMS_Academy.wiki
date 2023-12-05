@@ -24,10 +24,9 @@ Your GeoDMS GUI should now look like this:
 
 [[images/Academy_module0_screen1.png]]
 
-## set options
+## Settings
 
 In the GeoDMS GUI, with the menu option: Settings, relevant options can be set.
-
 Most default settings are fine, but some settings are regularly overruled.
 
 #### 1) Your machine-specific drives/folders
@@ -40,7 +39,7 @@ The machine-specific drives/folders for SourceDataDir and LocalDataDir can be se
 
 [[images/SettingsFolders.png]]
 
-By default, GeoDMS looks for SourceData in C:/SourceData and LocalData in C:/LocalData. You can configure your machine-specific folders here.
+By default, the GeoDMS looks for SourceData in C:/SourceData and LocalData in C:/LocalData. You can configure your machine-specific folders here.
 
 We advise to configure the LocalDataDir not to a network drive, as the CalcCache will be stored in this folder.
 
