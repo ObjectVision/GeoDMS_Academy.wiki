@@ -26,10 +26,7 @@ Your GeoDMS GUI should now look like this:
 
 ## set options
 
-In the GeoDMS GUI, with the menu option: Tools > Options, relevant options can be set.
-
--   Make sure the option: *Show Hidden Items* is enabled to show the *Advanced* tab
--   The *Configuration* tab is only shown if a configuration is loaded.
+In the GeoDMS GUI, with the menu option: Settings, relevant options can be set.
 
 Most default settings are fine, but some settings are regularly overruled.
 
@@ -39,7 +36,7 @@ In the GeoDMS we often refer to a [SourceData](https://github.com/ObjectVision/G
 
 In configurations %SourceDataDir% and %LocalDataDir% are Placeholders.
 
-The machine-specific drives/folders for SourceDataDir and LocalDataDir can be set with the Tools \> Options \> Advanced Dialog:
+The machine-specific drives/folders for SourceDataDir and LocalDataDir can be set with the Settings \> Local machine Options:
 
 [[images/ToolsOptionsAdvanced.png]]
 
