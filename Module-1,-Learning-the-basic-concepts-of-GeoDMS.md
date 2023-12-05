@@ -59,11 +59,11 @@ container region
    attribute&lt;rdc&gt;    geometry (poly);
 }</pre>
 
-The first example uses a generic structuring element, the container. In the second example, the unit is the domain unit for the attribute but also has a similar structuring function. As the unit is the [parent item](https://github.com/ObjectVision/GeoDMS/wiki/parent_item) and the domain unit of all the configured attributes, the GeoDMS derives the domain unit for these attributes from the parent item and does not have to be configured.
+The first example uses a generic structuring element, the container. In the second example, the unit is the domain unit for the attribute but also has a similar structuring function. As the unit is the [parent item](https://github.com/ObjectVision/GeoDMS/wiki/parent-item) and the domain unit of all the configured attributes, the GeoDMS derives the domain unit for these attributes from the parent item and does not have to be configured.
 
 Some basic syntax rules:
 
--   Attributes are configured with values units between \<\> characters in front of the [name](https://github.com/ObjectVision/GeoDMS/wiki/Tree_item_name) and domain units between () characters after the name.
+-   Attributes are configured with values units between \<\> characters in front of the [name](https://github.com/ObjectVision/GeoDMS/wiki/Tree-item-name) and domain units between () characters after the name.
 -   [Subitems](https://github.com/ObjectVision/GeoDMS/wiki/Subitem) are configured between { } characters.
 -   Tree items end with a ; character unless they are used as parent items.
 
@@ -71,13 +71,13 @@ Some basic syntax rules:
 
 ### expression
 
-Data items refer to actual data. This data can be read from a [data source](https://github.com/ObjectVision/GeoDMS/wiki/data_source) or calculated with an [expression](https://github.com/ObjectVision/GeoDMS/wiki/expression). To configure an expression for an attribute, use the following syntax:
+Data items refer to actual data. This data can be read from a [data source](https://github.com/ObjectVision/GeoDMS/wiki/data-source) or calculated with an [expression](https://github.com/ObjectVision/GeoDMS/wiki/expression). To configure an expression for an attribute, use the following syntax:
 
 <pre>
 attribute&lt;ValuesUnit&gt; name (DomainUnit) := <I>expression</I>;
 </pre>
 
-We already learned that attributes have a values unit, a name and a domain unit. More [properties](https://github.com/ObjectVision/GeoDMS/wiki/Property) can be configured for a tree item after the colon (:).
+We already learned that attributes have a values unit, a name and a domain unit. More [properties](https://github.com/ObjectVision/GeoDMS/wiki/property) can be configured for a tree item after the colon (:).
 
 An often configured [property](https://github.com/ObjectVision/GeoDMS/wiki/property) is the calculation rule or expression. The '=' sign means after the colon indicates an expression is configured, see the following examples:
 
@@ -93,12 +93,12 @@ The expression for the *inhabitants* example refers to another item (sourcedata/
 
 The expression for the *inhabitants_const* example results in a value of 100 for each value of the [attribute:](https://github.com/ObjectVision/GeoDMS/wiki/Attribute) *inhabitants_const* in the domain unit *provincie.*
 
-The expression for the first parameter *some_calculation* shows some basic [operators](https://github.com/ObjectVision/GeoDMS/wiki/Operators_and_functions) and [arithmetic functions](https://github.com/ObjectVision/GeoDMS/wiki/arithmetic_functions). The f character after each number is shorthand for [value type](https://github.com/ObjectVision/GeoDMS/wiki/Value_Type) [float32](https://github.com/ObjectVision/GeoDMS/wiki/float32 "wikilink"). See the [value
-type](https://github.com/ObjectVision/GeoDMS/wiki/Value_Type) table for all shorthand notations.
+The expression for the first parameter *some_calculation* shows some basic [operators](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions) and [arithmetic functions](https://github.com/ObjectVision/GeoDMS/wiki/arithmetic-functions). The f character after each number is shorthand for [value type](https://github.com/ObjectVision/GeoDMS/wiki/value-type) [float32](https://github.com/ObjectVision/GeoDMS/wiki/float32 "wikilink"). See the [value
+type](https://github.com/ObjectVision/GeoDMS/wiki/value-type) table for all shorthand notations.
 
 It is necessary to configure the value type of each numeric value, otherwise, the default value type uint32 is assumed for values without a decimal separator and float64 with a decimal separator. In the expression of the second parameter *some_condition,* a condition is used in an iif operator, with the advised syntax '?' and ':'. Before the '?' a condition is configured of which the outcome is true or false. The '?' says then this, and the ':' says and else this.
 
-*Reading tip: for an overview of all operators and functions see the section: [operators and functions](https://github.com/ObjectVision/GeoDMS/wiki/operators_and_functions)*
+*Reading tip: for an overview of all operators and functions see the section: [operators and functions](https://github.com/ObjectVision/GeoDMS/wiki/operators-and-functions)*
 
 ## try it yourself!
 
@@ -110,9 +110,9 @@ In this exercise, you will learn to make calculations with the GeoDMS on attribu
 
 -   Try to create the following attributes in the Results container:
     -   the number of capitals per province (always the value 1 for each province);
-    -   a province code, the first two characters of each province name, in uppercases (tip: look at the [String functions](https://github.com/ObjectVision/GeoDMS/wiki/String_functions));
+    -   a province code, the first two characters of each province name, in uppercases (tip: look at the [String functions](https://github.com/ObjectVision/GeoDMS/wiki/String-functions));
     -   a true or false value, indicating if a province has more than 1 million inhabitants;
-    -   to find out which province has the largest population density (tip: use the [Geometric function](https://github.com/ObjectVision/GeoDMS/wiki/Geometric_functions): [area](https://github.com/ObjectVision/GeoDMS/wiki/area)).
+    -   to find out which province has the largest population density (tip: use the [Geometric function](https://github.com/ObjectVision/GeoDMS/wiki/Geometric-functions): [area](https://github.com/ObjectVision/GeoDMS/wiki/area)).
 -   Start the GeoDMS GUI, open your configuration and make a table of all the new attributes.
 
 First, try to figure it out yourself. The configuration with the results is also available in the downloaded project, just open the *result.dms*
