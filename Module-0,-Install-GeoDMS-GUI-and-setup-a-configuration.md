@@ -32,15 +32,14 @@ In the GeoDMS GUI, with the menu option: Settings, relevant options can be set. 
 
 In the GeoDMS we often refer to a [SourceData](https://github.com/ObjectVision/GeoDMS/wiki/SourceDataDir) [folder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders) (for read-only source files) and a [LocalData](https://github.com/ObjectVision/GeoDMS/wiki/LocalDataDir)[folder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders) (for (intermediary) results.
 
-In configurations %SourceDataDir% and %LocalDataDir% are Placeholders.
+In configurations %LocalDataDir% and %SourceDataDir% are Placeholders.
 
-The machine-specific drives/folders for SourceDataDir and LocalDataDir can be set with the Settings \> Local machine Options:
+The machine-specific drives/folders for LocalDataDir and SourceDataDir can be set with the Settings \> Local machine Options:
 
 [[images/SettingsFolders.png]]
 
-By default, the GeoDMS looks for SourceData in C:/SourceData and LocalData in C:/LocalData. You can configure your machine-specific folders here.
-
-We advise to configure the LocalDataDir not to a network drive, as the CalcCache will be stored in this folder.
+By default, the GeoDMS looks for LocalData in D:\LocalData and SourceData in D:\SourceData. You can configure your machine-specific folders here.
+We advise to configure the LocalDataDir not to a network drive.
 
 #### 2) setup a configuration file editor
 
@@ -50,9 +49,10 @@ We recommend using the [text editor]: (https://github.com/ObjectVision/GeoDMS/wi
 
 For instructions on how to import the language file into Notepad++ see [Setup GeoDMS language file in Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup_GeoDMS_language_file_in_Notepad++)
 
-To make sure GeoDMS understands where Notepad++ is installed, make your the reference is correct in the Advanced options, External programs section, for example:
+To make sure GeoDMS understands where Notepad++ is installed, select your application with the folder button next to application. 
+The application control shows the path of the editor, e.g.: "C:/Program Files/Notepad++/Notepad++.exe"
 
-`C:\Program Files\Notepad++\Notepad++.exe "%F" -n%L`
+Parameters can be set to open the correct file and position in the file. With the button: Set default parameters for editor, the advised settings are set, e.g.: "%F" -n%L for Notepad++. See the documentation for your editor if other parameters are desired.
 
 [[images/SettingsEditor.png]]
 
