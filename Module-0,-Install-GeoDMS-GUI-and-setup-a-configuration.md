@@ -38,7 +38,7 @@ In configurations %SourceDataDir% and %LocalDataDir% are Placeholders.
 
 The machine-specific drives/folders for SourceDataDir and LocalDataDir can be set with the Settings \> Local machine Options:
 
-[[images/ToolsOptionsAdvanced.png]]
+[[images/SettingsFolders.png]]
 
 By default, GeoDMS looks for SourceData in C:/SourceData and LocalData in C:/LocalData. You can configure your machine-specific folders here.
 
@@ -56,7 +56,7 @@ To make sure GeoDMS understands where Notepad++ is installed, make your the refe
 
 `C:\Program Files\Notepad++\Notepad++.exe "%F" -n%L`
 
-[[images/ToolsOptionsAdvancedEditor.png]]
+[[images/SettingsEditor.png]]
 
 To test this, select the item: *my_first_param* in the treeview and activate from the pop-up menu (right mouse click) the option: Edit Config Source (you can also use the Crtl - E key combination). The file editor should now be opened with the cursor on the line of the selected item. If you installed the GeoDMS language files, your editor should look like this
 
