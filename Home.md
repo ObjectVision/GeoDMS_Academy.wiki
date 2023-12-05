@@ -4,7 +4,7 @@
 
 ## introduction
 
-Welcome to the wonderful world of the *Geo Data and Model Software ([GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS))*.
+Welcome to the wonderful world of the *Geo Data and Model Software ([GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/home))*.
 
 The GeoDMS is an open source [GIS](https://en.wikipedia.org/wiki/Geographic_information_system) modelling framework which can be used to make fast calculations in a controlled, transparent and reproducible way on (very) large (geographical) datasets.
 
