@@ -5,7 +5,7 @@
 ## install GeoDMS
 
 1.  [Download a version](https://github.com/ObjectVision/GeoDMS/releases) of the
-    [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS), we usually advise the most recent version.
+    [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/home), we usually advise the most recent version.
 2.  Install the software, see [Installation Instructions](https://github.com/ObjectVision/GeoDMS/wiki/Installation_Instructions) up to and including part I.
 
 ## load configuration
