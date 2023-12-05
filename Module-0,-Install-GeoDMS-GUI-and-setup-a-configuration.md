@@ -47,16 +47,16 @@ From the GeoDMS GUI treeview, you can activate the corresponding line in a confi
 
 We recommend using the [text editor:](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-File-Editor) [Notepad++,](https://notepad-plus-plus.org/downloads). A language file for each software release is available in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDmsVersion).  
 
-For instructions on how to import the language file into Notepad++ see [Setup GeoDMS language file in Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup-GeoDMS-language-file-in-Notepad++)
+For instructions on how to import the language file into Notepad++ see [Setup GeoDMS language file in Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup-GeoDMS-language-file-in-Notepad)
 
 To make sure GeoDMS understands where Notepad++ is installed, select your application with the folder button next to application. 
-The application control shows the path of the editor, e.g.: "C:/Program Files/Notepad++/Notepad++.exe"
+The application control shows the path of the editor, e.g.: _"C:/Program Files/Notepad++/Notepad++.exe"_
 
-Parameters can be set to open the correct file and position in the file. With the button: Set default parameters for editor, the advised settings are set, e.g.: "%F" -n%L for Notepad++. See the documentation for your editor if other parameters are desired.
+Parameters can be set to open the correct file and position in the file. With the button: Set default parameters for editor, the advised settings are set, e.g.: _"%F" -n%L_ for Notepad++. See the documentation for your editor if other parameters are desired.
 
 [[images/SettingsEditor.png]]
 
-To test this, select the item: *my_first_param* in the treeview and activate from the pop-up menu (right mouse click) the option: Edit Config Source (you can also use the Crtl - E key combination). The file editor should now be opened with the cursor on the line of the selected item. If you installed the GeoDMS language files, your editor should look like this
+To test this, select the item: *my_first_param* in the treeview and activate from the pop-up menu (right mouse click) the option: Open in Editor (you can also use the Crtl - E key combination). The file editor should now be opened with the cursor on the line of the selected item. If you installed the GeoDMS language files, your editor should look like this
 
 [[images/Academy_module0_screen2.png]]
 
