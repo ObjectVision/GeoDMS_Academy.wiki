@@ -43,7 +43,7 @@ We advise to configure the LocalDataDir not to a network drive.
 
 #### 2) setup a configuration file editor
 
-From the GeoDMS GUI treeview, you can activate the corresponding line in a configuration file for a selected item. Use the CTRL + e keyboard combination, or the pop-up menu option (mouse right-clicking) \> *Edit Config Source*.
+From the GeoDMS GUI treeview, you can activate the corresponding line in a configuration file for a selected item. Use the CTRL + e keyboard combination, or the pop-up menu option (mouse right-clicking) \> *Open in Editor*.
 
 We recommend using the [text editor]: (https://github.com/ObjectVision/GeoDMS/wiki/Configuration_File_Editor) [Notepad++,](https://notepad-plus-plus.org/downloads). A language file for each software release is available in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDmsVersion).  
 
