@@ -8,11 +8,14 @@ We start with some key concepts, fundamental to understand the [GeoDMS](https://
 
 ### data item
 
-Every data item has:
+Data items in the GeoDMS can be parameters or attributes. 
 
+Each attribute has:
 -   a [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain_unit), which defines the entity (the table). For example, we have a data set with provinces in the Netherlands. As the Netherlands has 12 provinces, the domain unit has 12 rows, one row for each province. For this domain unit, we have data about each province: for example name, number of inhabitants, surface, and [geometry](https://github.com/ObjectVision/GeoDMS/wiki/geometry). In the GeoDMS, these are different [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute)s for the same domain unit: province.
 
-Attributes refer to data, which can be numbers, text, booleans or coordinates. To inform the GeoDMS about the kind of data, each data item has also:
+A parameter is always single value, not belonging to a defined domain. 
+
+Data items refer to data, which can be numbers, text, booleans or coordinates. To inform the GeoDMS about the kind of data, each data item has also:
 
 -   a [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values_unit), which defines the [value type](https://github.com/ObjectVision/GeoDMS/wiki/Value_Type) and the [metric](https://github.com/ObjectVision/GeoDMS/wiki/metric). The Value_Type defines the type of values (string, integer, boolean), the metric the semantics of the values (meter, second, euro).
 
