@@ -6,8 +6,7 @@
 
 It is also possible to store data in and read data from GeoDMS specific formats:
 
--   Small amounts of data can be stored in [configuration files](https://github.com/ObjectVision/GeoDMS/wiki/Configuration_File "wikilink"). In module 1c, we already saw how brush colors and labels were stored in configuration files. More
-    information on this topic can be found on the configuration file page.
+-   Small amounts of data can be stored in [configuration files](https://github.com/ObjectVision/GeoDMS/wiki/Configuration_File "wikilink"). In module 1c, we already saw how brush colors and labels were stored in configuration files. More information on this topic can be found on the configuration file page.
 -   Large amounts of data can be stored in [FSS](https://github.com/ObjectVision/GeoDMS/wiki/FSS "wikilink") files, see next paragraph.
 
 ## FSS
