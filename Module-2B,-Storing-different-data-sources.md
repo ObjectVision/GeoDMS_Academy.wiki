@@ -1,13 +1,13 @@
 [[images/academy.png]] [[images/save.png]]
 
-*learning objective: How to configure writing data to a data storage in a [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") project*
+*learning objective: How to configure writing data to a data storage in a [GeoDMS](https://github.com/ObjectVision/GeoDMS) project*
 
 ## introduction
 
 With the GeoDMS you can also store/export data in different storage types.
 
 We are working on implementing [GDAL](https://gdal.org/) also to store/export data with, resulting in be able to export to many (GIS) formats. Momentarily data can be exported to [ESRI
-Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI_Shapefile "wikilink"), [ASCII Files](https://github.com/ObjectVision/GeoDMS/wiki/ASCII_Files "wikilink") (like .csv and .xml), [GeoTiff](https://github.com/ObjectVision/GeoDMS/wiki/GeoTiff "wikilink") and [ASCII grid](https://github.com/ObjectVision/GeoDMS/wiki/ASCII_grid "wikilink").
+Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile "wikilink"), [ASCII Files](https://github.com/ObjectVision/GeoDMS/wiki/ASCII-Files "wikilink") (like .csv and .xml), [GeoTiff](https://github.com/ObjectVision/GeoDMS/wiki/GeoTiff "wikilink") and [ASCII grid](https://github.com/ObjectVision/GeoDMS/wiki/ASCII_grid "wikilink").
 
 This module focuses on writing to shape files. See the described formats for how to export/store data in these formats.
 
@@ -25,7 +25,7 @@ unit&lt;uint32&gt; Corop
 }
 </pre>
 
-The configured geometry [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature_attribute "wikilink") loads a [polygon](https://github.com/ObjectVision/GeoDMS/wiki/polygon "wikilink") geometry for each Corop entry.
+The configured geometry [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature-attribute "wikilink") loads a [polygon](https://github.com/ObjectVision/GeoDMS/wiki/polygon "wikilink") geometry for each Corop entry.
 
 ## storing
 
