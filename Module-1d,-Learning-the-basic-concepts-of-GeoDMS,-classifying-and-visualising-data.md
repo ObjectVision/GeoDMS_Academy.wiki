@@ -16,7 +16,7 @@ In this map we see that the [attribute](https://github.com/ObjectVision/GeoDMS/w
 
 So in this example the original [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain-unit "wikilink") province with 12 entries is classified to a new class domain unit with 8 entries.
 
-*Classifying your data in the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") means an original numeric attribute is related to a class unit with a class breaks attribute.*
+*Classifying your data in the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) means an original numeric attribute is related to a class unit with a class breaks attribute.*
 
 The number of classes is usually (much) smaller than the number of entries in the original domain. A class unit is therefore useful for
 instance to configure [visualisation style](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation-Style "wikilink"), like colors, symbols or pen styles.
