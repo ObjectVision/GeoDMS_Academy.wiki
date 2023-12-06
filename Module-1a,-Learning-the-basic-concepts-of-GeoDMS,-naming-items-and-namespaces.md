@@ -22,7 +22,7 @@ The following syntax rules apply for tree item names:
 
 The syntax rules are required, most other advice with regard to Tree item names are conventions.
 
-*Reading tip: for more information see the page: [naming conventions](https://github.com/ObjectVision/GeoDMS/wiki/naming_conventions)*
+*Reading tip: for more information see the page: [naming conventions](https://github.com/ObjectVision/GeoDMS/wiki/naming-conventions)*
 
 ## NameSpace
 
