@@ -1,6 +1,6 @@
 [[images/academy.png]] [[images/save.png]]
 
-*learning objective: How to configure writing data to the GeoDMS own fss format in a [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") project*
+*learning objective: How to configure writing data to the GeoDMS own fss format in a [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS/home "wikilink") project*
 
 ## introduction
 
@@ -25,7 +25,7 @@ unit&lt;uint32&gt; FSS_PointData
 }
 </pre>
 
-The configuration looks similar to reading [ESRI shapefiles](https://github.com/ObjectVision/GeoDMS/wiki/ESRI_Shapefile "wikilink"), only the [StorageType](https://github.com/ObjectVision/GeoDMS/wiki/StorageType "wikilink") property does not have to be configured. The extension .fss of the filename makes the
+The configuration looks similar to reading [ESRI shapefiles](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile "wikilink"), only the [StorageType](https://github.com/ObjectVision/GeoDMS/wiki/StorageType "wikilink") property does not have to be configured. The extension .fss of the filename makes the
 GeoDMS aware the FSS [StorageManager](https://github.com/ObjectVision/GeoDMS/wiki/StorageManager "wikilink") need to be used.
 
 *The GeoDMS uses a [CalcCache](https://github.com/ObjectVision/GeoDMS/wiki/CalcCache "wikilink") to store calculation results between sessions. But it cannot check for all data source if they have been changed between sessions, in particular for databases. Therefore, it reads data again for each new session.*
