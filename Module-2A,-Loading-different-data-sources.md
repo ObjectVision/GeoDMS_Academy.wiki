@@ -19,7 +19,7 @@ We will start with describing how to load/read the non-spatial data.
 
 ## non spatial data
 
-Probably the most used non spatial [data source](data_source "wikilink") in GeoDMS projects is the .csv file.
+Probably the most used non spatial [data source](https://github.com/ObjectVision/GeoDMS/wiki/Data-source) in GeoDMS projects is the .csv file.
 
 The [GDAL](https://gdal.org/) [StorageManager](https://github.com/ObjectVision/GeoDMS/wiki/StorageManager "wikilink") (a software component used to read/write data from a source) is used for many formats, including .csv files.
 
