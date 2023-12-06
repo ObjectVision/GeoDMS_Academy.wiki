@@ -51,9 +51,9 @@ The difference is that with option 1, a new relation is configured explicitly (a
 
 ## visualisation styles
 
-For each class in a class unit, one or more [visualisation styles](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation-Style "wikilink") can be configured. The [DialogType](DialogType "wikilink") classification is used to indicate for which purpose the style is used.
+For each class in a class unit, one or more [visualisation styles](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation-Style "wikilink") can be configured. The [DialogType](https://github.com/ObjectVision/GeoDMS/wiki/DialogType "wikilink") classification is used to indicate for which purpose the style is used.
 
-it is important to understand your data, especially the [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature_attribute "wikilink"). Visualisation styles differ for [point](https://github.com/ObjectVision/GeoDMS/wiki/point "wikilink"), [arc](https://github.com/ObjectVision/GeoDMS/wiki/arc "wikilink"), [polygon](https://github.com/ObjectVision/GeoDMS/wiki/polygon "wikilink") and [grid](https://github.com/ObjectVision/GeoDMS/wiki/grid "wikilink") data.
+it is important to understand your data, especially the [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature-attribute "wikilink"). Visualisation styles differ for [point](https://github.com/ObjectVision/GeoDMS/wiki/point "wikilink"), [arc](https://github.com/ObjectVision/GeoDMS/wiki/arc "wikilink"), [polygon](https://github.com/ObjectVision/GeoDMS/wiki/polygon "wikilink") and [grid](https://github.com/ObjectVision/GeoDMS/wiki/grid "wikilink") data.
 
 See the pages: [visualisation styles](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation-Style "wikilink") for how to configure different styles.
 
