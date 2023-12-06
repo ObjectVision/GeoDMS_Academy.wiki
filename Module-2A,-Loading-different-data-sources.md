@@ -1,10 +1,10 @@
 [[images/academy.png]] [[images/open-file-folder.png]]
 
-*learning objective: How to configure reading data from data sources in a [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS "wikilink") project*
+*learning objective: How to configure reading data from data sources in a [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) project*
 
 ## sourceData
 
-It is a good convention to configure [data sources](Data_source "wikilink") in a SourceData section of your configuration. This results in a natural division between the original data and the calculated data/results.
+It is a good convention to configure [data sources](https://github.com/ObjectVision/GeoDMS/data_source) in a SourceData section of your configuration. This results in a natural division between the original data and the calculated data/results.
 
 For many data formats we use [GDAL](https://gdal.org/) for reading, GDAL supports many formats, in this academy we will only describe the most used formats.
 
