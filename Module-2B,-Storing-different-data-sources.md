@@ -42,7 +42,7 @@ unit&lt;uint32&gt; CoropExport := Corop, StorageName = "%LocalDataProjDir%/CBS_C
 
 A new [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain unit "wikilink"): CoropExport is configured with as [expression](https://github.com/ObjectVision/GeoDMS/wiki/expression "wikilink") a direct reference to the domain unit used to read the data (Corop).
 
-In the example it is assumed the data is configured in the same context. If the Corop unit was e.g. configured in a SourceData container, the reference would be: SourceData/Corop
+In the example it is assumed the data is configured in the same context. If the Corop unit was e.g. configured in a SourceData container, the reference would be: SourceData/Corop.
 
 The ESRI Shapefile model consists of a set of physical files, of which the .shp, .shx and .dbf are essential. With the GeoDMS the .shp (and .shx index file) is written separately from the .dbf file, as they use a different
 [StorageManager](https://github.com/ObjectVision/GeoDMS/wiki/StorageManager "wikilink").
