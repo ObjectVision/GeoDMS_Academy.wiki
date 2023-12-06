@@ -40,7 +40,7 @@ unit&lt;uint32&gt; municipality
 -   The [StorageType](https://github.com/ObjectVision/GeoDMS/wiki/StorageType "wikilink") property informs the GeoDMS we will use the gdal.vect (part of [GDAL](https://gdal.org)) StorageManager.
 -   With the [StorageReadOnly](https://github.com/ObjectVision/GeoDMS/wiki/StorageReadOnly "wikilink") property is configured that the data is meant to be read only, so only as a source to read data from.
 
-By default all *[attributes](https://github.com/ObjectVision/GeoDMS/wiki/attribute "wikilink")* are read from the .csv file with the default [Value Type](https://github.com/ObjectVision/GeoDMS/wiki/Value_Type "wikilink"): [string](https://github.com/ObjectVision/GeoDMS/wiki/string "wikilink") as [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values_unit "wikilink"). For *municipalityname* and *municipalitycode* this is fine.
+By default all *[attributes](https://github.com/ObjectVision/GeoDMS/wiki/attribute "wikilink")* are read from the .csv file with the default [Value Type](https://github.com/ObjectVision/GeoDMS/wiki/Value-Type "wikilink"): [string](https://github.com/ObjectVision/GeoDMS/wiki/string "wikilink") as [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values-unit "wikilink"). For *municipalityname* and *municipalitycode* this is fine.
 
 For *nrinhabitants* a numeric [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values_unit "wikilink") with [metric](https://github.com/ObjectVision/GeoDMS/wiki/metric "wikilink") is preferred, so we configure explicitly nr_inhabitants with as values unit nr_inh.
 
@@ -50,16 +50,16 @@ Other non spatial data is read from other table formats like: [.dbf](https://git
 
 Spatial data is also read from files/databases. For spatial data an important distinction is made between:
 
--   [Vector data](https://github.com/ObjectVision/GeoDMS/wiki/Vector_data "wikilink")
--   [Grid Data](https://github.com/ObjectVision/GeoDMS/wiki/Grid_Data "wikilink")
+-   [Vector data](https://github.com/ObjectVision/GeoDMS/wiki/Vector-data "wikilink")
+-   [Grid Data](https://github.com/ObjectVision/GeoDMS/wiki/Grid-Data "wikilink")
 
 ### vector data
 
 The essence of vector data is that world coordinates are configured in an attribute of a vector domain unit, for which usually also other attributes are configured or related to.
 
-In the GeoDMS we call the attributes with the coordinates the [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature_attribute "wikilink").
+In the GeoDMS we call the attributes with the coordinates the [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature-attribute "wikilink").
 
-vector data is often read from [ESRI Shapefiles](https://github.com/ObjectVision/GeoDMS/wiki/ESRI_Shapefile "wikilink"). The following example shows how a point vector data is configured:
+vector data is often read from [ESRI Shapefiles](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile "wikilink"). The following example shows how a point vector data is configured:
 
 <pre>
 unit&lt;uint32&gt; PC4 
