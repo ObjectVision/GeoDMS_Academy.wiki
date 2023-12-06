@@ -67,7 +67,7 @@ Some basic syntax rules:
 -   [Subitems](https://github.com/ObjectVision/GeoDMS/wiki/Subitem) are configured between { } characters.
 -   Tree items end with a ; character unless they are used as parent items.
 
-*Reading tip: for more information see the section: [configuration basics](https://github.com/ObjectVision/GeoDMS/wiki/Configuration_Basics)*
+*Reading tip: for more information see the section: [configuration basics](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-Basics)*
 
 ### expression
 
