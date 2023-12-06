@@ -49,7 +49,7 @@ attribute &lt;ValuesUnit&gt; selection_att (selected_domain) := org_domain/att[n
 
 The [lookup](https://github.com/ObjectVision/GeoDMS/wiki/lookup "wikilink") function is used to relate attributes from the original towards the new selection domain.
 
--   aggregations: With relations, aggregations can be configured, e.g. to calculate the number of inhabitants per municipality, based on the number of inhabitants per neighbourhood and the relation from neighbourhood to municipality, with a construction like:  
+-   aggregations: With relations, aggregations can be configured, e.g. to calculate the number of inhabitants per municipality, based on the number of inhabitants per neighborhood and the relation from neighborhood to municipality, with a construction like:  
 
 <pre>
 attribute &lt;nr_inh&gt; nr_inhabitants (municipality) := sum(district/nr_inhabitants, district/municipality_rel);
@@ -61,12 +61,11 @@ In this exercise, you will make a relation from the 4-digit-postcode point (PC4_
 
 -   Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_multiple_domains.zip) and and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
 -   Open the file *exercise.dms* (in the cfg subfolder of your downloaded project) with a [text editor](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-File-Editor "wikilink").
--   Configure a new domain unit PC2_Points with the unique occurrences of PC2 codes in the PC4 domain. Tip: create a new attribute which the 2 left
-    string characters of the PC4 code, use the [unique](https://github.com/ObjectVision/GeoDMS/wiki/unique "wikilink") operator to configure the new domain unit].
--   Create a relation from the PC4_Points domain  towards the new PC2_Points domain.
+-   Configure a new domain unit PC2_Points with the unique occurrences of PC2 codes in the PC4 domain. Tip: create a new attribute which the 2 left     string characters of the PC4 code, use the [unique](https://github.com/ObjectVision/GeoDMS/wiki/unique "wikilink") operator to configure the new domain unit].
+-   Create a relation from the PC4_Points domain towards the new PC2_Points domain.
 -   Next, try counting the number of PC4 points per PC2 point.
 
-First try to figure it out yourself. The configuration with the results is also available in the downloaded project, just open the *result.dms* file with the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS_GUI "wikilink") in the cfg subfolder of your downloaded project.
+First try to figure it out yourself. The configuration with the results is also available in the downloaded project, just open the *result.dms* file with the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-GUI "wikilink") in the cfg subfolder of your downloaded project.
 
 ------------------------------------------------------------------------
 
