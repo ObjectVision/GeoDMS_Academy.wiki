@@ -6,7 +6,7 @@
 
 In modelling, data often needs to be related and or (dis)aggregated between multiple [domain units](https://github.com/ObjectVision/GeoDMS/wiki/Domain-unit/Domain-unit "wikilink"). In a relational database model this is done by joins and group by statements.
 
-In [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS/home) configurations, usually multiple domain units occur. Explicitly configured [relations](https://github.com/ObjectVision/GeoDMS/wiki/Relation) are used to make calculations over these different domain units.
+In [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) configurations, usually multiple domain units occur. Explicitly configured [relations](https://github.com/ObjectVision/GeoDMS/wiki/Relation) are used to make calculations over these different domain units.
 
 ## relation
 
