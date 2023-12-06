@@ -9,7 +9,7 @@ In programming languages, variables are often indicated as A, B, C,... I. In a s
 In the GeoDMS, which focuses on transparent modelling, we try to solve this in two ways:
 
 -   Tree item naming
--   Using [a NameSpace](https://github.com/ObjectVision/GeoDMS/wiki/NameSpace) structure
+-   Using a [NameSpace](https://github.com/ObjectVision/GeoDMS/wiki/NameSpace) structure
 
 ## tree item names
 
