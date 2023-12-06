@@ -73,13 +73,13 @@ unit&lt;uint32&gt; PC4
 
 The StorageName, StorageType, StorageReadOnly properties are configured in a similar way as in the example with .csv data.
 
-The [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature_attribute "wikilink") in this example is the configured attribute geometry. We advice to name his attribute geometry. The GeoDMS is then informed this attribute can be used for mapping the data.
+The [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature-attribute "wikilink") in this example is the configured attribute geometry. We advice to name his attribute geometry. The GeoDMS is then informed this attribute can be used for mapping the data.
 
 It is also possible to use another name, but then de DialogData poperty must be configured to 'map' and the DialogType to the name you have chosen.
 
 As a feature attribute contains coordinates (X and Y), the value type of the values unit need to two dimensional (PointGroup). In this example the values unit is rdc, the default coordinate system of the Netherlands (RD New, EPSG:28992).
 
-See [How to configure a coordinate system](https://github.com/ObjectVision/GeoDMS/wiki/How_to_configure_a_coordinate_system "wikilink") for more information on [coordinate system](https://github.com/ObjectVision/GeoDMS/wiki/coordinate_system "wikilink") units.
+See [How to configure a coordinate system](https://github.com/ObjectVision/GeoDMS/wiki/How-to-configure-a-coordinate-system "wikilink") for more information on [coordinate system](https://github.com/ObjectVision/GeoDMS/wiki/coordinate-system "wikilink") units.
 
 In this example the geometry contains points, one rdc coordinate for each entry in the domain unit. If your shapefiles contains [arc](https://github.com/ObjectVision/GeoDMS/wiki/arc "wikilink") or
 [polygon](https://github.com/ObjectVision/GeoDMS/wiki/polygon "wikilink") data, this means it contains sequences of coordinates.
@@ -100,11 +100,11 @@ attribute&lt;rdc&gt; geometry (poly);
 
 Between the () brackets the [composition](https://github.com/ObjectVision/GeoDMS/wiki/composition "wikilink") type need to configured.
 
-vector data can also be read from other [data sources](https://github.com/ObjectVision/GeoDMS/wiki/Data_source "wikilink") like a [FileGeoDatabase](https://github.com/ObjectVision/GeoDMS/wiki/FileGeoDatabase "wikilink").
+vector data can also be read from other [data sources](https://github.com/ObjectVision/GeoDMS/wiki/Data-source "wikilink") like a [FileGeoDatabase](https://github.com/ObjectVision/GeoDMS/wiki/FileGeoDatabase "wikilink").
 
 ### grid data
 
-In vector data the feature attribute contains coordinates, in Grid data the domain unit itself is always two dimensional. This means each element of an attribute of a [grid domain](https://github.com/ObjectVision/GeoDMS/wiki/Grid_Domain "wikilink") describes a cell with a row and a column number.
+In vector data the feature attribute contains coordinates, in Grid data the domain unit itself is always two dimensional. This means each element of an attribute of a [grid domain](https://github.com/ObjectVision/GeoDMS/wiki/Grid-Domain "wikilink") describes a cell with a row and a column number.
 
 These row and column numbers of a cell are based on the value type, in this case [ipoint](https://github.com/ObjectVision/GeoDMS/wiki/ipoint "wikilink"), usually starting with 0 and in increasing order and are called the local coordinates.
 
@@ -139,15 +139,15 @@ The StorageName and StorageReadOnly propeties are configured in a similar manner
 The [projection](https://github.com/ObjectVision/GeoDMS/wiki/projection "wikilink") information, needed to know the location of the grid in the coordinate_system of your project, is for tiff read
 stored in the tiff file itself or in a separate .tfw file. The combination of the tiff with this projection information is also called a GeoTiff.
 
-The [DialogData](https://github.com/ObjectVision/GeoDMS/wiki/DialogData "wikilink") = "rdc_base" configuration line is necessary to inform the GeoDMS on [the coordinate system unit](https://github.com/ObjectVision/GeoDMS/wiki/How_to_configure_a_coordinate_system "wikilink"), in order to interpret the projection information.
+The [DialogData](https://github.com/ObjectVision/GeoDMS/wiki/DialogData "wikilink") = "rdc_base" configuration line is necessary to inform the GeoDMS on [the coordinate system unit](https://github.com/ObjectVision/GeoDMS/wiki/How-to-configure-a-coordinate-system "wikilink"), in order to interpret the projection information.
 
 The GridData attribute refers to the actual data in the tiff file. The difference between both examples is the configuration of the domain unit of this attribute:
 
-1.  In the first example no domain unit is explicitly configured, the [parent item](https://github.com/ObjectVision/GeoDMS/wiki/parent_item "wikilink") bodemgebruik2015 is used as [domain unit.](DomainUnit "wikilink"). The number of cells are based on the .tiff file and the
+1.  In the first example no domain unit is explicitly configured, the [parent item](https://github.com/ObjectVision/GeoDMS/wiki/parent-item "wikilink") bodemgebruik2015 is used as [domain unit.](DomainUnit "wikilink"). The number of cells are based on the .tiff file and the
     projection information is used to translate the local coordinates to the coordinate system of your project.
 2.  In the second example a domain unit is configured. A grid domain can be configured explicitly in the GeoDMS syntax, see e.g. Grid Domain\>\> explicit configuration with GeoDMS functions. If attributes are configured for the same [domain](Domain_unit "wikilink") it is easier to combine them in calculations.
 
-Grid data can also be read from other data sources like an [ASCII grid](https://github.com/ObjectVision/GeoDMS/wiki/ASCII_grid "wikilink").
+Grid data can also be read from other data sources like an [ASCII grid](https://github.com/ObjectVision/GeoDMS/wiki/ASCII-grid "wikilink").
 
 ## try it yourself!
 
@@ -160,7 +160,7 @@ find:
 
 Configure all these files in the configuration file: *exercise.dms* (in the cfg subfolder of your downloaded project) and use the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS_GUI "wikilink") to make a table of the csv data and maps for the vector and grid data.
 
-*tip: use the %ProjDir% [placeholder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders "wikilink") in the StorageName [property](property "wikilink") to refer to the files in the data subfolder.*
+*tip: use the %ProjDir% [placeholder](https://github.com/ObjectVision/GeoDMS/wiki/Folders-and-Placeholders "wikilink") in the StorageName [property](property "wikilink") to refer to the files in the data subfolder.*
 
 First try to figure it out yourself. The configuration with the results is also available in the downloaded project, just open the *result.dms* file with the GeoDMS GUI in the cfg subfolder  of your downloaded project and see container SourceData.
 
