@@ -23,7 +23,7 @@ Probably the most used non spatial [data source](https://github.com/ObjectVision
 
 The [GDAL](https://gdal.org/) [StorageManager](https://github.com/ObjectVision/GeoDMS/wiki/StorageManager "wikilink") (a software component used to read/write data from a source) is used for many formats, including .csv files.
 
-Assume we have a .[csv](csv "wikilink") file with three attributes: *municipalityname*, *municipalitycode* and *nrinhabitants*.
+Assume we have a .[csv](https://github.com/ObjectVision/GeoDMS/wiki/Csv) file with three attributes: *municipalityname*, *municipalitycode* and *nrinhabitants*.
 
 Configuring such a file look as follows: 
 <pre>
