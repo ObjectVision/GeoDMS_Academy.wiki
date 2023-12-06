@@ -37,7 +37,7 @@ See the m4_k domain unit of example 1 on the [classification](https://github.com
 
 There are two ways how attributes in the original domain unit can be related to the class unit in order to make a classified map:
 
-1.  by classifying the data with the [classify](https://github.com/ObjectVision/GeoDMS/wiki/classify "wikilink") function, resulting in a new attribute with the [index numbers](https://github.com/ObjectVision/GeoDMS/wiki/index_numbers "wikilink") of the class unit (a [relation](https://github.com/ObjectVision/GeoDMS/wiki/relation "wikilink")).  
+1.  by classifying the data with the [classify](https://github.com/ObjectVision/GeoDMS/wiki/classify "wikilink") function, resulting in a new attribute with the [index numbers](https://github.com/ObjectVision/GeoDMS/wiki/index-numbers "wikilink") of the class unit (a [relation](https://github.com/ObjectVision/GeoDMS/wiki/relation "wikilink")).  
     In the example the configuration would look like this (assume we configured a province_size class unit with a ClassBreaks attribute) in the Classifications [container](https://github.com/ObjectVision/GeoDMS/wiki/container "wikilink"):  
     <pre>
     attribute&lt;Classifications/prov_size&gt; province_size_rel (.) 
