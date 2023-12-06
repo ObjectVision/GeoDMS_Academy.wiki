@@ -10,7 +10,7 @@ In [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) configurations, usually
 
 ## relation
 
-A relation is an [attribute](attribute "wikilink") that relates two domain units and is used if data is calculated between those domains.
+A relation is an [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute) that relates two domain units and is used if data is calculated between those domains.
 
 The relation attribute indicates for each element in domain unit A, what the related position ([index number)](https://github.com/ObjectVision/GeoDMS/wiki/Index-numbers "wikilink") in domain unit B is. So, for example, the first row in a
 municipality table relates to the third row in a province table.
