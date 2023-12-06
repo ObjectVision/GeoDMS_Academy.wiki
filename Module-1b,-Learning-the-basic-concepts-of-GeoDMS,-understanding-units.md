@@ -21,7 +21,7 @@ This could be used to check for model inconsistencies.
 
 ## domain unit
 
-Some units also serve a role in determining the number of elements ([cardinality)](https://github.com/ObjectVision/GeoDMS/wiki/Cardinality) of the data item. This role is called the domain unit. In our example, the domain unit is the Province. Each attribute with this domain_unit describes an aspect of a province in the Netherlands. And is thus a set of 12 elements in a defined order. The domain unit configures the entity/table to which the attribute belongs. It defines the number of elements and the order or position within an attribute. This definition results in a selection of value types that can be used for units to serve in a role as domain units. See in the table value type, the column: CanBeDomainUnit. The number of elements of the domain unit is usually explicitly configured with the NrofRows property in the Range function or derived from a data source.
+Some units also serve a role in determining the number of elements ([cardinality)](https://github.com/ObjectVision/GeoDMS/wiki/Cardinality) of the data item. This role is called the domain unit. In our example, the domain unit is the Province. Each attribute with this domain unit describes an aspect of a province in the Netherlands. And is thus a set of 12 elements in a defined order. The domain unit configures the entity/table to which the attribute belongs. It defines the number of elements and the order or position within an attribute. This definition results in a selection of value types that can be used for units to serve in a role as domain units. See in the table value type, the column: CanBeDomainUnit. The number of elements of the domain unit is usually explicitly configured with the NrofRows property in the Range function or derived from a data source.
 
 *Reading tip: for more information and examples see [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain_unit)*
 
@@ -32,7 +32,7 @@ In this exercise, you will learn how to configure units and use units.
 -   Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_understanding_units.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
 -   open the file *exercise.dms* (in the cfg subfolder of your downloaded project) with a text editor. In this configuration, a source file with OSM highways for Amsterdam is configured.
 -   Configure the units needed to calculate the travel time along each highway segment. Use as travel speed 100 km/hr. Tip: use the [Arc length](https://github.com/ObjectVision/GeoDMS/wiki/Arc_length) function to calculate the road length.
--   In the data subfolder you also find a shape file with provinces. Configure a province domain unit based on this province shape file. Hint: see [ESRI Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI_Shapefile).
+-   In the data subfolder you also find a shape file with provinces. Configure a province domain unit based on this province shape file. Hint: see [ESRI Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile).
 
 First, try to figure it out yourself. The configuration with the results is also available in the downloaded project, just open the *result.dms* file with the GeoDMS GUI in the cfg subfolder of your downloaded project. The result configuration shows an example of a working implementation.
 
