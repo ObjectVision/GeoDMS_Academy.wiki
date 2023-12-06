@@ -11,7 +11,7 @@ It is also possible to store data in and read data from GeoDMS specific formats:
 
 ## FSS
 
-FSS is a fast binary format, that is e.g. used to store BAG snapshots (with the [BAG Tools](https://github.com/ObjectVision/GeoDMS/wiki/BAG "wikilink")). More information on the format van be found on the FSS page.
+FSS is a fast binary format, that is e.g. used to store BAG snapshots (with the [BAG Tools](https://github.com/ObjectVision/BAG-Tools/wiki)). More information on the format van be found on the FSS page.
 
 An configuration example of reading IC stations in FSS format would look like this:
 
