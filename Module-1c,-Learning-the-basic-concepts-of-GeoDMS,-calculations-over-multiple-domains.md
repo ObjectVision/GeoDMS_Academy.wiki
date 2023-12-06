@@ -33,7 +33,7 @@ The GeoDMS has multiple functions resulting in a relation. In this module we wil
 
 -   based on attributes with code/keys that can be used to calculate a relation. Assume that we have a CBS neighborhood table with a CBS municipality code as an attribute. We can use the [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/rlookup "wikilink") function to create a relation based on this attribute.
 -   use a geographic relation. For instance with the [point in polygon](https://github.com/ObjectVision/GeoDMS/wiki/point_in_polygon "wikilink") function you can make a relation from a domain unit with a set of [points](https://github.com/ObjectVision/GeoDMS/wiki/Point "wikilink") and a domain unit with a set of [polygons.](https://github.com/ObjectVision/GeoDMS/wiki/Polygon "wikilink")
--   based on a classification. With a [classify functions](https://github.com/ObjectVision/GeoDMS/wiki/classify_functions "wikilink") numeric [data items](https://github.com/ObjectVision/GeoDMS/wiki/Data_item "wikilink") can be classified to class units.
+-   based on a classification. With a [classify functions](https://github.com/ObjectVision/GeoDMS/wiki/classify-functions "wikilink") numeric [data items](https://github.com/ObjectVision/GeoDMS/wiki/Data_item "wikilink") can be classified to class units.
 
 More [functions](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions "wikilink") in the GeoDMS results in relations, see the specific signature of the function.
 
