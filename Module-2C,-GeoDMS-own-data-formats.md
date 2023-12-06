@@ -28,10 +28,6 @@ unit&lt;uint32&gt; FSS_PointData
 The configuration looks similar to reading [ESRI shapefiles](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile "wikilink"), only the [StorageType](https://github.com/ObjectVision/GeoDMS/wiki/StorageType "wikilink") property does not have to be configured. The extension .fss of the filename makes the
 GeoDMS aware the FSS [StorageManager](https://github.com/ObjectVision/GeoDMS/wiki/StorageManager "wikilink") need to be used.
 
-*The GeoDMS uses a [CalcCache](https://github.com/ObjectVision/GeoDMS/wiki/CalcCache "wikilink") to store calculation results between sessions. But it cannot check for all data source if they have been changed between sessions, in particular for databases. Therefore, it reads data again for each new session.*
-
-*A way to prevent this and therefore speed up repeated calculations, is to save such data in FSS format.*
-
 ------------------------------------------------------------------------
 
 Go to **previous** module: [[Module 2B, Storing different data sources]]
