@@ -7,8 +7,8 @@
 With the GeoDMS you can also store/export data in different storage types.
 
 We are working on implementing [GDAL](https://gdal.org/) also to store/export data with, resulting in be able to export to many (GIS) formats. Momentarily data can be exported to [ESRI
-Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile "wikilink"), [ASCII Files](https://github.com/ObjectVision/GeoDMS/wiki/ASCII-Files "wikilink") (like .csv and .xml), [GeoTiff](https://github.com/ObjectVision/GeoDMS/wiki/GeoTiff "wikilink") and [ASCII grid](https://github.com/ObjectVision/GeoDMS/wiki/ASCII_grid "wikilink").
-
+Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile "wikilink"), [ASCII Files](https://github.com/ObjectVision/GeoDMS/wiki/ASCII-Files "wikilink") (like .csv and .xml) and [GeoTiff](https://github.com/ObjectVision/GeoDMS/wiki/GeoTiff "wikilink").
+ 
 This module focuses on writing to shape files. See the described formats for how to export/store data in these formats.
 
 ## loading
