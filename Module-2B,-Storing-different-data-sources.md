@@ -40,7 +40,7 @@ unit&lt;uint32&gt; CoropExport := Corop, StorageName = "%LocalDataProjDir%/CBS_C
 }
 </pre>
 
-A new [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain_unit "wikilink"): CoropExport is configured with as [expression](https://github.com/ObjectVision/GeoDMS/wiki/expression "wikilink") a direct reference to the domain unit used to read the data (Corop).
+A new [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain unit "wikilink"): CoropExport is configured with as [expression](https://github.com/ObjectVision/GeoDMS/wiki/expression "wikilink") a direct reference to the domain unit used to read the data (Corop).
 
 In the example it is assumed the data is configured in the same context. If the Corop unit was e.g. configured in a SourceData container, the reference would be: SourceData/Corop
 
@@ -49,7 +49,7 @@ The ESRI Shapefile model consists of a set of physical files, of which the .shp,
 
 In the example you see that the resulting .dbf file is configured for the CoropExport [unit](https://github.com/ObjectVision/GeoDMS/wiki/unit "wikilink"). All configured [subitems](https://github.com/ObjectVision/GeoDMS/wiki/Subitem "wikilink"), without the geometry, are stored in the .dbf file (in the example only label).
 
-Results written with the GeoDMS are often written to the [LocalDataDir](https://github.com/ObjectVision/GeoDMS/wiki/LocalDataDir "wikilink"), therefore the *[placeholder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders "wikilink"): LocalDataProjDir* is used in the [StorageName](https://github.com/ObjectVision/GeoDMS/wiki/StorageName "wikilink") for exporting the data.
+Results written with the GeoDMS are often written to the [LocalDataDir](https://github.com/ObjectVision/GeoDMS/wiki/LocalDataDir "wikilink"), therefore the *[placeholder](https://github.com/ObjectVision/GeoDMS/wiki/Folders-and-Placeholders "wikilink"): LocalDataProjDir* is used in the [StorageName](https://github.com/ObjectVision/GeoDMS/wiki/StorageName "wikilink") for exporting the data.
 
 The geometry attribute needs to be stored in the .shp file. Therefor the StorageName property for this attribute is configured to the almost the same first part of the file name, only now with the extension: .shp.
 
