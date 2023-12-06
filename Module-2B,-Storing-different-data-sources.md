@@ -40,7 +40,7 @@ unit&lt;uint32&gt; CoropExport := Corop, StorageName = "%LocalDataProjDir%/CBS_C
 }
 </pre>
 
-A new [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain unit): CoropExport is configured with as [expression](https://github.com/ObjectVision/GeoDMS/wiki/expression "wikilink") a direct reference to the domain unit used to read the data (Corop).
+A new [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain-unit): CoropExport is configured with as [expression](https://github.com/ObjectVision/GeoDMS/wiki/expression "wikilink") a direct reference to the domain unit used to read the data (Corop).
 
 In the example it is assumed the data is configured in the same context. If the Corop unit was e.g. configured in a SourceData container, the reference would be: SourceData/Corop.
 
