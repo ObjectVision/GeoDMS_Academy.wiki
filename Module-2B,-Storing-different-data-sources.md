@@ -44,8 +44,7 @@ A new [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain-unit): Co
 
 In the example it is assumed the data is configured in the same context. If the Corop unit was e.g. configured in a SourceData container, the reference would be: SourceData/Corop.
 
-The ESRI Shapefile model consists of a set of physical files, of which the .shp, .shx and .dbf are essential. With the GeoDMS the .shp (and .shx index file) is written separately from the .dbf file, as they use a different
-[StorageManager](https://github.com/ObjectVision/GeoDMS/wiki/StorageManager "wikilink").
+The ESRI Shapefile model consists of a set of physical files, of which the .shp, .shx and .dbf are essential. With the GeoDMS the .shp (and .shx index file) is written separately from the .dbf file, as they use a different [StorageManager](https://github.com/ObjectVision/GeoDMS/wiki/StorageManager "wikilink").
 
 In the example you see that the resulting .dbf file is configured for the CoropExport [unit](https://github.com/ObjectVision/GeoDMS/wiki/unit "wikilink"). All configured [subitems](https://github.com/ObjectVision/GeoDMS/wiki/Subitem "wikilink"), without the geometry, are stored in the .dbf file (in the example only label).
 
@@ -59,7 +58,7 @@ An index file (.shx) is also stored if the .shp is written.
 
 Use the same example configuration of module 2A (it can be downloaded [here](https://www.geodms.nl/downloads/GeoDMS_Academy/data_sources.zip)), you will need from the data subfolder only the ESRI shape file : *NS_Stations_2019_RD* (points).
 
-Configure reading (already done in module 2A) and writing the shape file in the configuration file: *exercise.dms* (in the cfg subfolder of your downloaded project) and use the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS_GUI "wikilink") to export the data.
+Configure reading (already done in module 2A) and writing the shape file in the configuration file: *exercise.dms* (in the cfg subfolder of your downloaded project) and use the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-GUI "wikilink") to export the data.
 
 *tip: use the %ProjDir% [placeholder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders "wikilink") in the StorageName [property](https://github.com/ObjectVision/GeoDMS/wiki/property "wikilink") to refer to the files in the data subfolder.*
 
