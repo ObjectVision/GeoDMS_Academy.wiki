@@ -13,7 +13,7 @@ Data items in the GeoDMS can be parameters or attributes.
 Each attribute has:
 -   a [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain-unit), which defines the entity (the table). For example, we have a data set with provinces in the Netherlands. As the Netherlands has 12 provinces, the domain unit has 12 rows, one row for each province. For this domain unit, we have data about each province: for example name, number of inhabitants, surface, and [geometry](https://github.com/ObjectVision/GeoDMS/wiki/geometry). In the GeoDMS, these are different [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute)s for the same domain unit: province.
 
-So, if we would see a data set as a table, the number of rows (and its fixed order) is the domain unit and the columns represent an attribute of that domain unit
+So, if we would see a data set as a table, the number of rows (and its fixed order) is the domain unit and the columns represent an attribute of that domain unit.
 
 Except for attributes, a data item can also be a [parameter](https://github.com/ObjectVision/GeoDMS/wiki/parameter). A parameter is a data item with a domain unit of just one row (one value). For a parameter, no domain unit has to be configured.
 
