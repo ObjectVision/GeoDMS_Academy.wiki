@@ -56,7 +56,7 @@ Parameters can be set to open the correct file and position in the file. With th
 
 [[images/SettingsEditor.png]]
 
-To test this, select the item: *my_first_param* in the treeview and activate from the pop-up menu (right mouse click) the option: Open in Editor (you can also use the Crtl - E key combination). The file editor should now be opened with the cursor on the line of the selected item. If you installed the GeoDMS language files, your editor should look like this
+To test this, select the item: *my_first_param* in the treeview and activate from the pop-up menu (right mouse click) the option: Open in Editor (you can also use the Crtl - E key combination). The file editor should now be opened with the cursor on the line of the selected item. If you installed the GeoDMS language files, your editor should look like this:
 
 [[images/Academy_module0_screen2.png]]
 
