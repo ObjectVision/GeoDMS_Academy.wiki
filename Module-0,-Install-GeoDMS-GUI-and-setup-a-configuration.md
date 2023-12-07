@@ -30,7 +30,7 @@ In the GeoDMS GUI, with the menu option: Settings, relevant options can be set. 
 
 #### 1) Your machine-specific drives/folders
 
-In the GeoDMS we often refer to a [SourceData](https://github.com/ObjectVision/GeoDMS/wiki/SourceDataDir) [folder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders) (for read-only source files) and a [LocalData](https://github.com/ObjectVision/GeoDMS/wiki/LocalDataDir)[folder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders) (for (intermediary) results.
+In the GeoDMS we often refer to a [SourceData](https://github.com/ObjectVision/GeoDMS/wiki/SourceDataDir) [folder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders) (for read-only source files) and a [LocalData](https://github.com/ObjectVision/GeoDMS/wiki/LocalDataDir) [folder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders) (for (intermediary) results.
 
 In configurations %LocalDataDir% and %SourceDataDir% are Placeholders.
 
