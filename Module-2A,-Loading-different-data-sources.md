@@ -119,7 +119,7 @@ unit&lt;ipoint&gt; bodemgebruik2015
 , StorageReadOnly = "true" 
 , DialogData      = "rdc_base"
 {  
-   attribute<uint8> GridData;
+   attribute&lt;uint8&gt; GridData;
 }
 
 unit&lt;ipoint&gt; bodemgebruik2015  
@@ -128,7 +128,7 @@ unit&lt;ipoint&gt; bodemgebruik2015
 , StorageReadOnly = "true" 
 , DialogData      = "rdc_base"
 {  
-   attribute<uint8> GridData;
+   attribute&lt;uint8&gt; GridData;
 }
 </pre>
 
