@@ -96,4 +96,4 @@ This assignment uses the continuous allocation procedure, but the discrete alloc
 
 ------------------------------------------------------------------------
 
-Go to **next** module: [[Module 6b, Getting to know the Land Use Scanner]]
+Go to **next** module: [[Module 6: Getting to know the Land Use Scanner]]
