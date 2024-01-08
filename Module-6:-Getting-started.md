@@ -2,62 +2,50 @@
 
 *learning objective: How to use the Land Use Scanner model*
 
-To familiarize yourself with the Land Use Scanner model we ask you to go through this simple exercise. Read the exercise carefully! Note Each time you are required to perform an action during this exercise, 
-the symbol is listed in the left margin of the page. After having completed all steps you should be able to use basic functions of the model.
+To familiarize yourself with the Land Use Scanner model, we ask you to go through this simple exercise. Read the exercise carefully! After completing all steps, you should be able to use the basic functions of the model.
 
 ## Getting started
 
-Start the Land Use Scanner model. The model should now display a blank starting page entitled: Land Use Scanner - demo.dms. Beneath this title-bar you find: 
-• The menu bar with several pull down menus; 
-• A currently empty dark-grey tool-bar that can contain window-specific tools;
-• On the left hand side a TreeView that allows you to navigate through the spatial data collection; 
-• On the right hand side a currently empty light-grey data view area (for displaying tables and maps); and 
-• At the bottom a status bar that can present hints and status information.
+Start the Land Use Scanner model. The model should now display a blank starting page entitled _demo.dms (aka LUS_demo)_. Beneath this title bar, you find: 
+• The menu bar with several pull-down menus; 
+• A dark grey tool bar that can contain window-specific tools;
+• On the left-hand side, a TreeView that allows you to navigate through the spatial data collection; 
+• In the middle, a currently empty grey data view area (for displaying tables and maps);
+• On the right-hand side, a light-brownish panel titled _Generic properties_, which will later show al kinds of detailed information.
+• At the bottom is a status bar presenting hints and status information.
 
-We will concentrate on the TreeView, since that provides the easiest access to the model.
+We will concentrate on the TreeView since that provides the easiest access to the model.
 
 ## Viewing spatial data
 
-Land Use Scanner contains a number of spatial data sets. These can be viewed by browsing through the TreeView.
+The Land Use Scanner contains a number of spatial data sets. These can be viewed by browsing through the TreeView.
 
-1\. Start by clicking on the + in front of the container (directory) called “Current_situation” and again on the + in front of the subsequent “Current_landuse” and “LU_2010” containers. 
-This container includes nine data-layers that describe the land use in the year 2010. The small globes \[ \] indicate that a map of the data-layers can now be drawn in the data-view area.
+1\. Start by clicking on the arrow in front of the container (directory) called _Current_situation_ and again on the arrow in front of the subsequent _Current_landuse_ container. This container includes nine data layers describing the land use in 2017. The small globe indicates that a map of the data layers can now be drawn in the data-view area.
 
-2\. View several land-use maps by trying out all two possible ways to draw a map view: • by double-clicking on any of the data layer names. This option allows multiple data layers to be drawn in the same map view window;
- • by activating (clicking on) the data layer and then simultaneously pressing the Ctrl-M key combination or by giving a right mouse-click on the data layer and selecting the Map View-option from the appearing menu. 
- This option will open a new map view window for every data layer;
+2\. View several land-use maps by trying out all two possible ways to draw a map view: 1) double-clicking on any data layer names. This option allows multiple data layers to be drawn in the same map view window, and 2) by activating (clicking on) the data layer and then simultaneously pressing the Ctrl-M key combination or by giving a right-mouse-click on the data layer and selecting the Map View-option from the appearing menu. This option will open a new map view window for every data layer;
 
-Note that when you view a current land use layer, a legend appears on the right hand side which indicates the amount of hectares (ha) and that values range from 0 to 25, the maximum value for the 500x500-meter grid cells. A last column in this legend contains the count (i.e. number of cells) for each class. Right mouse-click on the legend area. This allows you to select the statistics function in the appearing menu, providing you with some basic statistics on the selected land-use function.
+Note that when you view a current land use layer, a legend appears on the right-hand side, which indicates the number of hectares (ha) and that values range from 0 to 1, the maximum value for the 100x100-meter grid cells. The last column in this legend contains each class's count (i.e., the number of cells). Right mouse-click on the legend area. This allows you to select the statistics function in the appearing menu, providing you with some basic statistics on the selected land-use function.
 
-3\. The tool-bar now contains several standard GIS-functions like: zoom in, zoom out, pan, get info, full extent, copy visible area to clipboard, toggle scalebar.
+3\. The toolbar now contains several standard GIS functions like zoom in, zoom out, pan, get info, full extent, copy visible area to clipboard, and toggle scalebar.
 
-Explore these functions to familiarize yourself with their possibilities.
+Explore these functions to familiarise yourself with their possibilities.
 
-4\. The individual land-use maps do not offer a coherent view on land use in the country so we will try out a different way of looking at these data layers. Close all opened map views (menu option Window \>
-Close All) and then click on the data layer “Predominant_2010”. This layer describes predominant land use per cell (Figure 3). This map shows for every grid-cell the land-use function that covers the most hectares.
-It clearly indicates the most notable features of the country: a network of big cities in the west of the country, a number of large nature areas along the coast and in the middle of the country, and lots (two thirds of the land surface!) of agricultural land in between.
+4\. The individual land-use maps do not offer a coherent view of land use in the country, so we will try a different way of looking at these data layers. Close all opened map views (menu option Window > Close All), then click on the data layer _Predominant_. This layer describes the predominant land use per cell (Figure 3). This map shows the land-use function that covers the most hectares for every grid cell. It clearly indicates the most notable features of the country: a network of big cities in the west of the country, a number of large nature areas along the coast and in the middle of the country, and lots (two-thirds of the land surface!) of agricultural land in between.
 
-Figure 3 - Dominant land use in the Netherlands for the year 2010 as shown in the Land Use Scanner demo user interface.
+5\. The Land Use Scanner also contains a collection of relevant spatial data sets for future land-use simulation. These sets are considered when suitability is defined.
 
-5\. Land Use Scanner also contains a collection of spatial data sets that are relevant for the simulation of future land use. These sets are considered when suitability is defined.
-
-Take 10 minutes to browse through the containers containing policy maps, thematic maps and distance decay maps. See the description of all available data layers in appendix 3 for information about what the available data sets represent.
+Take 10 minutes to browse the containers containing policy, thematic, and distance decay maps. See the description of all available data layers in Appendix 3 for information about what the available data sets represent.
 
 ## Defining suitability
 
 We will now explore the way suitability is included in the model.
 
-1\. Start by opening the A1_GE scenario in the Scenario_Components \> Local_Suitability container. Now open the Residential land-use suitability map and write down the minimum and maximum value in the statistics. Zoom in at city level and save a bitmap of that particular situation.
+1\. Start by opening the A1_GE scenario in the Scenario_Components > Local_Suitability container. Now open the Residential land-use suitability map and write down the minimum and maximum value in the statistics. Zoom in at the city level and save a bitmap of that particular situation.
 
-Inspect the definition of the suitability map that you opened by right-clicking on the appropriate data layer and selecting the edit config source option. You may also hit the Crtl+E keys after selecting the data layer. 
-This will open a text editor at the line of the script that defines the data layer you just opened. Note that this option will only work when you properly refer to the text editor of your choice.
-This reference is made in the General settings tab in the Options menu available from the pull down menu option Tools (Figure 4). By default, reference to the Notepad++ editor (downloadable from
-<https://notepad-plus-plus.org/downloads/>) is included in the GeoDMS. The appropriate line number and file name are provided by the GeoDMS to the editor by means of the parameters (%F -n%L). 
-Make sure that the correct pathname (and name of .exe file) is used to refer to the location where the editor is installed. You can also refer to another text editor. 
-The following line, for example, refers to a standard windows text editor: c:\windows\system32\notepad.exe "%F" . Note that this reference may be different on your specific computer. For more information see 
+Inspect the definition of the suitability map that you opened by right-clicking on the appropriate data layer and selecting the edit config source option. You may also hit the Crtl+E keys after selecting the data layer. This will open a text editor at the line of the script that defines the data layer you just opened. Note that this option will only work when you properly refer to the text editor of your choice. This reference is made in the General settings tab in the Options menu available from the pull-down menu option Tools (Figure 4). By default, reference to the Notepad++ editor (downloadable from <https://notepad-plus-plus.org/downloads/>) is included in the GeoDMS. The appropriate line number and file name are provided by the GeoDMS to the editor by means of the parameters (%F -n%L). Ensure that the correct pathname (and name of the .exe file) is used to refer to the location where the editor is installed. You can also refer to another text editor. The following line, for example, refers to a standard Windows text editor: c:\windows\system32\notepad.exe "%F". Note that this reference may be different on your specific computer. For more information, see 
 [text editor](https://github.com/ObjectVision/GeoDMS/wiki/Configuration_File_Editor "wikilink").
 
-2\. All suitability maps of a scenario are defined in a single compact text file that holds the scenario-name. It contains a header and a series of text lines relating to the actual suitability of the various land-use functions. 
+2\. All suitability maps of a scenario are defined in a single compact text file that holds the scenario name. It contains a header and a series of text lines relating to the actual suitability of the various land-use functions. 
 See for example the suitability script of the residential land-use function.
 
 A function’s suitability is clearly distinguished in values related to:
