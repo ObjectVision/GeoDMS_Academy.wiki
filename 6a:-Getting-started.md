@@ -8,7 +8,7 @@ To familiarize yourself with the Land Use Scanner model, we ask you to go throug
 
 Start the Land Use Scanner model. The model should now display a blank starting page entitled _demo.dms (aka LUS_demo)_. Beneath this title bar, you find: 
 • The menu bar with several pull-down menus; 
-• A dark grey tool bar that can contain window-specific tools;
+• A dark grey toolbar that can contain window-specific tools;
 • On the left-hand side, a TreeView that allows you to navigate through the spatial data collection; 
 • In the middle, a currently empty grey data view area (for displaying tables and maps);
 • On the right-hand side, a light-brownish panel titled _Generic properties_, which will later show al kinds of detailed information.
