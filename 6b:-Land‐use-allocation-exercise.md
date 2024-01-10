@@ -21,15 +21,24 @@ Now that you are familiar with the model, it is time to bring this knowledge int
 
 To generate maps related to Dutch land use in 2040 in a specific scenario, we request you do the following:
 
-1. All group members should take a look at the list with available spatial data as included in Table 2 on page 13. A more detailed description of each data layer is included in Appendix 3. In this table, indicate which themes are relevant for your specific scenario *, in general,* (for all land-use types) based on the scenario descriptions in Appendix 2. Then, select what spatial data sets can represent a theme and specify the relevance of each dataset *for each land-use type* on a scale from 1 (minor importance) to 5 (extremely important). Non-relevant datasets should keep the value 0.
-2. Discuss the possibly conflicting views on the relevance of the spatial datasets in your group and decide upon a joint valuation of the components that make up your suitability maps.
-3. The next step is adjusting the suitability maps for all land-use types in your scenario. You can do this by changing the appropriate values in the scenario script (e.g. A1.dms) in the text editor. As a start, you can use the values you agreed upon in the previous step. Keep in mind that the total suitability value of a land-use type reflects the net benefits of a certain location for that specific land-use type. This should provide a rationale (as well as limits) for your range of suitability values. Keep the range between -20 and +40. Finally, save the script and re-start *Land Use Scanner*.
-4. Look at the resulting suitability maps per land-use function and discuss whether these are coherent with your initial thoughts on the scenario. Results can be analysed by comparing saved bitmaps and statistics of the situation before and after you change the script.
-5. Simulate future land use by running the appropriate simulation (e.g. Simulations \> A1_GE). Check the resulting maps on consistency with the storylines of the scenario, e.g. by making maps that depict dominant land use and the changes from current land use. Discuss which adjustments are needed.
-6.  Adjust the suitability maps and rerun the model until the results correspond with your views on the scenario.
-7.  Summarize the results by making characteristic maps of future land use. Make use of the possibilities for creating evaluation maps that describe dominant land use, the changes compared to the current situation and impacts on natural areas and landscape values. You can export maps by right-clicking a layer to, for example, ArcGIS to create more elaborate impact assessments and/or more refined maps.
-8.  Prepare a PowerPoint presentation of 10 minutes with your group in which you offer your selection of relevant maps. Discuss the results in terms of the rationale for the weights you applied to the suitability data layers, their coherence with storylines, the validity of your results, possible shortcomings in the simulation process, and their general usefulness for policy purposes.
+1. Discuss within your group what suitability factors are important to you. How should the country look in the future? What factors could play a role? Does it have a positive or negative effect on the suitability?
+2. The next step is adjusting the suitability maps for all land-use types in your scenario. You can do this by changing the appropriate values in the scenario script (e.g. A1.dms) in the text editor. As a start, you can use the values you agreed upon in the previous step. Keep in mind that the total suitability value of a land-use type reflects the net benefits of a certain location for that specific land-use type. This should provide a rationale (as well as limits) for your range of suitability values. Keep the range between -20 and +40. Finally, save the script and re-start *Land Use Scanner*.
+3. Look at the resulting suitability maps per land-use function and discuss whether these are coherent with your initial thoughts on the scenario. Results can be analysed by comparing saved bitmaps and statistics of the situation before and after you change the script.
+4. Simulate future land use by running the appropriate simulation (e.g. Simulations > A1_GE). Check the resulting maps on consistency with the storylines of the scenario, e.g. by making maps that depict dominant land use and the changes from current land use. Discuss which adjustments are needed.
+5. Adjust the suitability maps and rerun the model until the results correspond with your views on the scenario.
+6. Summarize the results by making characteristic maps of future land use. Make use of the possibilities for creating evaluation maps that describe dominant land use, the changes compared to the current situation and impacts on natural areas and landscape values. You can export maps by right-clicking a layer to, for example, ArcGIS to create more elaborate impact assessments and/or more refined maps.
 
+## Assignment 2. Adjusting claims
+
+1. Now that you understand the impact of suitability factors, it is time to look into the effect of regional demand (or claims) on the outcome. The claims are defined per claim region (Randstand, intermediate zone, and peripheral zone) per land-use type in a .csv-file (i.e. ...\lus_demo\data\Scenarioclaims\Residential_rstintper.csv) and looks like this:
+
+
+|RstIntPer|Regio|A1|A2|B1|B2|
+------------------
+|0|Exterior|0|0|0|0|
+|1|Randstad|39481.46516|26902.14096|20722.64149|5381.116004|
+|2|Intermediate zone|25409.43429|17430.2063|11185.06832|5048.757996|
+|3|Peripheral zone|16016.07455|11109.5091|7134.264191|0|
 
 
 ------------------------------------------------------------------------
