@@ -98,4 +98,4 @@ In the menu bar, click on File > Exit and do not save the changes made to the cu
 
 Go to **previous** module: [[Module 6, Allocating land-use]]
 
-Go to **next** module: [[6b: land use allocation exercise]]
+Go to **next** module: [[6b: Land-use allocation exercise]]
