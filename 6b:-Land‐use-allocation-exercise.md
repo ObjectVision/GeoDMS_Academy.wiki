@@ -48,8 +48,12 @@ Now that you understand the interplay of suitability and regional demand, we can
 
 1. First, add a new grid layer called Peat_100m.tif, which is located in ...\lus_demo\data\Current_situation\Thematic_maps\NatureLandscape\Peat_100m.tif, to /Current_Situation/Thematic_maps/NatureLandscape. What value type is this layer?
 2. Now how to use this data set? Of course, add it to the suitability factors (e.g. /Scenario_Components/Local_Suitability/A1_GE/residential). What value should you give this?
-3. Now, determine the impact of this policy measure. Hint: look here: /Simulations/A1_GE/Results/Continuous/Evaluation/Floodrisk/Result/LU_Damage.
+3. Now, determine the impact of this policy measure. Hint: look here /Simulations/A1_GE/Results/Continuous/Evaluation/Floodrisk/Result/LU_Damage.
 
+## Assignment 4. Add your own additional suitability factor
+
+Maybe you can think of other suitability factors that might be relevant. Find a dataset, maybe manipulate it, and add it. 
+For example, maybe add a distance map to a buffered road network.
 
 ------------------------------------------------------------------------
 
