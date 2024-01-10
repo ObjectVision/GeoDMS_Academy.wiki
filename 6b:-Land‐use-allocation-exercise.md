@@ -53,7 +53,7 @@ Now that you understand the interplay of suitability and regional demand, we can
 
 ------------------------------------------------------------------------
 
-Go to **previous** module: [[Module 6b, Getting to know the Land Use Scanner]]
+Go to **previous** module: [[6a: Getting started]]
 
 Go to **next** page: [[Appendix 6I, Land Use Scanner Background]]
 
