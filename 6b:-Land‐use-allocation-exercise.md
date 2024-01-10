@@ -30,15 +30,25 @@ To generate maps related to Dutch land use in 2040 in a specific scenario, we re
 
 ## Assignment 2. Adjusting claims
 
-1. Now that you understand the impact of suitability factors, it is time to look into the effect of regional demand (or claims) on the outcome. The claims are defined per claim region (Randstand, intermediate zone, and peripheral zone) per land-use type in a .csv-file (i.e. ...\lus_demo\data\Scenarioclaims\Residential_rstintper.csv) and looks like this:
+Now that you understand the impact of suitability factors, it is time to look into the effect of regional demand (or claims) on the outcome. The claims are defined per claim region (Randstand, intermediate zone, and peripheral zone) per land-use type in a .csv-file (i.e. ...\lus_demo\data\Scenarioclaims\Residential_rstintper.csv) and looks like this:
 
 
 |RstIntPer|Regio|A1|A2|B1|B2|
-------------------
+|-|-|-|-|-|-|
 |0|Exterior|0|0|0|0|
 |1|Randstad|39481.46516|26902.14096|20722.64149|5381.116004|
 |2|Intermediate zone|25409.43429|17430.2063|11185.06832|5048.757996|
 |3|Peripheral zone|16016.07455|11109.5091|7134.264191|0|
+
+1. Save the predominant land-use map to, for example, a Word document. Then, change the claim for a region for a scenario and run again. What are the impacts?
+
+## Assignment 3. Adding an additional suitability factor
+
+Now that you understand the interplay of suitability and regional demand, we can think more in terms of policy analysis. An increasingly important factor in residential development in the Netherlands is climate adaptation. So, to investigate the impact of a policy measure, such as not building in the peaty areas. 
+
+1. First, add a new grid layer called Peat_100m.tif, which is located in ...\lus_demo\data\Current_situation\Thematic_maps\NatureLandscape\Peat_100m.tif, to /Current_Situation/Thematic_maps/NatureLandscape. What value type is this layer?
+2. Now how to use this data set? Of course, add it to the suitability factors (e.g. /Scenario_Components/Local_Suitability/A1_GE/residential). What value should you give this?
+3. Now, determine the impact of this policy measure. Hint: look here: /Simulations/A1_GE/Results/Continuous/Evaluation/Floodrisk/Result/LU_Damage.
 
 
 ------------------------------------------------------------------------
