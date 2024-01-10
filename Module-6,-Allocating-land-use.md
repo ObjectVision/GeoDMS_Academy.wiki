@@ -20,9 +20,9 @@ Furthermore, the projection of land use and land-use change can help to identify
 
 In short, the focus and purposes of land use modelling are:
 
--   check for the geographic feasibility of sectoral claims for land, taking into account geographic and planning restrictions and interactions. What needs can be combined?
--   project different types of land use on land units, given sectoral claims and needs and the geographic characteristics and restrictions of these land units.
--   assess the effects of projected land-use change on key indicators, such as food production, housing supply, energy transition, carbon and nitrogen- emissions, natural habitats, and other spatial quality indicators.
+- check for the geographic feasibility of sectoral claims for land, taking into account geographic and planning restrictions and interactions. What needs can be combined?
+- project different types of land use on land units, given sectoral claims and needs and the geographic characteristics and restrictions of these land units.
+- assess the effects of projected land-use change on key indicators, such as food production, housing supply, energy transition, carbon and nitrogen- emissions, natural habitats, and other spatial quality indicators.
 
 ### Introducing the Land Use Scanner
 
@@ -42,9 +42,9 @@ To provide a simple, single visualisation of this disaggregated description of l
 
 In addition to land-use data, the model contains many different spatial data sets that are organised in three main folders:
 
-1. *Current situation*: a collection of spatial data sets that describe the current situation;
-2. *Scenario components*: the definition of the future scenarios that will be simulated;
-3. *Simulations:* the land-use maps and other outcomes that result from simulation.
+- *Current situation*: a collection of spatial data sets that describe the current situation;
+- *Scenario components*: the definition of the future scenarios that will be simulated;
+- *Simulations:* the land-use maps and other outcomes that result from simulation.
 
 The following sections describe the content and relevance of these elements.
 
@@ -59,7 +59,13 @@ In *Land Use Scanner*, the current situation refers to current land use, and oth
 
 #### Scenario components
 
-The model scenarios of possible future developments can be constructed using the following components: 1) local suitability, 2) regional demand, and 3) exogenous developments. These aspects are further introduced below.
+The model scenarios of possible future developments can be constructed using the following components: 
+
+- local suitability
+- regional demand
+- exogenous developments 
+
+These aspects are further introduced below.
 
 ##### Local suitability
 
@@ -84,8 +90,8 @@ The spatial developments of a number of specific land-use types (infrastructure,
 
 The demand for land is matched with the supply of suitable land, resulting in simulated future land use for each grid cell. This process is called allocation. The *Land Use Scanner* is able to use two different descriptions of land use per cell in the allocation process:
 
-1.  a *continuous* description using heterogeneous cells to indicate the amount of land for each land-use type present at a specific location (as was explained previously).
-2.  a *discrete* description using homogenous cells to indicate the single dominant land use at a particular location.
+-  a *continuous* description using heterogeneous cells to indicate the amount of land for each land-use type present at a specific location (as was explained previously).
+-  a *discrete* description using homogenous cells to indicate the single dominant land use at a particular location.
 
 [[images/LUS_model.png]]<BR>
 _Basic layout Land Use Scanner model_
