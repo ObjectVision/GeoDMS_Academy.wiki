@@ -13,17 +13,7 @@ ideas:
 
 ## Modelling the future of the Netherlands
 
-Now that you are familiar with the model, it is time to bring this knowledge into practice. You are provided with a fully functional copy of the Land Use Scanner that already contains a basic reference to four socio-economic scenarios (see Appendix 2 for a description). Scenario-specific land-use claims have been added to the model, and all available spatial datasets are included in the suitability maps. No weights have been added to these maps, however. The land-use claims and suitability maps are combined in the allocation module, and results are available from the Simulations container.
-
-------------------------------------------------------------------------
-
-It is your task to simulate the future of the Netherlands according to a specific scenario or policy alternative. For this assignment, you are asked to either: 
-
-1. simulate land-use patterns according to one of the four scenarios by selecting and weighing the various components of the
-suitability maps in order to match the storylines of the scenarios or 
-2. optimise land-use patterns according to specific policy objectives by adjusting the suitability maps and possibly the demand for land.
-
-The two different assignments are described below.
+Now that you are familiar with the model, it is time to bring this knowledge into practice. You are provided with a fully functional copy of the Land Use Scanner that already contains a basic reference to four socio-economic scenarios (see Appendix 1 for a description). Scenario-specific land-use claims have been added to the model, and all available spatial datasets are included in the suitability maps. No weights have been added to these maps, however. The land-use claims and suitability maps are combined in the allocation module, and results are available from the Simulations container.
 
 ------------------------------------------------------------------------
 
