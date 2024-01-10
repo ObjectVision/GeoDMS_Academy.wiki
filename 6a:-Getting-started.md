@@ -11,7 +11,7 @@ Start the Land Use Scanner model. The model should now display a blank starting 
 - A dark grey toolbar that can contain window-specific tools;
 - On the left-hand side, a TreeView that allows you to navigate through the spatial data collection; 
 - In the middle, a currently empty grey data view area (for displaying tables and maps);
-- On the right-hand side, a light-brownish panel titled _Generic properties_will later show all kinds of detailed information.
+- On the right-hand side, a light-brownish panel titled _Generic properties_ will later show all kinds of detailed information.
 - At the bottom is a status bar presenting hints and status information.
 
 We will concentrate on the TreeView since that provides the easiest access to the model.
