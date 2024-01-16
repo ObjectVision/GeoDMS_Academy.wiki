@@ -90,10 +90,6 @@ Using current and allocated land use, you can numerically see the differences be
 As soon as you draw the map of predominant land use in 2040 or use one of the evaluation measures, the model will run the scenario and calculate the results. 
 This may take several minutes. After the results have been calculated, they are kept in memory and therefore, opening other evaluation measures or displaying other allocated land use will go much faster.
 
-## Closing a session
-
-In the menu bar, click on File > Exit and do not save the changes made to the current demo.dms file!
-
 ------------------------------------------------------------------------
 
 Go to **previous** module: [[Module 6, Allocating land-use]]
