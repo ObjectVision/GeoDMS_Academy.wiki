@@ -22,7 +22,7 @@ In short, the focus and purposes of land use modelling are:
 
 - check for the geographic feasibility of sectoral claims for land, taking into account geographic and planning restrictions and interactions. What needs can be combined?
 - project different types of land use on land units, given sectoral claims and needs and the geographic characteristics and restrictions of these land units.
-- assess the effects of projected land-use change on critical indicators, such as food production, housing supply, energy transition, carbon and nitrogen- emissions, natural habitats, and other spatial quality indicators.
+- assess the effects of projected land-use change on critical indicators, such as food production, housing supply, energy transition, carbon and nitrogen-emissions, natural habitats, and other spatial quality indicators.
 
 ### Introducing the Land Use Scanner
 
