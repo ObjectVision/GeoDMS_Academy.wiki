@@ -149,7 +149,7 @@ The GridData attribute refers to the actual data in the tiff file. The differenc
 
 ## try it yourself!
 
-Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/data_sources.zip) and unzip the downloaded project file to a projDir like C:/prj/GeoDMSAcadamy. In the data subfolder of this projDir you will
+Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/data_sources_20240119.zip) and unzip the downloaded project file to a projDir like C:/prj/GeoDMSAcadamy. In the data subfolder of this projDir you will
 find:
 
 -   a .csv file : *gemeente.csv*
