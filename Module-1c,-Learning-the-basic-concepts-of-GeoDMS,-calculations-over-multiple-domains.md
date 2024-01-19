@@ -41,10 +41,10 @@ More [functions](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-funct
 
 In calculations with attributes from different domain units, relations are used. In this module we will look at two examples:
 
--   selections: Selections are made with a [selection](https://github.com/ObjectVision/GeoDMS/wiki/Selection-functions "wikilink") function. These functions results in a new domain unit, some with as a derived attribute a relation (*org_rel*) from the new domain unit towards the original domain unit. We often see the construction:
+-   selections: Selections are made with a [selection](https://github.com/ObjectVision/GeoDMS/wiki/Selection-functions "wikilink") function. These functions results in a new domain unit, some with as a derived attribute a relation (*org_rel*) from the new selection domain unit towards the original domain unit. We often see the construction:
 
 <pre>
-attribute &lt;ValuesUnit&gt; selection_att (selected_domain) := org_domain/att[org_rel];
+attribute&lt;ValuesUnit&gt; selection_att (selected_domain) := org_domain/att[**org_rel**];
 </pre>
 
 The [lookup](https://github.com/ObjectVision/GeoDMS/wiki/lookup "wikilink") function is used to relate attributes from the original towards the new selection domain.
