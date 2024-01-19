@@ -6,7 +6,7 @@
 
 An intuitive way of working with multiple [domain units](https://github.com/ObjectVision/GeoDMS/wiki/Domain-unit) is classifying your data, e.g. to visualise data in maps.
 
-Start this module by downloading the example project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_classify_and_visualise.zip),
+Start this module by downloading the example project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_classify_and_visualise_20240119.zip),
 unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_ and open the file: *exercise.dms* in the cfg subfolder of your
 downloaded project with the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-GUI "wikilink").
 
