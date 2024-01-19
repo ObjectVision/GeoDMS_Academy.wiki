@@ -29,7 +29,7 @@ Some units also serve a role in determining the number of elements ([cardinality
 
 In this exercise, you will learn how to configure units and use units.
 
--   Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_understanding_units.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
+-   Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_understanding_units_20240119.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
 -   open the file *exercise.dms* (in the cfg subfolder of your downloaded project) with a text editor. In this configuration, a source file with OSM highways for Amsterdam is configured.
 -   Configure the units needed to calculate the travel time along each highway segment. Use as travel speed 100 km/hr. Tip: use the [Arc length](https://github.com/ObjectVision/GeoDMS/wiki/Arc_length) function to calculate the road length.
 -   In the data subfolder you also find a shape file with provinces. Configure a province domain unit based on this province shape file. Hint: see [ESRI Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile).
