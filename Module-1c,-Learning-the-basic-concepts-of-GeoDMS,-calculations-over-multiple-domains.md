@@ -52,7 +52,7 @@ The [lookup](https://github.com/ObjectVision/GeoDMS/wiki/lookup "wikilink") func
 -   aggregations: With relations, aggregations can be configured, e.g. to calculate the number of inhabitants per municipality, based on the number of inhabitants per neighborhood and the relation from neighborhood to municipality, with a construction like:  
 
 <pre>
-attribute &lt;nr_inh&gt; nr_inhabitants (municipality) := sum(district/nr_inhabitants, district/municipality_rel);
+attribute&lt;nr_inh&gt; nr_inhabitants (municipality) := sum(district/nr_inhabitants, <B>district/municipality_rel</B>);
 </pre>
 
 ## try it yourself!
