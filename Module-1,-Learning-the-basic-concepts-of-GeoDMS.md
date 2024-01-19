@@ -104,7 +104,7 @@ It is necessary to configure the value type of each numeric value, otherwise, th
 
 In this exercise, you will learn to make calculations with the GeoDMS on attributes of the same domain:
 
--   Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_single_domain.zip) and unzip the downloaded project file to a projDir like C:/prj/GeoDMSAcadamy.
+-   Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_single_domain_20240119.zip) and unzip the downloaded project file to a projDir like C:/prj/GeoDMSAcadamy.
 -   Open the file *exercise.dms* (in the cfg subfolder of your downloaded project) with a text editor.
 -   Note that at this point you don't have to understand every aspect of the .dms file, for instance, reading of SourceData will be explained in [[Module 2, Loading and storing data sources]].
 
