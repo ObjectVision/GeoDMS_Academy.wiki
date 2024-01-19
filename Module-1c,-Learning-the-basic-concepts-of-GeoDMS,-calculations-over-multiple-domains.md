@@ -59,7 +59,7 @@ attribute&lt;nr_inh&gt; nr_inhabitants (municipality) := sum(district/nr_inhabit
 
 In this exercise, you will make a relation from the 4-digit-postcode point (PC4_point) to the 2-digit-postcode point (PC2_point) and count the numbers of 4-digit-postcode points (PC4_point) in a 2-digit-postcode point (PC2_point).
 
--   Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_multiple_domains.zip) and and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
+-   Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_multiple_domains_20240119.zip) and and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
 -   Open the file *exercise.dms* (in the cfg subfolder of your downloaded project) with a [text editor](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-File-Editor "wikilink").
 -   Configure a new domain unit PC2_Points with the unique occurrences of PC2 codes in the PC4 domain. Tip: create a new attribute which the 2 left     string characters of the PC4 code, use the [unique](https://github.com/ObjectVision/GeoDMS/wiki/unique "wikilink") operator to configure the new domain unit].
 -   Create a relation from the PC4_Points domain towards the new PC2_Points domain.
