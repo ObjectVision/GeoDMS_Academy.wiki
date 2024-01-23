@@ -35,9 +35,9 @@ Now that you understand the impact of suitability factors, it is time to look in
 
 ## Assignment 3. Adding an additional suitability factor
 
-Now that you understand the interplay of suitability and regional demand, we can think more in terms of policy analysis. An increasingly important factor in residential development in the Netherlands is climate adaptation. So, to investigate the impact of a policy measure, such as not building in the peaty areas. 
+Now that you understand the interplay of suitability and regional demand, we can think more in terms of policy analysis. An increasingly important factor in residential development in the Netherlands is climate adaptation. So, to investigate the impact of a policy measure, such as not building on too wet, too weak, or too subsidence-prone soils. Or building in flood-prone areas. 
 
-1. First, add a new grid layer called Peat_100m.tif, which is located in ...\lus_demo\data\Current_situation\Thematic_maps\NatureLandscape\Peat_100m.tif, to /Current_Situation/Thematic_maps/NatureLandscape. What value type is this layer?
+1. First, add a few new grid layers called TooWetSoil.tif, TooWeakSoil.tif, TooSubsidenceProneSoil.tif, and TooMuchFloodDanger.tif, which are located in ...\lus_demo\data\Current_situation\Thematic_maps\Water, and add them to /Current_Situation/Thematic_maps/Water. What value type are these layers? How can you discern that?
 2. Now how to use this data set? Of course, add it to the suitability factors (e.g. /Scenario_Components/Local_Suitability/A1_GE/residential). What value should you give this?
 3. Now, determine the impact of this policy measure. Hint: look here /Simulations/A1_GE/Results/Continuous/Evaluation/Floodrisk/Result/LU_Damage.
 
