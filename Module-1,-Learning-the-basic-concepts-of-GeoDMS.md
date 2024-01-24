@@ -42,17 +42,17 @@ When you open the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDM
 examples:
 
 ```
-unit&lt;uint32> province: nrofrows = 12 
+unit<uint32> province: nrofrows = 12 
 container region
 {
    attribute<string> name             (province);
    attribute<nr_inh> inhabitants      (province);
-   attribute<;m2>     surface          (province);
+   attribute<m2>     surface          (province);
    attribute<rdc>    geometry   (poly, province);
 }
 ```
 ```
-unit<uint32&gt; province: nrofrows = 12 
+unit<uint32> province: nrofrows = 12 
 {
    attribute<string> name;
    attribute<nr_inh> inhabitants;
@@ -75,21 +75,21 @@ Some basic syntax rules:
 
 Data items refer to actual data. This data can be read from a [data source](https://github.com/ObjectVision/GeoDMS/wiki/data-source) or calculated with an [expression](https://github.com/ObjectVision/GeoDMS/wiki/expression). To configure an expression for an attribute, use the following syntax:
 
-<pre>
-attribute&lt;ValuesUnit&gt; name (DomainUnit) := <I>expression</I>;
-</pre>
+```
+attribute<ValuesUnit> name (DomainUnit) := expression;
+```
 
 We already learned that attributes have a values unit, a name and a domain unit. More [properties](https://github.com/ObjectVision/GeoDMS/wiki/property) can be configured for a tree item after the colon (:).
 
 The calculation rule or expression is an often configured [property](https://github.com/ObjectVision/GeoDMS/wiki/property). The '=' sign means after the colon indicates an expression is configured; see the following examples:
 
-<pre>
-attribute&lt;nr_inh&gt; inhabitants       (province) := sourcedata/provinces/inhabitants[nr_inh];
-attribute&lt;nr_inh&gt; inhabitants_const (province) := const(100[nr_inh], province);
+```
+attribute<nr_inh> inhabitants       (province) := sourcedata/provinces/inhabitants[nr_inh];
+attribute<nr_inh> inhabitants_const (province) := const(100[nr_inh], province);
 
-parameter&lt;float32&gt; some_calculation := 2f * 9f^2f + 3f * sqrt(4f);
-parameter&lt;float32&gt; some_condition   := A == 1f ? B : C;
-</pre>
+parameter<float32> some_calculation := 2f * 9f^2f + 3f * sqrt(4f);
+parameter<float32> some_condition   := A == 1f ? B : C;
+```
 
 The expression for the *inhabitants* example refers to another item (sourcedata/provinces/inhabitants), for instance where data is read from a source file. The *\[nr_inh\]* part of the expression is a short notation of the [value](https://github.com/ObjectVision/GeoDMS/wiki/value) function, used to convert the source attribute to the requested value's unit: *nr_inh*.
 
