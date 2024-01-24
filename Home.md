@@ -6,7 +6,7 @@
 
 Welcome to the wonderful world of the *Geo Data and Model Software ([GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/home))*.
 
-The GeoDMS is an open source [GIS](https://en.wikipedia.org/wiki/Geographic_information_system) modelling framework which can be used to make fast calculations in a controlled, transparent and reproducible way on (very) large (geographical) datasets.
+The GeoDMS is an open source [GIS](https://en.wikipedia.org/wiki/Geographic_information_system) modelling framework which can be used to make fast calculations in a controlled, transparent and reproducible way on large (geographical) datasets.
 
 The software is continuously in development and is, amongst others, being used by the [The Netherlands Environmental Assessment Agency](http://www.pbl.nl), the [Joint Research Centre of the European Commission](https://ec.europa.eu/jrc/en/about/jrc-site/ispra), the
 [Vrije Universiteit Amsterdam](http://www.vu.nl) and multiple Dutch municipalities.
