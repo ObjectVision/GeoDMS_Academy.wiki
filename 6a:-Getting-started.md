@@ -35,7 +35,7 @@ Take 10 minutes to browse the containers containing policy, thematic, and distan
 
 We will now explore the way suitability is included in the model.
 
-1. Start by opening the A1_GE scenario in the Scenario_Components > Local_Suitability container. Now open the Residential land-use suitability map and write down the minimum and maximum value in the statistics. Zoom in at the city level and save a bitmap of that particular situation.
+1. Start by opening the A1_GE scenario in the Scenario_Components > Local_Suitability container. Now open the Residential land-use suitability map and write down the minimum and maximum value in the statistics. Zoom in at a city and save an image of that particular situation.
 Inspect the definition of the suitability map that you opened by right-clicking on the appropriate data layer and selecting the edit config source option. You may also hit the Crtl+E keys after selecting the data layer. This will open a text editor at the line of the script that defines the data layer you just opened. Note that this option will only work when you properly refer to the text editor of your choice [[see this page for instructions|https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration#2-setup-a-configuration-file-editor]]. 
 2. All suitability maps of a scenario are defined in a single compact text file that holds the scenario name. It contains a header and a series of text lines relating to the suitability of the various land-use functions. See, for example, the suitability script of the residential land-use function.
 
@@ -62,7 +62,7 @@ Scroll down to the part of the A1.dms script that relates to the function of Res
 
 Reopen the Land Use Scanner by hitting the ALT and R keys simultaneously or by going to the File dropdown menu, choosing _Reopen current configuration_. Note: Reopening the Land Use Scanner allows the model to consider your update in the scenario script. You can now redraw the changed suitability map for residential land use in the A1 scenario. This map should include the plans for residential extensions and an indication of attractive landscapes.
 
-Compare the current minimum and maximum values with the original ones that you wrote down in step 1. Have the values changed as you expected them to? Also, check whether the pattern reflects that of the underlying data layers by adding these to the map view and comparing it with the saved bitmap.
+Compare the current minimum and maximum values with the original ones that you wrote down in step 1. Have the values changed as you expected them to? Also, check whether the pattern reflects that of the underlying data layers by adding these to the map view and comparing it with the saved image.
 
 ## Other scenario components
 
