@@ -6,7 +6,7 @@
 
 Configuring [data sources](https://github.com/ObjectVision/GeoDMS/wiki/Data-source) in a SourceData section of your configuration is a good convention. This results in a natural division between the original data and the calculated data/results.
 
-For many data formats we use [GDAL](https://gdal.org/) for reading, GDAL supports many formats, in this academy we will only describe the most used formats.
+For many data formats, we use [GDAL](https://gdal.org/) for reading; GDAL supports many formats; in this academy, we will only describe the most used formats.
 
 ## different data types
 
@@ -26,21 +26,22 @@ The [GDAL](https://gdal.org/) [StorageManager](https://github.com/ObjectVision/G
 Assume we have a .[csv](https://github.com/ObjectVision/GeoDMS/wiki/Csv) file with three attributes: *municipalityname*, *municipalitycode* and *nrinhabitants*.
 
 Configuring such a file looks as follows: 
-<pre>
-unit&lt;uint32&gt; municipality 
+
+```
+unit<uint32> municipality 
 :   StorageName     = "%ProjDir%/Data/municipality.csv"`  
 ,   StorageType     = "gdal.vect"`  
 ,   StorageReadOnly = "True"`  
 {  
-    attribute&lt;nr_inh&gt; nr_inhabitants := nrinhabitants[nr_inh];
+    attribute<nr_inh> nr_inhabitants := nrinhabitants[nr_inh];
 }
-</pre>
+```
 
 -   The [StorageName](https://github.com/ObjectVision/GeoDMS/wiki/StorageName "wikilink") property refers to the file read.
 -   The [StorageType](https://github.com/ObjectVision/GeoDMS/wiki/StorageType "wikilink") property informs the GeoDMS we will use the gdal.vect (part of [GDAL](https://gdal.org)) StorageManager.
 -   With the [StorageReadOnly](https://github.com/ObjectVision/GeoDMS/wiki/StorageReadOnly "wikilink") property is configured that the data is meant to be read-only, so only as a source to read data from.
 
-By default all *[attributes](https://github.com/ObjectVision/GeoDMS/wiki/attribute "wikilink")* are read from the .csv file with the default [Value Type](https://github.com/ObjectVision/GeoDMS/wiki/Value-Type "wikilink"): [string](https://github.com/ObjectVision/GeoDMS/wiki/string "wikilink") as [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values-unit "wikilink"). For *municipalityname* and *municipalitycode* this is fine.
+By default all *[attributes](https://github.com/ObjectVision/GeoDMS/wiki/attribute "wikilink")* are read from the .csv file with the default [Value Type](https://github.com/ObjectVision/GeoDMS/wiki/Value-Type "wikilink"): [string](https://github.com/ObjectVision/GeoDMS/wiki/string "wikilink") as [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values-unit "wikilink"). For *municipalityname* and *municipalitycode*, this is fine.
 
 For *nrinhabitants* a numeric [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values_unit "wikilink") with [metric](https://github.com/ObjectVision/GeoDMS/wiki/metric "wikilink") is preferred, so we configure explicitly nr_inhabitants with as values unit nr_inh.
 
@@ -61,17 +62,17 @@ In the GeoDMS, we call the attributes with the coordinates the [feature attribut
 
 vector data is often read from [ESRI Shapefiles](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile "wikilink"). The following example shows how a point vector data is configured:
 
-<pre>
-unit&lt;uint32&gt; PC4 
+```
+unit<uint32> PC4 
 :  StorageName     = "%ProjDir%/Data/pc4.shp" 
 ,  StorageType     = "gdal.vect"
 ,  StorageReadOnly = "True"  
 {
-   attribute&lt;rdc&gt; geometry;
+   attribute<rdc> geometry;
 }
-</pre>
+```
 
-The StorageName, StorageType, StorageReadOnly properties are configured similarly to the example with .csv data.
+The StorageName, StorageType, and StorageReadOnly properties are configured similarly to the example with .csv data.
 
 The [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature-attribute "wikilink") in this example is the configured attribute geometry. We advise them to name his attribute geometry. The GeoDMS is then informed that this attribute can be used to map the data.
 
@@ -112,25 +113,25 @@ To use grid data in a GIS, we need to refer these local coordinates to locations
 
 Most grid data in GeoDMS projects is read from [(Geo)Tiff](https://github.com/ObjectVision/GeoDMS/wiki/GeoTiff "wikilink") files. See the following examples:
 
-<pre>
-unit&lt;ipoint&gt; bodemgebruik2015  
+```
+unit<ipoint> bodemgebruik2015  
 : StorageName     = "%ProjDir%/Data/bbg2015_100m_10k.tif"
 , StorageType     = "gdal.grid"
 , StorageReadOnly = "true" 
 , DialogData      = "rdc_base"
 {  
-   attribute&lt;uint8&gt; GridData;
+   attribute<uint8> GridData;
 }
 
-unit&lt;ipoint&gt; bodemgebruik2015  
+unit<ipoint> bodemgebruik2015  
 : StorageName     = "%ProjDir%/Data/bbg2015_100m_10k.tif"
 , StorageType     = "gdal.grid"
 , StorageReadOnly = "true" 
 , DialogData      = "rdc_base"
 {  
-   attribute&lt;uint8&gt; GridData;
+   attribute<uint8> GridData;
 }
-</pre>
+```
 
 The bodemgebruik2015 domain unit in both examples is a two-dimensional (ipoint) domain. The number of cells is derived from the bbg2015_100m_10k.tif file.
 
