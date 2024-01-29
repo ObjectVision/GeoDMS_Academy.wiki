@@ -101,8 +101,6 @@ attribute<rdc> geometry (poly);
 
 Between the () brackets, the [composition](https://github.com/ObjectVision/GeoDMS/wiki/composition "wikilink") type needs to be configured.
 
-vector data can also be read from other [data sources](https://github.com/ObjectVision/GeoDMS/wiki/Data-source "wikilink") like a [FileGeoDatabase](https://github.com/ObjectVision/GeoDMS/wiki/FileGeoDatabase "wikilink").
-
 How to configure other data types, follow the links below:
 - [[Geopackage|https://github.com/ObjectVision/GeoDMS/wiki/Geopackage]]
 - [[FileGeoDatabase|https://github.com/ObjectVision/GeoDMS/wiki/FileGeoDatabase]]
