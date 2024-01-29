@@ -60,7 +60,7 @@ The essence of vector data is that world coordinates are configured in an attrib
 
 In the GeoDMS, we call the attributes with the coordinates the [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature-attribute "wikilink").
 
-vector data is often read from [ESRI Shapefiles](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile "wikilink"). The following example shows how a point vector data is configured:
+Vector data is often read from [ESRI Shapefiles](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile "wikilink"). The following example shows how a point vector data is configured:
 
 ```
 unit<uint32> PC4 
@@ -102,6 +102,13 @@ attribute<rdc> geometry (poly);
 Between the () brackets, the [composition](https://github.com/ObjectVision/GeoDMS/wiki/composition "wikilink") type needs to be configured.
 
 vector data can also be read from other [data sources](https://github.com/ObjectVision/GeoDMS/wiki/Data-source "wikilink") like a [FileGeoDatabase](https://github.com/ObjectVision/GeoDMS/wiki/FileGeoDatabase "wikilink").
+
+How to configure other data types, follow the links below:
+- [[Geopackage|https://github.com/ObjectVision/GeoDMS/wiki/Geopackage]]
+- [[FileGeoDatabase|https://github.com/ObjectVision/GeoDMS/wiki/FileGeoDatabase]]
+- [[PostGis|https://github.com/ObjectVision/GeoDMS/wiki/PostGis]]
+- [[XML/GML|https://github.com/ObjectVision/GeoDMS/wiki/Xml]]
+- [[FSS|https://github.com/ObjectVision/GeoDMS/wiki/FSS]]
 
 ### grid data
 
