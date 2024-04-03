@@ -3,7 +3,10 @@
 **Work-in-progress**
 Future topics:
 - creating raster data from polygon feature data: poly2grid
-- Fast 2d convolutions: https://geodms.nl/docs/potential-with-kernel.html
+- element-by-element operations
+- defining and using a compacted domain and basegrid to do less work
+- use `combine(raster, kernel)` and `third_rel := first_rel + second_rel` to define focal operations.
+- Faster 2d convolutions: https://geodms.nl/docs/potential-with-kernel.html
 - Grid2Polygon: https://geodms.nl/docs/grid-2-polygon-example.html
 - grid2polygon scripting to simplify zoning data while maintaining topological relations: https://geodms.nl/docs/poly-to-grid-to-(simplified)-polygon.html
 - shortest paths through a terrain: [griddist](https://geodms.nl/docs/griddist.html)
