@@ -2,7 +2,7 @@
 
 **Work-in-progress**
 Future topics:
-- creating raster data from polygon feature data: poly2grid
+- creating raster data from polygon feature data: [poly2grid](https://github.com/ObjectVision/GeoDMS/wiki/Poly2grid)
 - element-by-element operations
 - defining and using a compacted domain and basegrid to do less work
 - use `combine(raster, kernel)` and `third_rel := first_rel + second_rel` to define focal operations.
