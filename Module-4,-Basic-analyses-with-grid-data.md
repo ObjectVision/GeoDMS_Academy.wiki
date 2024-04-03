@@ -1,6 +1,13 @@
 [[images/academy.png]]
 
 **Work-in-progress**
+Future topics:
+- creating raster data from polygon feature data: poly2grid
+- Fast 2d convolutions: https://geodms.nl/docs/potential-with-kernel.html
+- Grid2Polygon scripting to simplify zoning data while maintaining topological relations: https://geodms.nl/docs/grid-2-polygon-example.html
+- shortest paths through a terrain: [griddist](https://geodms.nl/docs/griddist.html)
+- districting raster data: https://geodms.nl/docs/district.html
+- other raster functions: https://geodms.nl/docs/grid-functions.html
 
 ------------------------------------------------------------------------
 
