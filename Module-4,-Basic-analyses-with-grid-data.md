@@ -4,7 +4,8 @@
 Future topics:
 - creating raster data from polygon feature data: poly2grid
 - Fast 2d convolutions: https://geodms.nl/docs/potential-with-kernel.html
-- Grid2Polygon scripting to simplify zoning data while maintaining topological relations: https://geodms.nl/docs/grid-2-polygon-example.html
+- Grid2Polygon: https://geodms.nl/docs/grid-2-polygon-example.html
+- grid2polygon scripting to simplify zoning data while maintaining topological relations: https://geodms.nl/docs/poly-to-grid-to-(simplified)-polygon.html
 - shortest paths through a terrain: [griddist](https://geodms.nl/docs/griddist.html)
 - districting raster data: https://geodms.nl/docs/district.html
 - other raster functions: https://geodms.nl/docs/grid-functions.html
