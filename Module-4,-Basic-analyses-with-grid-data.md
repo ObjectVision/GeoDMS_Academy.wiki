@@ -14,6 +14,7 @@ Future topics:
 - shortest paths through a terrain: [griddist](https://geodms.nl/docs/griddist.html)
 - districting raster data: https://geodms.nl/docs/district.html
 - other raster functions: https://geodms.nl/docs/grid-functions.html
+- https://github.com/ObjectVision/GeoDMS_Academy/tree/main/game_of_life
 
 ------------------------------------------------------------------------
 
