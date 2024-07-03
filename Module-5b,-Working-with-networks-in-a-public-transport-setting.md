@@ -109,6 +109,7 @@ unit<uint64> OD_traveltime_W_OV_W := impedance_matrix_od64('directed;startPoint(
 Now that you roughly know how this model works, you can work with it yourself!
 
 Before we begin, let's download the public transport model configuration: [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip)
+And download the sourcedata [here](https://surfdrive.surf.nl/files/index.php/s/xdD0clW0K5R57I7).
 
 1. The first impedance matrix is filled in, like in the example above. Now add an impedance matrix where you first bike to the first stop, and then take public transport and finish by foot again. Create it here: /NetworkSetup/Configuration/PublicTransport/PerMeasureMoment/At_07h00m00s/CreateODs
 2. Next, create an impedance matrix where you only travel by bike (hint: this is similar to what is discussed in the previous module).
