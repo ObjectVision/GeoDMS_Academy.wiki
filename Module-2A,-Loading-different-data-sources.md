@@ -153,9 +153,10 @@ The GridData attribute refers to the actual data in the tiff file. The differenc
 2.  In the second example, a domain unit is configured. A grid domain can be configured explicitly in the GeoDMS syntax, see e.g. Grid Domain\>\> explicit configuration with GeoDMS functions. If attributes are configured for the same [domain](Domain_unit "wikilink"), it is easier to combine them in calculations.
 
 ## try it yourself!
+Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_. 
+-   Open the file *exercise.dms* (in the GeoDMS_Academy\data_sources\cfg subfolder of your downloaded project) with a text editor. 
 
-Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/data_sources_20240119.zip) and unzip the downloaded project file to a projDir like C:/prj/GeoDMSAcadamy. In the data subfolder of this projDir you will
-find:
+In the data subfolder of this projDir (..\GeoDMS_Academy\data_sources\data) you will find:
 
 -   a .csv file : *gemeente.csv*
 -   three shape files: *NS_Stations_2019_RD* (points), *OSM_Motorways_NL* (arcs), *CBS_COROP_2012* (polygons)
