@@ -6,7 +6,7 @@
 
 In modelling, data often needs to be related and or (dis)aggregated between multiple [domain units](https://github.com/ObjectVision/GeoDMS/wiki/Domain-unit). In a relational database model, this is done by joins and group by statements.
 
-In [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) configurations, usually multiple domain units occur. Explicitly configured [relations](https://github.com/ObjectVision/GeoDMS/wiki/Relation) are used to make calculations over these different domain units.
+In [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) configurations, multiple domain units usually occur. Explicitly configured [relations](https://github.com/ObjectVision/GeoDMS/wiki/Relation) are used to calculate these different domain units.
 
 ## relation
 
@@ -19,7 +19,7 @@ The [values unit](https://github.com/ObjectVision/GeoDMS/wiki/Values-unit "wikil
 
 In module 1b, we learned that the domain unit defines the positions in a domain. Combining this results in the definition of a relation:
 
-*A relation is an attribute with as domain unit unit A and as values unit the domain unit: unit B. This attribute is
+*A relation is an attribute with domain unit: unit A and as values unit the domain unit: unit B. This attribute is
 needed to relate attributes between domain units A and B.*
 
 *It is a [naming convention](https://github.com/ObjectVision/GeoDMS/wiki/Naming-conventions "wikilink") to use the
@@ -35,11 +35,11 @@ The GeoDMS has multiple functions, resulting in a relation. In this module, we w
 -   use a geographic relation. For instance with the [point in polygon](https://github.com/ObjectVision/GeoDMS/wiki/point_in_polygon "wikilink") function you can make a relation from a domain unit with a set of [points](https://github.com/ObjectVision/GeoDMS/wiki/Point "wikilink") and a domain unit with a set of [polygons.](https://github.com/ObjectVision/GeoDMS/wiki/Polygon "wikilink")
 -   based on a classification. With a [classify functions](https://github.com/ObjectVision/GeoDMS/wiki/classify-functions "wikilink") numeric [data items](https://github.com/ObjectVision/GeoDMS/wiki/data-item "wikilink") can be classified to class units.
 
-More [functions](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions "wikilink") in the GeoDMS results in relations, see the specific signature of the function.
+More [functions](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions "wikilink") in the GeoDMS result in relations; see the function's specific signature.
 
 ## how to use a relation
 
-In calculations with attributes from different domain units, relations are used. In this module, we will look at two examples:
+Relations are used in calculations with attributes from different domain units. In this module, we will look at two examples:
 
 -   selections: Selections are made with a [selection](https://github.com/ObjectVision/GeoDMS/wiki/Selection-functions "wikilink") function. These functions results in a new domain unit, some with as a derived attribute a relation (*org_rel*) from the new selection domain unit towards the original domain unit. We often see the construction:
 
@@ -47,9 +47,9 @@ In calculations with attributes from different domain units, relations are used.
 attribute&lt;ValuesUnit&gt; selection_att (selected_domain) := org_domain/att[<B>org_rel</B>];
 </pre>
 
-The [lookup](https://github.com/ObjectVision/GeoDMS/wiki/lookup "wikilink") function is used to relate attributes from the original towards the new selection domain.
+The [lookup](https://github.com/ObjectVision/GeoDMS/wiki/lookup "wikilink") function relates attributes from the original to the new selection domain.
 
--   aggregations: With relations, aggregations can be configured, e.g. to calculate the number of inhabitants per municipality, based on the number of inhabitants per neighbourhood and the relation from neighbourhood to a municipality, with a construction like:  
+-   aggregations: With relations, aggregations can be configured, e.g. to calculate the number of inhabitants per municipality, based on the number of inhabitants per neighbourhood and the relation from neighbourhood to a municipality, with construction like:  
 
 <pre>
 attribute&lt;nr_inh&gt; nr_inhabitants (municipality) := sum(district/nr_inhabitants, <B>district/municipality_rel</B>);
@@ -57,10 +57,9 @@ attribute&lt;nr_inh&gt; nr_inhabitants (municipality) := sum(district/nr_inhabit
 
 ## try it yourself!
 
-In this exercise, you will make a relation from the 4-digit-postcode point (PC4_point) to the 2-digit-postcode point (PC2_point) and count the numbers of 4-digit-postcode points (PC4_point) in a 2-digit-postcode point (PC2_point).
-
--   Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_multiple_domains_20240119.zip) and and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
--   Open the file *exercise.dms* (in the cfg subfolder of your downloaded project) with a [text editor](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-File-Editor "wikilink").
+In this exercise, you will make a relation from the 4-digit postcode point (PC4_point) to the 2-digit postcode point (PC2_point) and count the number of 4-digit postcode points (PC4_point) in a 2-digit postcode point (PC2_point).
+-   Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
+-   Open the file *exercise.dms* (in the GeoDMS_Academy\basics_multiple_domains\cfg subfolder of your downloaded project) with a text editor. 
 -   Configure a new domain unit PC2_Points with the unique occurrences of PC2 codes in the PC4 domain. Tip: create a new attribute with the two left string characters of the PC4 code, and use the [unique](https://github.com/ObjectVision/GeoDMS/wiki/unique "wikilink") operator to configure the new domain unit].
 -   Create a relation from the PC4_Points domain towards the new PC2_Points domain.
 -   Next, try counting the number of PC4 points per PC2 point.
