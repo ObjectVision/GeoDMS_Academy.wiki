@@ -38,8 +38,8 @@ This NameSpace is relevant in how items refer to each other. Within the same con
 
 In this exercise, you will learn how to name tree items and how to refer to other tree items.
 
--   Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_naming_items_20240119.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
--   Open the file *exercise.dms* (in the cfg subfolder of your downloaded project) with the GeoDMS GUI.
+-   Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
+-   Open the file *exercise.dms* (in the GeoDMS_Academy\basics_naming_items\cfg subfolder of your downloaded project) with the GeoDMS GUI.
 -   Try to open items in the GeoDMS GUI in the Results -> province container; you see items in red indicating errors. These errors are
     made on purpose!
 
