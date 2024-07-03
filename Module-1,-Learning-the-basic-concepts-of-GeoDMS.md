@@ -32,7 +32,7 @@ attribute<rdc>    geometry (poly, province); //poly indicates coordinates�
 
 ### structuring items
 
-GeoDMS configurations tend to have a lot of data items. To structure a configuration, we use structuring tree items.
+GeoDMS configurations tend to have many data items. To structure a configuration, we use structuring tree items.
 
 [Attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute)s with the same domain unit are often grouped together using
 [containers](https://github.com/ObjectVision/GeoDMS/wiki/container) or [units](https://github.com/ObjectVision/GeoDMS/wiki/unit). They can be compared to folders on your disk to group files together in a hierarchical structure.
@@ -79,7 +79,7 @@ Data items refer to actual data. This data can be read from a [data source](http
 attribute<ValuesUnit> name (DomainUnit) := expression;
 ```
 
-We already learned that attributes have a values unit, a name and a domain unit. More [properties](https://github.com/ObjectVision/GeoDMS/wiki/property) can be configured for a tree item after the colon (:).
+We already learned that attributes have a values unit, a name, and a domain unit. After the colon (:), a tree item can be configured with more [properties](https://github.com/ObjectVision/GeoDMS/wiki/property).
 
 The calculation rule or expression is an often configured [property](https://github.com/ObjectVision/GeoDMS/wiki/property). The '=' sign means after the colon indicates an expression is configured; see the following examples:
 
@@ -91,23 +91,22 @@ parameter<float32> some_calculation := 2f * 9f^2f + 3f * sqrt(4f);
 parameter<float32> some_condition   := A == 1f ? B : C;
 ```
 
-The expression for the *inhabitants* example refers to another item (sourcedata/provinces/inhabitants), for instance where data is read from a source file. The *\[nr_inh\]* part of the expression is a short notation of the [value](https://github.com/ObjectVision/GeoDMS/wiki/value) function, used to convert the source attribute to the requested value's unit: *nr_inh*.
+The expression for the *inhabitants* example refers to another item (sourcedata/provinces/inhabitants), for instance, where data is read from a source file. The *\[nr_inh\]* part of the expression is a short notation of the [value](https://github.com/ObjectVision/GeoDMS/wiki/value) function, used to convert the source attribute to the requested value's unit: *nr_inh*.
 
 The expression for the *inhabitants_const* example results in a value of 100 for each value of the [attribute:](https://github.com/ObjectVision/GeoDMS/wiki/Attribute) *inhabitants_const* in the domain unit *provincie.*
 
 The expression for the first parameter *some_calculation* shows some basic [operators](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions) and [arithmetic functions](https://github.com/ObjectVision/GeoDMS/wiki/arithmetic-functions). The f character after each number is shorthand for [value type](https://github.com/ObjectVision/GeoDMS/wiki/value-type) [float32](https://github.com/ObjectVision/GeoDMS/wiki/float32 "wikilink"). See the [value
 type](https://github.com/ObjectVision/GeoDMS/wiki/value-type) table for all shorthand notations.
 
-It is necessary to configure the value type of each numeric value; otherwise, the default value type uint32 is assumed for values without a decimal separator and float64 with a decimal separator. In the expression of the second parameter *some_condition,* a condition is used in an $iif$ operator, with the advised syntax $?$ and $:$. Before the $?$ a condition is configured of which the outcome is true or false. The $?$ says then this, and the$ :$ says and else this.
+It is necessary to configure the value type of each numeric value; otherwise, the default value type uint32 is assumed for values without a decimal separator and float64 with a decimal separator. In the expression of the second parameter *some_condition,* a condition is used in an $iif$ operator, with the advised syntax $?$ and $:$. Before the $?$, a condition is configured to determine whether the outcome is true or false. The $?$ says then this, and the$ :$ says and else this.
 
 *Reading tip: for an overview of all operators and functions, see the section [operators and functions](https://github.com/ObjectVision/GeoDMS/wiki/operators-and-functions)*
 
 ## try it yourself!
 
 In this exercise, you will learn to make calculations with the GeoDMS on attributes of the same domain:
-
--   Download the project [here](https://www.geodms.nl/downloads/GeoDMS_Academy/basics_single_domain_20240119.zip) and unzip the downloaded project file to a projDir like C:/prj/GeoDMSAcadamy.
--   Open the file *exercise.dms* (in the cfg subfolder of your downloaded project) with a text editor.
+-   Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
+-   Open the file *exercise.dms* (in the GeoDMS_Academy\basics_single_domain\cfg subfolder of your downloaded project) with a text editor.
 -   Note that at this point you don't have to understand every aspect of the .dms file, for instance, reading of SourceData will be explained in [[Module 2, Loading and storing data sources]].
 
 -   Try to create the following attributes in the Results container:
@@ -117,7 +116,7 @@ In this exercise, you will learn to make calculations with the GeoDMS on attribu
     -   to find out which province has the largest population density (tip: use the [Geometric function](https://github.com/ObjectVision/GeoDMS/wiki/Geometric-functions): [area](https://github.com/ObjectVision/GeoDMS/wiki/area)).
 -   Start the GeoDMS GUI, open your configuration and make a table of all the new attributes.
 
-First, try to figure it out yourself. The configuration with the results is also available in the downloaded project, just open the *result.dms*
+First, try to figure it out yourself. The configuration with the results is also available in the downloaded project; just open the *result.dms*
 file with the GeoDMS GUI in the cfg subfolder of your downloaded project.
 
 -   In case you are familiar with Python, see [[GeoDMS through Python: Module 1]].
