@@ -17,6 +17,7 @@ For now you can look at: <BR>
 [Buffer processing example](https://github.com/ObjectVision/GeoDMS/wiki/Buffer-processing-example "wikilink")
 
 [Polygon processing example](https://github.com/ObjectVision/GeoDMS/wiki/Polygon-processing-example "wikilink")
+
 [simplify points with convex hull](https://github.com/ObjectVision/GeoDMS/wiki/simplify-points-with-convex-hull "wikilink")
 
 ------------------------------------------------------------------------
