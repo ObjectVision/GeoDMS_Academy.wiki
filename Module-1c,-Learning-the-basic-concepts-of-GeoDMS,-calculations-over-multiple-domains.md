@@ -30,9 +30,9 @@ By using relation index numbers, calculating attributes between domains becomes 
 
 The GeoDMS has multiple functions, resulting in a relation. In this module, we will look at three possible ways to make such a relation:
 
--   based on attributes with code/keys that can be used to calculate a relation. Assume we have a CBS neighbourhood table with a CBS municipality code as an attribute. We can use the [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/rlookup "wikilink") function to create a relation based on this attribute.
-- Use a geographic relation. For instance, with the [point in polygon](https://github.com/ObjectVision/GeoDMS/wiki/point_in_polygon "wikilink") function, you can make a relation between a domain unit with a set of [points](https://github.com/ObjectVision/GeoDMS/wiki/Point "wikilink") and a domain unit with a set of [polygons].(https://github.com/ObjectVision/GeoDMS/wiki/Polygon "wikilink")
--   based on a classification. With a [classify functions](https://github.com/ObjectVision/GeoDMS/wiki/classify-functions "wikilink"), numeric [data items](https://github.com/ObjectVision/GeoDMS/wiki/data-item "wikilink") can be classified into class units.
+- based on attributes with code/keys that can be used to calculate a relation. Assume we have a CBS neighbourhood table with a CBS municipality code as an attribute. We can use the [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/rlookup) function to create a relation based on this attribute.
+- Use a geographic relation. For instance, with the [point in polygon](https://github.com/ObjectVision/GeoDMS/wiki/point_in_polygon) function, you can make a relation between a domain unit with a set of [points](https://github.com/ObjectVision/GeoDMS/wiki/Point) and a domain unit with a set of [polygons](https://github.com/ObjectVision/GeoDMS/wiki/Polygon).
+- based on a classification. With a [classify functions](https://github.com/ObjectVision/GeoDMS/wiki/classify-functions), numeric [data items](https://github.com/ObjectVision/GeoDMS/wiki/data-item) can be classified into class units.
 
 More [functions](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions "wikilink") in the GeoDMS result in relations; see the function's specific signature.
 
@@ -40,13 +40,13 @@ More [functions](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-funct
 
 Relations are used in calculations with attributes from different domain units. In this module, we will look at two examples:
 
--   selections: Selections are made with a [selection](https://github.com/ObjectVision/GeoDMS/wiki/Selection-functions "wikilink") function. These functions result in a new domain unit, some with as a derived attribute a relation (*org_rel*) from the new selection domain unit towards the original domain unit. We often see the construction:
+-   selections: Selections are made with a [selection](https://github.com/ObjectVision/GeoDMS/wiki/Selection-functions) function. These functions result in a new domain unit, some with as a derived attribute a relation (*org_rel*) from the new selection domain unit towards the original domain unit. We often see the construction:
 
 ```
 attribute<ValuesUnit> selection_att (selected_domain) := org_domain/att[org_rel];
 ```
 
-The [lookup](https://github.com/ObjectVision/GeoDMS/wiki/lookup "wikilink") function relates attributes from the original to the new selection domain.
+The [lookup](https://github.com/ObjectVision/GeoDMS/wiki/lookup) function relates attributes from the original to the new selection domain.
 
 -   aggregations: With relations, aggregations can be configured, e.g. to calculate the number of inhabitants per municipality, based on the number of inhabitants per neighbourhood and the relation from neighbourhood to a municipality, with construction like:  
 
@@ -61,7 +61,7 @@ attribute<nr_inh> nr_inhabitants (municipality) := sum(district/nr_inhabitants, 
 In this exercise, you will make a relation from the 4-digit postcode point (PC4_point) to the 2-digit postcode point (PC2_point) and count the number of 4-digit postcode points (PC4_point) in a 2-digit postcode point (PC2_point).
 -   Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
 -   Open the file *exercise.dms* (in the GeoDMS_Academy\basics_multiple_domains\cfg subfolder of your downloaded project) with a text editor. 
--   Configure a new domain unit, PC2_Points, with the unique occurrences of PC2 codes in the PC4 domain. Tip: create a new attribute with the two left string characters of the PC4 code, and use the [unique](https://github.com/ObjectVision/GeoDMS/wiki/unique "wikilink") operator to configure the new domain unit].
+-   Configure a new domain unit, PC2_Points, with the unique occurrences of PC2 codes in the PC4 domain. Tip: create a new attribute with the two left string characters of the PC4 code, and use the [unique](https://github.com/ObjectVision/GeoDMS/wiki/unique) operator to configure the new domain unit.
 -   Create a relation from the PC4_Points domain towards the new PC2_Points domain.
 -   Next, try counting the number of PC4 points per PC2 point.
 
