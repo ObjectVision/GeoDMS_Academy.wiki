@@ -66,7 +66,7 @@ The first example uses a generic structuring element, the container. In the seco
 Some basic syntax rules:
 
 -   Attributes are configured with values units between \<\> characters in front of the [name](https://github.com/ObjectVision/GeoDMS/wiki/Tree-item-name) and domain units between $()$ characters after the name.
--   [Subitems](https://github.com/ObjectVision/GeoDMS/wiki/Subitem) are configured between ${ }$ characters.
+-   [Subitems](https://github.com/ObjectVision/GeoDMS/wiki/Subitem) are configured between { } characters.
 -   Tree items end with a $;$ character unless they are used as parent items.
 
 *Reading tip: for more information, see the section: [configuration basics](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-Basics)*
