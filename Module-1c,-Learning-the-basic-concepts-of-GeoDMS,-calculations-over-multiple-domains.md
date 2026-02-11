@@ -28,11 +28,11 @@ By using relation index numbers, calculating attributes between domains becomes 
 
 ## how to make a relation
 
-The GeoDMS has multiple functions, resulting in a relation. In this module, we will look at three possible ways to make such a relation:
+The GeoDMS has multiple functions that result in a relation. In this module, we will look at three possible ways to make such a relation:
 
 - based on attributes with code/keys that can be used to calculate a relation. Assume we have a CBS neighbourhood table with a CBS municipality code as an attribute. We can use the [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/rlookup) function to create a relation based on this attribute.
-- Use a geographic relation. For instance, with the [point in polygon](https://github.com/ObjectVision/GeoDMS/wiki/point_in_polygon) function, you can make a relation between a domain unit with a set of [points](https://github.com/ObjectVision/GeoDMS/wiki/Point) and a domain unit with a set of [polygons](https://github.com/ObjectVision/GeoDMS/wiki/Polygon).
-- based on a classification. With a [classify functions](https://github.com/ObjectVision/GeoDMS/wiki/classify-functions), numeric [data items](https://github.com/ObjectVision/GeoDMS/wiki/data-item) can be classified into class units.
+- using a geographic relation. For instance, with the [point in polygon](https://github.com/ObjectVision/GeoDMS/wiki/point_in_polygon) function, you can make a relation between a domain unit with a set of [points](https://github.com/ObjectVision/GeoDMS/wiki/Point) and a domain unit with a set of [polygons](https://github.com/ObjectVision/GeoDMS/wiki/Polygon).
+- based on a classification. With a [classify function](https://github.com/ObjectVision/GeoDMS/wiki/classify-functions), numeric [data items](https://github.com/ObjectVision/GeoDMS/wiki/data-item) can be classified into class units.
 
 More [functions](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions "wikilink") in the GeoDMS result in relations; see the function's specific signature.
 
@@ -40,7 +40,7 @@ More [functions](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-funct
 
 Relations are used in calculations with attributes from different domain units. In this module, we will look at two examples:
 
--   selections: Selections are made with a [selection](https://github.com/ObjectVision/GeoDMS/wiki/Selection-functions) function. These functions result in a new domain unit, some with as a derived attribute a relation (*org_rel*) from the new selection domain unit towards the original domain unit. We often see the construction:
+-   selections: Selections are made with a [selection](https://github.com/ObjectVision/GeoDMS/wiki/Selection-functions) function. These functions result in a new domain unit, some with a relation (*org_rel*) from the new selection domain unit towards the original domain unit as a derived attribute. We often see the construction:
 
 ```
 attribute<ValuesUnit> selection_att (selected_domain) := org_domain/att[org_rel];
@@ -48,7 +48,7 @@ attribute<ValuesUnit> selection_att (selected_domain) := org_domain/att[org_rel]
 
 The [lookup](https://github.com/ObjectVision/GeoDMS/wiki/lookup) function relates attributes from the original to the new selection domain.
 
--   aggregations: With relations, aggregations can be configured, e.g. to calculate the number of inhabitants per municipality, based on the number of inhabitants per neighbourhood and the relation from neighbourhood to a municipality, with construction like:  
+-   aggregations: With relations, aggregations can be configured, e.g. to calculate the number of inhabitants per municipality, based on the number of inhabitants per neighbourhood and the relation from neighbourhood to a municipality, with a construction like:  
 
 ```
 attribute<nr_inh> nr_inhabitants (municipality) := sum(district/nr_inhabitants, district/municipality_rel);
