@@ -30,7 +30,7 @@ In the previous paragraph, we mentioned an attribute: *nr_inhabitants*. Such an 
 
 The full name of a tree item is the name of the item itself and all its parents. This full name should contain all relevant aspects to interpret the tree item. The NameSpace concept in the GeoDMS relates to this idea of context. A set of [parent items](https://github.com/ObjectVision/GeoDMS/wiki/parent-item) defines a specific context. Within this context, names need to be clear and unique but should not redundantly contain information already defined by the parents.
 
-This NameSpace is relevant in how items refer to each other. Within the same context ([subitems](https://github.com/ObjectVision/GeoDMS/wiki/Subitem) of the same parent item, items that refer to different items, in that context, it is sufficient only to use the name. If an item refers to another item in another context, the relevant part of the context (relevant parents' names) needs to be added to the reference.
+This NameSpace is relevant in how items refer to each other. Within the same context ([subitems](https://github.com/ObjectVision/GeoDMS/wiki/Subitem) of the same parent item that refer to other items in that context) it is sufficient only to use the name. If an item refers to another item in another context, the relevant part of the context (relevant parents' names) needs to be added to the reference.
 
 *Reading tip: for more information on how items can refer to other items, see the page: [NameSpace](https://github.com/ObjectVision/GeoDMS/wiki/NameSpace)*
 
