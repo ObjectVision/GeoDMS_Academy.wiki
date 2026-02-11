@@ -43,7 +43,7 @@ In this exercise, you will learn how to name tree items and how to refer to othe
 -   Try to open items in the GeoDMS GUI in the Results -> province container; you see items in red indicating errors. These errors are
     made on purpose!
 
-The errors result from some items referring to other items that can not be found.
+The errors result from some items referring to other items that cannot be found.
 
 In this exercise, we ask you to solve the following issues in this configuration file:
 
