@@ -81,7 +81,7 @@ attribute<ValuesUnit> name (DomainUnit) := expression;
 
 We already learned that attributes have a values unit, a name, and a domain unit. After the colon (:), a tree item can be configured with more [properties](https://github.com/ObjectVision/GeoDMS/wiki/property).
 
-The calculation rule or expression is an often configured [property](https://github.com/ObjectVision/GeoDMS/wiki/property). The '=' sign means after the colon indicates an expression is configured; see the following examples:
+The calculation rule or expression is an often configured [property](https://github.com/ObjectVision/GeoDMS/wiki/property). The '=' sign after the colon indicates an expression is configured; see the following examples:
 
 ```
 attribute<nr_inh> inhabitants       (province) := sourcedata/provinces/inhabitants[nr_inh];
