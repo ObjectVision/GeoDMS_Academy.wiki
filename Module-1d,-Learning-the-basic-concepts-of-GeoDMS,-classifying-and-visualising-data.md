@@ -41,7 +41,7 @@ There are two ways how attributes in the original domain unit can be related to 
     In the example, the configuration would look like this (assume we configured a province_size class unit with a ClassBreaks attribute) in the Classifications [container](https://github.com/ObjectVision/GeoDMS/wiki/container "wikilink"):  
     <pre>
     attribute&lt;Classifications/prov_size&gt; province_size_rel (.) 
-    := classify (inhabitants, Classifications/province_size/ClassBreaks);  
+    := classify(inhabitants, Classifications/province_size/ClassBreaks);  
     </pre>  
 2.  by using the [cdf](https://github.com/ObjectVision/GeoDMS/wiki/cdf "wikilink") property. The cdf [property](https://github.com/ObjectVision/GeoDMS/wiki/property "wikilink") can be configured for the original item (inwoners) with a reference to the same ClassBreaks item. The cdf property could also be configured for the values unit (in this case, nr_inh).
 
