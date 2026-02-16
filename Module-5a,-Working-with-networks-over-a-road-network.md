@@ -6,13 +6,13 @@
 
 In this module, we will use the OpenStreetMap network and population data and Dutch intercity train stations, to calculate the number of people that can be reached within a set amount of time by car from each intercity train station. However, first, we must prepare the network since the downloaded OSM is just a set of lines with a typology. We must make sure that the network is connected and, therefore, we connect the origin and destination point sets to the network. For this purpose, we use a script that is quite extensive but necessary. In this section, you will build the script needed, and be guided through the more complex aspects of the script. In that way, you will be able to understand the different steps and begin to understand the GeoDMS logic behind it.
 
-Before we begin, if you haven't downloaded the configuration yet, you can find it [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip). And open the networks_car configuration.
+Before we begin, if you haven't downloaded the configuration yet, you can find it [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip). Open the networks_car configuration.
 
 ## adding data
 
 For this example, we will calculate the number of people that can be reached within a set amount of time by car from each intercity train station. For that, we need several components: a point data set containing intercity train stations, a point set with population data, and an arc data set of a car network.
 
-Go to the configuration file. Here, you'll see an empty SourceData container. Here, you will create three units: *Inhabitants*, *Train_stations*, and *Car_network.* If you are not sure how to configure this, look at *[Module 2, Working with different data sources]*
+Go to the configuration file. Here, you'll see an empty SourceData container in which you will create three units: *Inhabitants*, *Train_stations*, and *Car_network.* If you are not sure how to configure this, look at *[Module 2, Working with different data sources]*
 
 1.  *Inhabitants*, pointset in shapefile format, located at %ProjDir%/Data/Inwoners_2019_500m.shp. You should configure three [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute)s in this [unit](https://github.com/ObjectVision/GeoDMS/wiki/unit):
     1.  *geometry*, with a rdc [ValuesUnit](https://github.com/ObjectVision/GeoDMS/wiki/ValuesUnit).
