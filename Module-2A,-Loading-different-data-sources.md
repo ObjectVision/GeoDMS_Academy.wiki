@@ -29,9 +29,9 @@ Configuring such a file looks as follows:
 
 ```
 unit<uint32> municipality 
-:   StorageName     = "%ProjDir%/Data/municipality.csv"`  
-,   StorageType     = "gdal.vect"`  
-,   StorageReadOnly = "True"`  
+:   StorageName     = "%ProjDir%/Data/municipality.csv"  
+,   StorageType     = "gdal.vect"
+,   StorageReadOnly = "True"
 {  
     attribute<nr_inh> nr_inhabitants := nrinhabitants[nr_inh];
 }
