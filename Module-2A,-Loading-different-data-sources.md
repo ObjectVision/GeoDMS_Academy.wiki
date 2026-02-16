@@ -2,7 +2,7 @@
 
 *learning objective: How to configure reading data from data sources in a [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) project*
 
-## sourceData
+## source data
 
 Configuring [data sources](https://github.com/ObjectVision/GeoDMS/wiki/Data-source) in a SourceData section of your configuration is a good convention. This results in a natural division between the original data and the calculated data/results.
 
