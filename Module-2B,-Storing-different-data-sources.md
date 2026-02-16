@@ -32,7 +32,7 @@ The configured geometry [feature attribute](https://github.com/ObjectVision/GeoD
 Assume we now want to export this data in new shape files. The configuration for writing the new shape file with the polygon geometry and the corop label is presented here:
 
 <pre>
-unit&lt;uint32&gt; CoropExport := Corop, StorageName = "%LocalDataProjDir%/CBS_COROP_2012.dbf"`  
+unit&lt;uint32&gt; CoropExport := Corop, StorageName = "%LocalDataProjDir%/CBS_COROP_2012.dbf"
 { 
    attribute&lt;Geography/rdc&gt; geometry (polygon) := Corop/geometry
    ,  StorageName = "%LocalDataProjDir%/CBS_COROP_2012.shp";
