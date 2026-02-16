@@ -146,19 +146,19 @@ The [impedance options](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-op
 
 By now, it should have created three attributes: *impedance, OrgZone_rel,* and *DstZone_rel.* As mentioned earlier, we now have over 3 million rows of information. This is not very convenient, and if you have experience with OD matrices, you are probably more interested in data in a *wide format* instead of the now-displayed *long format*. So, let's convert it to something more usable that can also be exported to other applications. To see how that can be achieved, look at [convert long to wide format](https://github.com/ObjectVision/GeoDMS/wiki/Convert-OD-long-to-wide-format).
 
-With the GeoDMS, many OD matrices have been calculated; a nice example is the [PC4 travel time matrix for Nederland van Boven](https://github.com/ObjectVision/GeoDMS/wiki/PC4_travel_time_matrix_for_Nederland_van_Boven)(VPRO).
+With the GeoDMS, many OD matrices have been calculated; a nice example is the [PC4 travel time matrix for Nederland van Boven](https://github.com/ObjectVision/GeoDMS/wiki/PC4_travel_time_matrix_for_Nederland_van_Boven) (VPRO).
 
 ### Travel time to reach a number of inhabitants
 
-We can also invert the first impedance variant we made, instead of how many inhabitants we can reach within a set amount of time. We can calculate how long will it take to reach a certain amount of people. We used the option *cut* to cut off the allowed travel time. Now we will use the option *limit* to limit the number of inhabitants that we can reach. Limit the number of inhabitants to, for example, 10,000.
+We can also invert the first impedance variant we made. Instead of calculating how many inhabitants we can reach within a set amount of time, we can calculate how long it will take to reach a certain amount of people. We used the option *cut* to cut off the allowed travel time. Now we will use the option *limit* to limit the number of inhabitants that we can reach. Limit the number of inhabitants to, for example, 10,000.
 
 Try it yourself! Look through the impedance documentation in [dijkstra options#filters](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-options#filters) to find out which options you should be using.
 
 ### Travel time to the nearest train station
 
-Instead of looking at the travel time to multiple destinations, we could also be interested in finding the nearest destination and getting feedback on how long that would take to travel there.
+Instead of looking at the travel time to multiple destinations, we may also be interested in finding the nearest destination and getting feedback on how long it takes to travel there.
 
-Instead of using the *impedance_matrix* we will now use the *impedance_table* variant:
+Instead of using the *impedance_matrix*, we now use the *impedance_table* variant:
 
 ```
 impedance_table('bidirectional(link_flag);startPoint(Node_rel)
