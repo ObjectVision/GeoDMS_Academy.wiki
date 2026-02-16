@@ -45,7 +45,7 @@ By default all *[attributes](https://github.com/ObjectVision/GeoDMS/wiki/attribu
 
 For *nrinhabitants* a numeric [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values_unit "wikilink") with [metric](https://github.com/ObjectVision/GeoDMS/wiki/metric "wikilink") is preferred, so we configure explicitly nr_inhabitants with as values unit nr_inh.
 
-Other non-spatial data is read from other table formats like [.dbf](https://github.com/ObjectVision/GeoDMS/wiki/dbf "wikilink").[xml](https://github.com/ObjectVision/GeoDMS/wiki/xml "wikilink") or other ASCII formats like .asc or .txt.
+Other non-spatial data is read from other table formats like [.dbf](https://github.com/ObjectVision/GeoDMS/wiki/dbf "wikilink") or .[xml](https://github.com/ObjectVision/GeoDMS/wiki/xml "wikilink") or other ASCII formats like .asc or .txt.
 
 ## spatial data
 
@@ -74,7 +74,7 @@ unit<uint32> PC4
 
 The StorageName, StorageType, and StorageReadOnly properties are configured similarly to the example with .csv data.
 
-The [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature-attribute "wikilink") in this example is the configured attribute geometry. We advise them to name his attribute geometry. The GeoDMS is then informed that this attribute can be used to map the data.
+The [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature-attribute "wikilink") in this example is the configured attribute geometry. We advise naming this attribute geometry. The GeoDMS is then informed that this attribute can be used to map the data.
 
 It is also possible to use another name, but then the DialogData property must be configured to 'map' and the DialogType to the name you have chosen.
 
@@ -101,7 +101,7 @@ attribute<rdc> geometry (poly);
 
 Between the () brackets, the [composition](https://github.com/ObjectVision/GeoDMS/wiki/composition "wikilink") type needs to be configured.
 
-How to configure other data types, follow the links below:
+To configure other data types, follow the links below:
 - [[Geopackage|https://github.com/ObjectVision/GeoDMS/wiki/Geopackage]]
 - [[FileGeoDatabase|https://github.com/ObjectVision/GeoDMS/wiki/FileGeoDatabase]]
 - [[PostGis|https://github.com/ObjectVision/GeoDMS/wiki/PostGis]]
@@ -110,11 +110,11 @@ How to configure other data types, follow the links below:
 
 ### grid data
 
-In vector data, the feature attribute contains coordinates; in Grid data, the domain unit is always two-dimensional. This means each element of an attribute of a [grid domain](https://github.com/ObjectVision/GeoDMS/wiki/Grid-Domain "wikilink") describes a cell with a row and a column number.
+In vector data, the feature attribute contains coordinates; in grid data, the domain unit is always two-dimensional. This means each element of an attribute of a [grid domain](https://github.com/ObjectVision/GeoDMS/wiki/Grid-Domain "wikilink") describes a cell with a row and a column number.
 
-These row and column numbers of a cell are based on the value type, in this case [ipoint](https://github.com/ObjectVision/GeoDMS/wiki/ipoint "wikilink"), usually starting with 0 and in increasing order and are called the local coordinates.
+These row and column numbers of a cell are based on the value type, in this case [ipoint](https://github.com/ObjectVision/GeoDMS/wiki/ipoint "wikilink"), usually starting with 0 and in increasing order, and are called the local coordinates.
 
-To use grid data in a GIS, we need to refer these local coordinates to locations on the Earth. P[rojection](https://github.com/ObjectVision/GeoDMS/wiki/projection "wikilink") information is used for this purpose.
+To use grid data in a GIS, we need to refer these local coordinates to locations on the Earth. [Projection](https://github.com/ObjectVision/GeoDMS/wiki/projection "wikilink") information is used for this purpose.
 
 Most grid data in GeoDMS projects is read from [(Geo)Tiff](https://github.com/ObjectVision/GeoDMS/wiki/GeoTiff "wikilink") files. See the following examples:
 
@@ -148,7 +148,7 @@ The [DialogData](https://github.com/ObjectVision/GeoDMS/wiki/DialogData "wikilin
 
 The GridData attribute refers to the actual data in the tiff file. The difference between both examples is the configuration of the domain unit of this attribute:
 
-1.  In the first example no domain unit is explicitly configured, the [parent item](https://github.com/ObjectVision/GeoDMS/wiki/parent-item "wikilink") bodemgebruik2015 is used as [domain unit.](DomainUnit "wikilink"). The number of cells is based on the .tiff file and the
+1.  In the first example no domain unit is explicitly configured, the [parent item](https://github.com/ObjectVision/GeoDMS/wiki/parent-item "wikilink") bodemgebruik2015 is used as [domain unit](DomainUnit "wikilink"). The number of cells is based on the .tiff file and the
     projection information is used to translate the local coordinates to the coordinate system of your project.
 2.  In the second example, a domain unit is configured. A grid domain can be configured explicitly in the GeoDMS syntax, see e.g. Grid Domain\>\> explicit configuration with GeoDMS functions. If attributes are configured for the same [domain](Domain_unit "wikilink"), it is easier to combine them in calculations.
 
