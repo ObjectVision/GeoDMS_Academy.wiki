@@ -12,12 +12,12 @@ In this module you will learn how to configure relevant data sources to read dat
 
 ## loading versus storing
 
-**Loading** (or reading) data is done by configuring a connection from a [data item](https://github.com/ObjectVision/GeoDMS/wiki/data-item "wikilink") to a [data source](https://github.com/ObjectVision/GeoDMS/wiki/data-source "wikilink")(file/database). If the data from the source is needed for a calculation or visualisation, the GeoDMS will load the data from the source in the memory of your machine.
+**Loading** (or reading) data is done by configuring a connection from a [data item](https://github.com/ObjectVision/GeoDMS/wiki/data-item "wikilink") to a [data source](https://github.com/ObjectVision/GeoDMS/wiki/data-source "wikilink") (file/database). If the data from the source is needed for a calculation or visualisation, the GeoDMS will load the data from the source in the memory of your machine.
 
 **Storing** (or exporting) data is also done by configuring a connection from a data item to a data source, but an [expression](https://github.com/ObjectVision/GeoDMS/wiki/expression "wikilink") also needs to be configured for the with the storage configured. The results, if
 requested (e.g. in a map/table view), are calculated, presented and exported to the configured data source.
 
-For both loading and storing data, we use a software component, called a [StorageManager](https://github.com/ObjectVision/GeoDMS/wiki/StorageManager "wikilink").
+For both loading and storing data, we use a software component called a [StorageManager](https://github.com/ObjectVision/GeoDMS/wiki/StorageManager "wikilink").
 
 In the following three modules you will learn how to configure data sources for:
 
