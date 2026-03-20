@@ -22,7 +22,7 @@
 
 Your GeoDMS GUI should now look like this:
 
-[[images/Academy_module0_screen1.png]]
+<img width="647" height="264" alt="image" src="https://github.com/user-attachments/assets/92f06687-fb5a-45ab-9e29-6316c24a2f84" />
 
 ## settings
 
