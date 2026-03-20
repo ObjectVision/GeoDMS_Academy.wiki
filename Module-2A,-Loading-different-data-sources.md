@@ -1,5 +1,3 @@
-[[images/academy.png]] [[images/open-file-folder.png]]
-
 *learning objective: How to configure reading data from data sources in a [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) project*
 
 ## source data
@@ -119,15 +117,6 @@ To use grid data in a GIS, we need to refer these local coordinates to locations
 Most grid data in GeoDMS projects is read from [(Geo)Tiff](https://github.com/ObjectVision/GeoDMS/wiki/GeoTiff "wikilink") files. See the following examples:
 
 ```
-unit<ipoint> bodemgebruik2015  
-: StorageName     = "%ProjDir%/Data/bbg2015_100m_10k.tif"
-, StorageType     = "gdal.grid"
-, StorageReadOnly = "true" 
-, DialogData      = "rdc_base"
-{  
-   attribute<uint8> GridData;
-}
-
 unit<ipoint> bodemgebruik2015  
 : StorageName     = "%ProjDir%/Data/bbg2015_100m_10k.tif"
 , StorageType     = "gdal.grid"
