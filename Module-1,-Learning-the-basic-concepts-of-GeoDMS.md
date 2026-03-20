@@ -79,9 +79,9 @@ Data items refer to actual data. This data can be read from a [data source](http
 attribute<ValuesUnit> name (DomainUnit) := expression;
 ```
 
-We already learned that attributes have a values unit, a name, and a domain unit. After the colon (:), a tree item can be configured with more [properties](https://github.com/ObjectVision/GeoDMS/wiki/property).
+We already learned that attributes have a values unit, a name, and a domain unit. After the colon `:`, a tree item can be configured with more [properties](https://github.com/ObjectVision/GeoDMS/wiki/property).
 
-The calculation rule or expression is an often configured [property](https://github.com/ObjectVision/GeoDMS/wiki/property). The '=' sign after the colon indicates an expression is configured; see the following examples:
+The calculation rule or expression is an often configured [property](https://github.com/ObjectVision/GeoDMS/wiki/property). The `=` sign after the colon indicates an expression is configured; see the following examples:
 
 ```
 attribute<nr_inh> inhabitants       (province) := sourcedata/provinces/inhabitants[nr_inh];
@@ -91,14 +91,13 @@ parameter<float32> some_calculation := 2f * 9f^2f + 3f * sqrt(4f);
 parameter<float32> some_condition   := A == 1f ? B : C;
 ```
 
-The expression for the *inhabitants* example refers to another item (sourcedata/provinces/inhabitants), for instance, where data is read from a source file. The *\[nr_inh\]* part of the expression is a short notation of the [value](https://github.com/ObjectVision/GeoDMS/wiki/value) function, used to convert the source attribute to the requested value's unit: *nr_inh*.
+The expression for the *inhabitants* example refers to another item (sourcedata/provinces/inhabitants), for instance, where data is read from a source file. The `[nr_inh]` part of the expression is a short notation of the [value](https://github.com/ObjectVision/GeoDMS/wiki/value) function, used to convert the source attribute to the requested value's unit: *nr_inh*.
 
-The expression for the *inhabitants_const* example results in a value of 100 for each value of the [attribute:](https://github.com/ObjectVision/GeoDMS/wiki/Attribute) *inhabitants_const* in the domain unit *province.*
+The expression for the *inhabitants_const* example results in a value of `100` for each value of the attribute `inhabitants_const` in the domain unit `province`.
 
-The expression for the first parameter *some_calculation* shows some basic [operators](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions) and [arithmetic functions](https://github.com/ObjectVision/GeoDMS/wiki/arithmetic-functions). The f character after each number is shorthand for [value type](https://github.com/ObjectVision/GeoDMS/wiki/value-type) [float32](https://github.com/ObjectVision/GeoDMS/wiki/float32 "wikilink"). See the [value
-type](https://github.com/ObjectVision/GeoDMS/wiki/value-type) table for all shorthand notations.
+The expression for the first parameter *some_calculation* shows some basic [operators](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions) and [arithmetic functions](https://github.com/ObjectVision/GeoDMS/wiki/arithmetic-functions). The `f` character after each number is shorthand for [value type](https://github.com/ObjectVision/GeoDMS/wiki/value-type) [float32](https://github.com/ObjectVision/GeoDMS/wiki/float32 "wikilink"). See the [value type](https://github.com/ObjectVision/GeoDMS/wiki/value-type) table for all shorthand notations.
 
-It is necessary to configure the value type of each numeric value; otherwise, the default value type uint32 is assumed for values without a decimal separator and float64 with a decimal separator. In the expression of the second parameter *some_condition,* a condition is used in an $if$ operator, with the advised syntax $?$ and $:$. Before the $?$, a condition is configured to determine whether the outcome is true or false. The $?$ says then this, and the $:$ says and else this.
+It is necessary to configure the value type of each numeric value; otherwise, the default value type uint32 is assumed for values without a decimal separator and float64 with a decimal separator. In the expression of the second parameter *some_condition,* a condition is used in an `if` operator, with the advised syntax `?` and `:`. Before the `?`, a condition is configured to determine whether the outcome is true or false. The `?` says then this, and the `:` says and else this.
 
 *Reading tip: for an overview of all operators and functions, see the section [operators and functions](https://github.com/ObjectVision/GeoDMS/wiki/operators-and-functions)*
 
