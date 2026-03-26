@@ -11,7 +11,7 @@ The GeoDMS currently supports two native formats:
 * **MMD** (Memory Mapped Data): the modern format, available from GeoDMS v18 onwards. Recommended for all new projects.
 * **FSS** (Fast Storage Structure): the older format, still widely used in existing projects.
 
-Both formats are GeoDMS-only. They are not intended for delivering data to external users. For that, use shapefiles, GeoTiff, CSV or GeoPackage.
+Both formats are GeoDMS-only. They are, currently, not intended for delivering data to external users. For that, use shapefiles, GeoTiff, CSV or GeoPackage.
 
 **When would you use a native format?** A typical use case is a preprocessing pipeline: a preparation script reads raw input files (large shapefiles, XML, CSV), performs complex transformations, and writes the results to MMD or FSS. The main model script then reads from the native format, which is significantly faster than re-reading and re-processing the original files on every model run.
 
