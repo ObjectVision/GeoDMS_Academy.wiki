@@ -96,10 +96,10 @@ The demand for land is matched with the supply of suitable land, resulting in si
 [[images/LUS_model.png]]<BR>
 _Basic layout Land Use Scanner model_
 
-Each description of land use has its allocation procedure. The continuous allocation uses a logit function to calculate the most probable land use at that location, whereas the discrete allocation uses a spatial optimisation procedure solved through linear programming. 
+Each description of land use has its own allocation procedure. The continuous allocation uses a logit function to calculate the most probable land use at that location, whereas the discrete allocation uses a spatial optimisation procedure solved through linear programming. 
 
 This assignment uses the continuous allocation procedure, but the discrete allocation procedure is also included in the provided model version to offer the opportunity to compare the different approaches. The outcomes of the continuous model version can be interpreted as the expected proportions of land to be used for the various types of land use. The predominant land-use maps depicting a single dominant land use per cell from these calculation results are visually similar to the outcomes of the discrete allocation process that - by definition - results in one land use type per grid cell.
 
 ------------------------------------------------------------------------
 
-Go to **next** module: [[7a: Getting started]]
+Go to **next** module: [[7a, Getting started]]
