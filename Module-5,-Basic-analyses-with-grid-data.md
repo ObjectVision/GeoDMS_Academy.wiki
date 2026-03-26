@@ -253,7 +253,7 @@ This pattern (rasterise, compute a grid statistic, aggregate back to vector) is 
 
 ---
 
-## try it yourself!
+## try it yourself! [TO BE ADDED!]
 
 * Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) if you have not done so already, and unzip it to `C:/prj/GeoDMSAcademy`.
 * Open `exercise.dms` (in the `GeoDMS_Academy/basic_analyses_grid/cfg` subfolder) in your text editor. The configuration already includes the land-use GeoTiff and COROP shapefile from Module 2A.
@@ -261,13 +261,9 @@ This pattern (rasterise, compute a grid statistic, aggregate back to vector) is 
 Work through the following exercises:
 
 1. **Rasterise**: use `poly2grid` to rasterise the COROP polygons onto the land-use grid. Visualise the result in the GUI by colouring the grid cells by COROP index. How many cells fall outside all COROP regions (null values)?
-
 2. **Aggregate**: for each COROP region, compute the share of cells with land-use class 1 (residential). Which COROP has the highest residential share?
-
 3. **Neighbourhood potential**: define a circular kernel with a 500m radius (5 cells at 100m resolution). Use `potential` to compute the number of residential cells within 500m of each grid cell. Visualise the result as a continuous map.
-
 4. **Diversity**: compute the land-use diversity within a 300m neighbourhood (3-cell radius). Which areas show the highest diversity?
-
 5. **District**: identify connected patches of a single land-use class of your choice. Compute the area of each patch (count of cells multiplied by cell area). What is the largest contiguous patch?
 
 The reference solution is in `result.dms` in the same `cfg` subfolder.
