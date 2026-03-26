@@ -43,7 +43,9 @@ The Academy is structured so that you build up knowledge module by module. You c
 
 **Module 3** introduces meta scripting: templates, indirect expressions and `for_each` to write reusable and scalable configurations.
 
-**Modules 4 and 5** cover spatial analyses on vector and grid data respectively.
+**Module 4** covers (spatial) selections, build geometric relations, measure geometry properties, construct and manipulate geometries, and convert coordinate systems
+
+**Module 5** shows how to work with grid domains, convert between vector and grid representations, perform neighbourhood operations, and navigate grid coordinates
 
 **Modules 6 and 7** go into network calculations (road and public transport) and discrete land-use allocation.
 
