@@ -1,73 +1,129 @@
 [[images/academy.png]][[images/join.png]]
 
-*learning objective: Learning how to make calculations with multiple domains*
+*learning objective: learning how to make calculations across multiple domain units*
 
 ## introduction
 
-In modelling, data often needs to be related and or (dis)aggregated between multiple [domain units](https://github.com/ObjectVision/GeoDMS/wiki/Domain-unit). In a relational database model, this is done by joining and grouping statements.
+In modelling, data often needs to be related or (dis)aggregated between multiple [domain units](https://geodms.nl/docs/domain-unit.html). In a relational database, this is done with join and group-by statements. In the GeoDMS, this is done through explicitly configured **relations**.
 
-Multiple domain units usually occur in [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) configurations. Explicitly configured [relations](https://github.com/ObjectVision/GeoDMS/wiki/Relation) calculate these different domain units.
+## what is a relation?
 
-## relation
+A relation is an attribute that connects two domain units. Concretely: for each element in domain unit A, the relation records the corresponding position (index number) in domain unit B.
 
-A relation is an [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute) that relates two domain units and is used if data is calculated between those domains.
+For example, suppose you have municipalities and provinces as two domain units. A relation from municipality to province tells you, for each municipality, which province it belongs to:
 
-The relation attribute indicates, for each element in domain unit A, what the related position [index number](https://github.com/ObjectVision/GeoDMS/wiki/Index-numbers "wikilink") in domain unit B is. So, for example, the first row in the municipality table relates to the third row in a province table.
+| municipality (domain A) | municipality_rel (→ index in province) |
+|---|---|
+| Amsterdam | 2 (Noord-Holland) |
+| Rotterdam | 3 (Zuid-Holland) |
+| Utrecht | 4 (Utrecht) |
+| Eindhoven | 6 (Noord-Brabant) |
 
-The [values unit](https://github.com/ObjectVision/GeoDMS/wiki/Values-unit "wikilink") of the relation are the positions in the related domain unit.
+The **values unit** of the relation is the domain unit being pointed to — in this case `province`. The **domain unit** of the relation is the source domain — `municipality`.
 
-In module 1b, we learned that the domain unit defines the positions in a domain. Combining these results in the definition of a relation:
+This leads to the definition:
 
-*A relation is an attribute with domain unit: unit A and as values unit the domain unit: unit B. This attribute is
-needed to relate attributes between domain units A and B.*
+*A relation is an attribute with domain unit A and values unit B (where B is also a domain unit). It relates attributes between domain units A and B.*
 
-*It is a [naming convention](https://github.com/ObjectVision/GeoDMS/wiki/Naming-conventions "wikilink") to use the
-name of the domain unit with the suffix \_rel as the name of the relation. So, a relation towards a country should be named country_rel.*
+By using index numbers rather than string keys, the GeoDMS can evaluate relations very efficiently, even on large datasets.
 
-By using relation index numbers, calculating attributes between domains becomes very fast.
+**Naming convention**: use the name of the target domain unit with the suffix `_rel` as the relation name. A relation towards `province` should be named `province_rel`, a relation towards `municipality` should be named `municipality_rel`.
 
 ## how to make a relation
 
-The GeoDMS has multiple functions that result in a relation. In this module, we will look at three possible ways to make such a relation:
+The GeoDMS provides several functions that produce a relation. The three most common approaches are:
 
-- based on attributes with code/keys that can be used to calculate a relation. Assume we have a CBS neighbourhood table with a CBS municipality code as an attribute. We can use the [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/rlookup) function to create a relation based on this attribute.
-- using a geographic relation. For instance, with the [point in polygon](https://github.com/ObjectVision/GeoDMS/wiki/point_in_polygon) function, you can make a relation between a domain unit with a set of [points](https://github.com/ObjectVision/GeoDMS/wiki/Point) and a domain unit with a set of [polygons](https://github.com/ObjectVision/GeoDMS/wiki/Polygon).
-- based on a classification. With a [classify function](https://github.com/ObjectVision/GeoDMS/wiki/classify-functions), numeric [data items](https://github.com/ObjectVision/GeoDMS/wiki/data-item) can be classified into class units.
+**1. Based on matching keys or codes**
 
-More [functions](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions "wikilink") in the GeoDMS result in relations; see the function's specific signature.
+If both domain units share a common identifier (such as a municipality code), use [rlookup](https://geodms.nl/docs/rlookup.html) to create a relation:
+
+```
+// CBS neighbourhood table has a municipality code attribute.
+// rlookup finds the position of each neighbourhood's code in the municipality code list:
+attribute<municipality> municipality_rel (neighbourhood) :=
+    rlookup(neighbourhood/municipality_code, municipality/code);
+```
+
+**2. Based on a geographic relationship**
+
+For spatial joins — for example, finding which province each municipality centroid falls in — use [point_in_polygon](https://geodms.nl/docs/point_in_polygon.html):
+
+```
+attribute<province> province_rel (municipality) :=
+    point_in_polygon(municipality/centroid, province/geometry);
+```
+
+**3. Based on a classification**
+
+Numeric attributes can be classified into class units using a [classify](https://geodms.nl/docs/classify.html) function. The result is a relation from the original domain to the class domain:
+
+```
+attribute<size_class> size_class_rel (province) :=
+    classify(province/inhabitants, size_class/ClassBreaks);
+```
+
+This connects `province` to `size_class` based on which class each province's population falls into. Classifications are covered in detail in [Module 1d](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-1d,-Learning-the-basic-concepts-of-GeoDMS,-classifying-and-visualising-data).
+
+Other GeoDMS functions also produce relations — see the documentation of individual functions for their signatures.
 
 ## how to use a relation
 
-Relations are used in calculations with attributes from different domain units. In this module, we will look at two examples:
+Once you have a relation, you can use it in two main ways:
 
--   selections: Selections are made with a [selection](https://github.com/ObjectVision/GeoDMS/wiki/Selection-functions) function. These functions result in a new domain unit, some with a relation (*org_rel*) from the new selection domain unit towards the original domain unit as a derived attribute. We often see the construction:
+**Lookup: bringing an attribute from one domain to another**
 
-```
-attribute<ValuesUnit> selection_att (selected_domain) := org_domain/att[org_rel];
-```
-
-The [lookup](https://github.com/ObjectVision/GeoDMS/wiki/lookup) function relates attributes from the original to the new selection domain.
-
--   aggregations: With relations, aggregations can be configured, e.g. to calculate the number of inhabitants per municipality, based on the number of inhabitants per neighbourhood and the relation from neighbourhood to a municipality, with a construction like:  
+The `[]` operator performs an index lookup — it maps a value from domain B to each element of domain A using the relation:
 
 ```
-attribute<nr_inh> nr_inhabitants (municipality) := sum(district/nr_inhabitants, district/municipality_rel);
+// For each municipality, look up the province name:
+attribute<string> province_name (municipality) :=
+    province/name[municipality/province_rel];
 ```
 
-![ezgif com-animated-gif-maker](https://github.com/user-attachments/assets/ecb6573e-2e6c-404e-88ae-a941e54e1bda)
+Read this as: "for each municipality, take the index stored in `province_rel` and use it to look up the corresponding value from `province/name`".
+
+You also see this pattern when working with selections. Selection functions create a new (smaller) domain unit and produce an `org_rel` attribute — a relation from the selection back to the original domain:
+
+```
+// select only provinces with more than 1 million inhabitants:
+unit<uint32> large_province := select_with_org_rel(province/inhabitants > 1000000[nr_inh]);
+
+// bring attributes from the original domain to the selection:
+attribute<string> name (large_province) := province/name[org_rel];
+```
+
+**Aggregation: computing group statistics**
+
+Relations also enable aggregation — computing a summary value per group. For example, summing the number of inhabitants per province, given neighbourhood-level data:
+
+```
+attribute<nr_inh> total_inhabitants (province) :=
+    sum(neighbourhood/inhabitants, neighbourhood/province_rel);
+```
+
+The second argument to `sum` is the relation — it tells the GeoDMS which province each neighbourhood belongs to.
+
+![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/join.png)
+
+*Reading tip: for an overview of all aggregation functions, see [aggregation functions](https://geodms.nl/docs/aggregation-functions.html)*
 
 ## try it yourself!
 
-In this exercise, you will make a relation from the 4-digit postcode point (PC4_point) to the 2-digit postcode point (PC2_point) and count the number of 4-digit postcode points (PC4_point) in a 2-digit postcode point (PC2_point).
--   Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
--   Open the file *exercise.dms* (in the GeoDMS_Academy\basics_multiple_domains\cfg subfolder of your downloaded project) with a text editor. 
--   Configure a new domain unit, PC2_Points, with the unique occurrences of PC2 codes in the PC4 domain. Tip: create a new attribute with the two left string characters of the PC4 code, and use the [unique](https://github.com/ObjectVision/GeoDMS/wiki/unique) operator to configure the new domain unit.
--   Create a relation from the PC4_Points domain towards the new PC2_Points domain.
--   Next, try counting the number of PC4 points per PC2 point.
+In this exercise, you will create a relation between two postcode domain units and use it to count elements.
 
-First, try to figure it out yourself. The configuration with the results is also available in the downloaded project; just open the *result.dms* file with the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-GUI "wikilink") in the cfg subfolder of your downloaded project.
+* Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip it to a project folder such as *C:/prj/GeoDMSAcademy*.
+* Open *exercise.dms* (in the `GeoDMS_Academy/basics_multiple_domains/cfg` subfolder) in a text editor. The configuration contains a `PC4_points` domain (4-digit postcode centroids).
 
-------------------------------------------------------------------------
+Work through the following steps:
+
+1. Create a new attribute with the first two characters of each PC4 code — this is the PC2 code for each point.
+2. Use the [unique](https://geodms.nl/docs/unique.html) function to create a new domain unit `PC2_points` from the unique PC2 values. `unique` takes an attribute and returns a new domain unit containing each distinct value exactly once, along with a `values` attribute holding those values.
+3. Create a relation `pc2_rel` from the `PC4_points` domain to the new `PC2_points` domain using `rlookup`.
+4. Count the number of PC4 points per PC2 point using `sum` or [count](https://geodms.nl/docs/count.html) with the relation.
+
+Try to solve these steps yourself first. The reference solution is in *result.dms* in the same `cfg` subfolder.
+
+---
 
 Go to **previous** module: [[Module 1b, Learning the basic concepts of GeoDMS, understanding units]]
 
