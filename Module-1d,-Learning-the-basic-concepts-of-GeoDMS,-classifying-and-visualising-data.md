@@ -1,97 +1,144 @@
 [[images/academy.png]] [[images/class.png]]
 
-*learning objective: Learning how to classify your data and or use code units for visualisations*
+*learning objective: learning how to classify data and configure visualisation styles for thematic maps*
 
 ## introduction
 
-Classifying your data, e.g., visualising data in maps, is an intuitive way of working with multiple [domain units](https://github.com/ObjectVision/GeoDMS/wiki/Domain-unit).
+In the previous module, we learned about relations between domain units. A special and very common use of relations is **classification**: relating a numeric attribute to a small set of classes. The result — a classified thematic map — is one of the most common outputs of a GeoDMS model.
 
-Start this module by downloading the example project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip),
-unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_ and open the file: *exercise.dms* in the GeoDMS_Academy\basics_classify_and_visualise\cfg subfolder of your
-downloaded project with the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-GUI "wikilink").
+*Classifying data in the GeoDMS means relating a numeric attribute to a class unit via a class breaks attribute. Each value in the original domain is assigned to a class based on where it falls between the class breaks.*
 
-Double-click on the item *SourceData/province/inwoners* in the Treeview, and a map appears, with the GeoDMS GUI's default classification made.
+In this module, we first look at the default classification the GeoDMS GUI provides, then at how to configure a class unit explicitly for full control over classes and visualisation styles.
 
-In this map, we see that the [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute "wikilink"): *nrinhabitants* is classified into 8 classes. In the legend, we see the class number (0..7) for the layer, the lower class break and the number of occurrences of the provinces for this class.
+## default classification in the GUI
 
-So, in this example, the original [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain-unit "wikilink") province with 12 entries is classified as a new class domain unit with 8 entries.
+Open the [GeoDMS GUI](https://geodms.nl/docs/user-guide-geodms-gui.html), load the exercise configuration, and double-click on `SourceData/province/inhabitants` in the tree view. A thematic map opens with a default classification: the GUI automatically divides the values into 8 classes and assigns colours.
 
-*Classifying your data in the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) means that an original numeric attribute is related to a class unit with a class breaks attribute.*
+In the legend, you see the class index (0..7), the lower class break for each class, and the count of provinces per class. The original `province` domain with 12 entries has been related to a class domain with 8 entries.
 
-The number of classes is usually (much) smaller than the number of entries in the original domain. A class unit is, therefore, useful for
-instance to configure [visualisation style](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation-Style "wikilink"), like colours, symbols or pen styles.
+This is convenient for a quick visual inspection, but the number of classes, the class breaks, and the colours are all determined automatically. To control these, you need to configure a class unit explicitly.
 
-## class unit
+## configuring a class unit
 
-In the example, the class unit was configured implicitly. This is nice to make a default map, but if we want to configure our own number of
-classes, class breaks and visualisation styles, we need to configure a class unit explicitly.
+A class unit is a small domain unit that defines the classes. A typical class unit looks like this:
 
-See the m4_k domain unit of Example 1 on the [classification](https://github.com/ObjectVision/GeoDMS/wiki/classification "wikilink") page for an example of how to configure a class unit. Some relevant characteristics of such a class domain unit are:
+```
+unit<uint8> province_size : nrofrows = 4
+{
+   attribute<nr_inh>  ClassBreaks  : [0, 500000, 1000000, 2000000]
+                                   , DialogType = "Classification";
+   attribute<uint32>  BrushColor   : [rgb(255,255,204), rgb(161,218,180),
+                                      rgb(65,182,196),  rgb(34,94,168)]
+                                   , DialogType = "BrushColor";
+   attribute<string>  LabelText    : ['< 500k', '500k - 1M', '1M - 2M', '> 2M']
+                                   , DialogType = "LabelText";
+}
+```
 
--   The [value type](https://github.com/ObjectVision/GeoDMS/wiki/value-type "wikilink") of the domain unit is usually uint8, as the number of classes is usually less than 256.
--   The number of rows is usually explicitly configured with the [NrofRows](https://github.com/ObjectVision/GeoDMS/wiki/NrofRows "wikilink") property or with the [range](https://github.com/ObjectVision/GeoDMS/wiki/range "wikilink") function.
--   A ClassBreak attribute is configured, usually as [subitem](https://github.com/ObjectVision/GeoDMS/wiki/subitem "wikilink") of the class unit, with the [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values-unit "wikilink") of the item in the original domain unit to be classified and with the [DialogType](https://github.com/ObjectVision/GeoDMS/wiki/DialogType "wikilink") property configured to: "Classification". The ClassBreak item configures the start/lowest value of the class. The end/highest value of the class is the ClassBreak value of the next entry. The last class always has an open end.
--   One or more visualisation styles, such as colours, pen styles, and symbols, are configured as attributes for this domain.
+Some characteristics of a class unit:
 
-### how do you use a configured class unit to make a classified map?
+* The value type is usually `uint8`, as the number of classes is typically less than 256.
+* The number of rows is explicitly configured with `nrofrows` or a `range` function.
+* A `ClassBreaks` attribute defines the **lower bound** of each class. The upper bound is the lower bound of the next class. The last class has an open upper end.
+* The `DialogType = "Classification"` property marks this as the classification attribute.
+* One or more visualisation style attributes (`BrushColor`, `PenColor`, `SymbolColor`, etc.) are configured for the class unit. See [visualisation styles](https://geodms.nl/docs/visualisation-style.html) for a complete overview.
 
-There are two ways in which attributes in the original domain unit can be related to the class unit to make a classified map:
+## using a class unit
 
-1.  by classifying the data with the [classify](https://github.com/ObjectVision/GeoDMS/wiki/classify "wikilink") function, resulting in a new attribute with the [index numbers](https://github.com/ObjectVision/GeoDMS/wiki/index-numbers "wikilink") of the class unit (a [relation](https://github.com/ObjectVision/GeoDMS/wiki/relation "wikilink")).  
-    In the example, the configuration would look like this (assume we configured a province_size class unit with a ClassBreaks attribute) in the Classifications [container](https://github.com/ObjectVision/GeoDMS/wiki/container "wikilink"):  
-    <pre>
-    attribute&lt;Classifications/prov_size&gt; province_size_rel (.) 
-    := classify(inhabitants, Classifications/province_size/ClassBreaks);  
-    </pre>  
-2.  by using the [cdf](https://github.com/ObjectVision/GeoDMS/wiki/cdf "wikilink") property. The cdf [property](https://github.com/ObjectVision/GeoDMS/wiki/property "wikilink") can be configured for the original item (inwoners) with a reference to the same ClassBreaks item. The cdf property could also be configured for the values unit (in this case, nr_inh).
+There are two ways to link an attribute from the original domain to a class unit:
 
-If the resulting items from options 1 or 2 are requested in a map view, a classified thematic map is made in both cases.
+**Option 1: explicit relation using `classify`**
 
-The difference is that with option 1, a new relation is configured explicitly (and can also be used for other purposes like aggregating data), while in the second example, the classification is made implicitly by the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-GUI "wikilink") (like with the default classification)
+```
+attribute<province_size> size_rel (province) :=
+    classify(inhabitants, province_size/ClassBreaks);
+```
+
+This creates a new attribute `size_rel` in the `province` domain. Its values are index numbers into the `province_size` class unit — in effect, a relation from `province` to `province_size`. When this attribute is displayed in a map view, the GeoDMS uses the `BrushColor` defined in `province_size` to colour each province.
+
+Note: `(.)` in an expression context refers to the parent item of the current item as the domain unit. You may encounter this in nested configurations where the parent unit is the implied domain.
+
+The explicit relation can also be reused for other purposes, such as aggregating data by class.
+
+**Option 2: implicit classification via the `cdf` property**
+
+The `cdf` (Classification Distribution Function) property links an attribute or values unit to a class unit without creating an explicit relation:
+
+```
+// on the attribute itself:
+attribute<nr_inh> inhabitants (province)
+    : cdf = "province_size/ClassBreaks";
+
+// or on the values unit:
+unit<float32> nr_inh
+    : cdf = "province_size/ClassBreaks";
+```
+
+When `inhabitants` is shown in a map view, the GeoDMS GUI applies the classification and colours from `province_size` automatically, just as it does for the default classification. No separate `size_rel` attribute is created.
+
+The difference: option 1 produces an explicit relation that can be inspected and reused in expressions; option 2 is implicit and only affects visualisation.
 
 ## visualisation styles
 
-For each class in a class unit, one or more [visualisation styles](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation-Style "wikilink") can be configured. The [DialogType](https://github.com/ObjectVision/GeoDMS/wiki/DialogType "wikilink") classification is used to indicate for which purpose the style is used.
+The `DialogType` property tells the GeoDMS GUI how to use each attribute in a class or code unit. Common values are:
 
-It is important to understand your data, especially the feature attribute. Visualisation styles differ for point, arc, polygon, and grid data.
+| DialogType | Purpose |
+|---|---|
+| `"Classification"` | marks the class break attribute |
+| `"BrushColor"` | fill colour for polygons and grid cells |
+| `"PenColor"` | outline colour for polygons and arcs |
+| `"SymbolColor"` | colour for point symbols |
+| `"LabelText"` | text shown in the legend |
 
-See the pages [visualisation styles](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation-Style "wikilink") for instructions on how to configure different styles.
+Visualisation styles differ for point, arc, polygon, and grid data. It is important to match the style type to the geometry type of the data you are visualising. See [visualisation styles](https://geodms.nl/docs/visualisation-style.html) for the full reference.
 
-## class versus code units
+## class units versus code units
 
-There is a difference between class units and code units.
+Class units and code units both serve as the basis for thematic maps, but they are used for different kinds of data.
 
-Code units define the unique occurrences of categorical data. Consider, for example, the energy labels of residences. This is a limited list of labels from A to G.
+**Class units** (with a `ClassBreaks` attribute) are for **numeric data** that is classified into ranges — such as population, income, or distance. The number of classes is chosen by the modeller.
 
-Code units can also be used to make thematic maps, with visualisation styles configured for each code.
+**Code units** define the **unique occurrences of categorical data** — such as energy labels (A through G), land-use types, or road categories. Each code is a distinct category, not a range.
 
-Code units are often initially configured with a [unique](https://github.com/ObjectVision/GeoDMS/wiki/unique "wikilink") function, but if the number of entries is known, it is advised to configure the number of rows explicitly.
+An example of a code unit for energy labels:
 
-An example of a code unit:
-
-``` 
-unit <uint8> EnergyLabel: nrofrows = 7  
-{  
-   attribute<string> code      : ['A','B','C','D','E','F','G'], DialogType = "LabelText";
-   attribute<uint32> BrushColor: [rgb(0,255,0),rgb(35,215,0),rgb(70,175,0),rgb(105,140,0),rgb(140,105,0),rgb(175,70,0),rgb(210,35,10)], DialogType = "BrushColor";
+```
+unit<uint8> EnergyLabel : nrofrows = 7
+{
+   attribute<string>  LabelText   : ['A','B','C','D','E','F','G']
+                                  , DialogType = "LabelText";
+   attribute<uint32>  BrushColor  : [rgb(0,255,0),   rgb(35,215,0),
+                                     rgb(70,175,0),  rgb(105,140,0),
+                                     rgb(140,105,0), rgb(175,70,0),
+                                     rgb(210,35,10)]
+                                  , DialogType = "BrushColor";
 }
-``` 
+```
 
-*Class units (with a class break attribute) are used to classify numerical attributes; code units define the set of unique occurrences of categorised attributes.*
+If the number of codes is known, configure `nrofrows` explicitly rather than using `unique`. The relation from the data to the code unit is typically made with [rlookup](https://geodms.nl/docs/rlookup.html):
 
-The relation towards the code unit is usually configured with a [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/rlookup "wikilink") function towards the attribute with the unique codes.
+```
+attribute<EnergyLabel> energy_label_rel (vbo) :=
+    rlookup(vbo/energy_label_code, EnergyLabel/LabelText);
+```
+
+*Class units classify numeric data into ranges; code units define fixed sets of categories.*
 
 ## try it yourself!
 
-In the example configuration, configure:
+In the exercise configuration (`GeoDMS_Academy/basics_classify_and_visualise/cfg/exercise.dms`), configure the following:
 
-1. The 2 options (see how to refer to a class unit) to make a thematic map of the inwoners attribute with different colours for each class
-2. Code units for the landsdeel and the ligging
-3. The attributes to make thematic attributes for landsdeel and ligging. *Tip: use the [unique](https://github.com/ObjectVision/GeoDMS/wiki/unique "wikilink") operator to make your code unit.*
+1. A `province_size` class unit with 4 classes of your choice. Configure both `ClassBreaks` and `BrushColor`.
+2. Use **option 1** (`classify`) to create a classified thematic map of `inhabitants`.
+3. Use **option 2** (`cdf`) to achieve the same result without an explicit relation.
+4. Configure code units for the `landsdeel` and `ligging` attributes. Tip: use the [unique](https://geodms.nl/docs/unique.html) function to derive the possible codes from the data, then add `BrushColor` and `LabelText`.
 
-First, try to figure it out yourself. The configuration with the results is also available in the downloaded project; just open the *result.dms* file with the GeoDMS GUI in the cfg subfolder of your downloaded project.
+Open the results in the GeoDMS GUI and compare the two classification options in a map view.
 
-------------------------------------------------------------------------
+The reference solution is in *result.dms* in the same `cfg` subfolder.
+
+---
+
 
 Go to **previous** module: [[Module 1c, Learning the basic concepts of GeoDMS, calculations over multiple domains]]
 
