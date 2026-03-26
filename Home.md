@@ -1,3 +1,5 @@
+[[images/academy.png]]
+
 ## welcome to the GeoDMS Academy
 
 Welcome to the wonderful world of the *Geo Data and Model Software ([GeoDMS](https://geodms.nl))*.
