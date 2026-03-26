@@ -187,14 +187,13 @@ Adding a new land-use type to the `LandUseTypes` unit automatically includes it 
 
 ### indirect expressions in for_each
 
-Indirect expressions are closely tied to `for_each_ind` (see the next section). When `for_each_ind` generates a set of items using the `e` (expression) option, the expression argument is a string attribute: each element of the domain unit gets its own expression, constructed from that string.
+Indirect expressions are closely tied to `for_each` (see the next section). When `for_each` generates a set of items using the `e` (expression) option, the expression argument is a string attribute: each element of the domain unit gets its own expression, constructed from that string.
 
 The conventional pattern uses `[rel]` as an index placeholder, referring to the relation of the current element back to its domain:
 
 ```
-container RegionGrids := for_each_ind(
-     'nedv'
-    ,Regions/Name                                       // name
+container RegionGrids := for_each_nedv(
+    Regions/Name                                        // name
     ,'SourceData/' + Regions/Name + '[grid/region_rel]' // expression per item (indirect)
     ,grid                                               // domain unit
     ,float32                                            // values unit
