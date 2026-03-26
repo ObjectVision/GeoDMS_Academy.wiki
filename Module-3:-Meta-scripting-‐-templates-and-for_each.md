@@ -4,7 +4,7 @@
 
 ## introduction
 
-As GeoDMS configurations grow in size and complexity, repeating the same model logic for multiple scenarios, datasets or time periods quickly becomes tedious and error-prone. Meta scripting addresses this by providing three closely related mechanisms:
+As GeoDMS configurations grow in size and complexity, repeating the same model logic for multiple scenarios, datasets, or time periods quickly becomes tedious and error-prone. Meta scripting addresses this by providing three closely related mechanisms:
 
 - **Templates**: define reusable model logic once and instantiate it multiple times with different inputs.
 - **Indirect expressions**: construct expressions dynamically from other data items in the configuration, enabling truly generic model logic.
@@ -30,10 +30,10 @@ The formal definitions:
 
 ### how to define a template
 
-A template is defined using the `Template` keyword followed by the template name and a set of subitems enclosed in curly braces:
+A template is defined using the `template` keyword followed by the template name and a set of subitems enclosed in curly braces:
 
 ```
-Template MyTemplate
+template MyTemplate
 {
   // begin case parameters
   attribute<float32> input_attribute (domain);
@@ -56,7 +56,7 @@ Key points:
 A case parameter can optionally be given a default value via an expression or primary data:
 
 ```
-Template MyTemplate
+template MyTemplate
 {
   // begin case parameters
   attribute<float32> input_attribute (domain) := const(0.0, domain);
@@ -90,7 +90,7 @@ Each instantiation creates a separate subtree with all the items defined in the 
 The following example defines a template that calculates accessibility scores for a given set of facilities, then aggregates the results to multiple spatial levels:
 
 ```
-Template CalcAccessibility
+template CalcAccessibility
 {
   // begin case parameters
   attribute<meter>  dist_to_facility (residential/vbo);
@@ -118,7 +118,7 @@ Because all three cases use the same template, a change to the model logic (e.g.
 Templates can call other templates. This allows you to build up a hierarchy of reusable components:
 
 ```
-Template AggregateToNeighbourhood
+template AggregateToNeighbourhood
 {
   // begin case parameters
   attribute<meter> dist_values (residential/vbo);
@@ -241,11 +241,11 @@ When debugging, always check **General > CalculationRule** in the Detail Page fi
 
 ### be aware: performance
 
-Like `for_each_ind`, indirect expressions are evaluated when the GUI generates meta/scheme information, i.e. when expanding items in the tree view. If the generated or fixed parts depend on reading large primary data files or performing complex calculations, this can make the tree view slow to expand. Keep the items used inside indirect expressions as lightweight as possible.
+Like `for_each`, indirect expressions are evaluated when the GUI generates meta/scheme information, i.e. when expanding items in the tree view. If the generated or fixed parts depend on reading large primary data files or performing complex calculations, this can make the tree view slow to expand. Keep the items used inside indirect expressions as lightweight as possible.
 
 ---
 
-## for_each and for_each_ind
+## for_each
 
 ### what is for_each?
 
@@ -253,22 +253,22 @@ Where templates allow you to instantiate the same logic for a manually specified
 
 > *The for_each group represents a family of functions used to generate a set of items for each element of a domain unit.*
 
-This is the GeoDMS equivalent of a loop: instead of writing out `container year_2000 := ...`, `container year_2010 := ...`, `container year_2020 := ...` by hand, you define the logic once and let `for_each_ind` create the containers for each element in a `years` domain unit.
+This is the GeoDMS equivalent of a loop: instead of writing out `container year_2000 := ...`, `container year_2010 := ...`, `container year_2020 := ...` by hand, you define the logic once and let `for_each` create the containers for each element in a `years` domain unit.
 
 ### for_each_ind: the modern variant
 
 Since GeoDMS version 7.163, the original `for_each` family of functions is gradually being replaced by the more flexible **`for_each_ind`** function. The suffix `_ind` stands for *indirect*: the function's options are passed as a string in the first argument, rather than being encoded in the function name itself.
 
-It is recommended to use `for_each_ind` in new configurations. The older `for_each_*` variants are still supported for backwards compatibility.
+It is recommended to use `for_each_ind` in new configurations. The older `for_each_*` variants are still supported for backwards compatibility. The most used versions (`for_each_ne` and `for_each_nedv`) will probably stay.
 
 ### syntax
 
-**for_each (legacy)**:
+**for_each**:
 ```
 container result := for_each_<options>(name_attribute, ...other arguments...);
 ```
 
-**for_each_ind (recommended)**:
+**for_each_ind**:
 ```
 container result := for_each_ind('<options>', name_attribute, ...other arguments...);
 ```
@@ -337,29 +337,29 @@ container FactorData := for_each_ind(
 
 This is a common pattern when working with a large collection of raster files that share the same spatial domain but have different value types. The metadata (names, units, file paths) is stored in a small lookup table, and `for_each_ind` generates the reading configuration automatically.
 
-### example 3: using a template with for_each_ind
+### example 3: using a template with for_each
 
-When the generated items need subitems of their own, a **template** is used instead of an expression. The `t` option triggers this:
+When the generated items need subitems of their own, a **template** is used instead of an expression. 
 
 ```
-Template YearTemplate
+container PopulationByYear := for_each_ne(
+     period/Name                            // name attribute (e.g. '2000', '2010', '2020', '2030')
+    ,'YearTemplate('+quote(period/Name)+')' // template to instantiate with the period name
+);
+
+template YearTemplate
 {
   // begin case parameters
   parameter<string> year_name;
   // end case parameters
 
-  attribute<uint32> population (grid) :=
-      read(gridDomain, '%SourceDataDir%/pop/' + year_name + '.tif', gdal.grid);
+  attribute<uint32> population (gridDomain) 
+  : StorageName ="='%SourceDataDir%/pop/'+year_name+'.tif'"
+  , StorageType = "gdal.grid
+  , StorageReadOnly = "TRUE";
 
-  attribute<uint32> pop_per_municipality (municipalities) :=
-      sum(population, grid/municipality_rel);
+  attribute<uint32> pop_per_municipality (municipalities) := sum(population, gridDomain/municipality_rel);
 }
-
-container PopulationByYear := for_each_ind(
-     'nt'                  // options: name, template
-    ,period/Name           // name attribute (e.g. '2000', '2010', '2020', '2030')
-    ,YearTemplate          // template to instantiate
-);
 ```
 
 The result is a container `PopulationByYear` with a subcontainer for each year, each containing a `population` grid and a `pop_per_municipality` attribute.
@@ -369,10 +369,10 @@ The result is a container `PopulationByYear` with a subcontainer for each year, 
 ```
 container Read_Shapefiles := for_each_ind(
      'nxat'
-    ,Classifications/Services/name
-    ,uint32
-    ,'%ProjDir%/Data/src/' + Services/name + '_selection.shp'
-    ,'gdal.vect'
+    , Services/name
+    , uint32
+    , '%ProjDir%/Data/src/' + Services/name + '_selection.shp'
+    , 'gdal.vect'
 );
 ```
 
@@ -380,18 +380,17 @@ Here `x` specifies the value type directly (rather than looking it up from a con
 
 ### be aware: performance
 
-The evaluation of `for_each_ind` is triggered when the GeoDMS GUI generates the meta/scheme information for the tree — i.e. when you expand items in the tree view. If the `name` argument or any other argument depends on reading large primary data files or performing complex calculations, expanding items can become slow.
+The evaluation of `for_each` is triggered when the GeoDMS GUI generates the meta/scheme information for the tree — i.e. when you expand items in the tree view. If the `name` argument or any other argument depends on reading large primary data files or performing complex calculations, expanding items can become slow.
 
-**Advice**: keep the arguments to `for_each_ind` as lightweight as possible. Use small metadata tables (e.g. a simple list of names stored as a parameter or in a small FSS file) rather than deriving names from large datasets.
+**Advice**: keep the arguments to `for_each` as lightweight as possible. Use small metadata tables (e.g. a simple list of names stored as a parameter or in a small FSS file) rather than deriving names from large datasets.
 
 ### asitemname
 
 The attribute used as the `name` argument must contain values that are valid as GeoDMS item names (alphanumeric and underscores only, not starting with a digit). If your names contain spaces or other special characters, use the [`asitemname`](https://geodms.nl/docs/asitemname.html) function to convert them:
 
 ```
-container results := for_each_ind(
-     'ne'
-    ,asitemname(MyDomain/RawNames)
+container results := for_each_ne(
+     asitemname(MyDomain/RawNames)
     ,'some_expression[rel]'
 );
 ```
@@ -404,26 +403,27 @@ These three mechanisms are most powerful when used together. A common pattern in
 
 1. Define a **template** that captures the full analysis for one scenario or dataset.
 2. Use **indirect expressions** inside the template to build dynamic references to source data from the case parameters.
-3. Use **`for_each_ind`** to instantiate the template automatically for each element of a scenario domain unit.
+3. Use **`for_each`** to instantiate the template automatically for each element of a scenario domain unit.
 
 ```
-Template ScenarioAnalysis
+template ScenarioAnalysis
 {
   // begin case parameters
   parameter<string> scenario_name;
   // end case parameters
 
-  attribute<float32> suitability (grid) :=
-      read(gridDomain, '%ProjDir%/suitability/' + scenario_name + '.tif', gdal.grid);
+  attribute<float32> suitability (gridDomain) 
+  : StorageName ="='%ProjDir%/suitability/'+scenario_name +'.tif'"
+  , StorageType = "gdal.grid
+  , StorageReadOnly = "TRUE";
 
   attribute<float32> mean_suitability_per_region (regions) :=
-      mean(suitability, grid/region_rel);
+      mean(suitability, gridDomain/region_rel);
 }
 
-container Scenarios := for_each_ind(
-     'nt'
-    ,ScenarioList/name
-    ,ScenarioAnalysis
+container Scenarios := for_each_ne(
+    ScenarioList/name
+    ,'ScenarioAnalysis('+quote(ScenarioList/name)+')' 
 );
 ```
 
@@ -432,20 +432,22 @@ Adding a new scenario requires only adding a row to `ScenarioList` — no change
 A further level of flexibility is possible by using an indirect expression in the template body to select between alternative calculation rules based on a case parameter:
 
 ```
-Template ScenarioAnalysis
+template ScenarioAnalysis
 {
   // begin case parameters
   parameter<string> scenario_name;
   parameter<string> scenario_type;  // e.g. 'baseline' or 'projection'
   // end case parameters
 
-  attribute<float32> suitability (grid) :=
-      = scenario_type == 'baseline'
-        ? 'read(gridDomain, ''%ProjDir%/baseline/'' + scenario_name + ''.tif'', gdal.grid)'
-        : 'read(gridDomain, ''%ProjDir%/projections/'' + scenario_name + ''.tif'', gdal.grid)';
+  attribute<float32> suitability (gridDomain) 
+  : StorageName ="=scenario_type == 'baseline' 
+                    ? '%ProjDir%/baseline/'+scenario_name +'.tif'
+                    : '%ProjDir%/projections/'+scenario_name +'.tif'"
+  , StorageType = "gdal.grid
+  , StorageReadOnly = "TRUE";
 
   attribute<float32> mean_suitability_per_region (regions) :=
-      mean(suitability, grid/region_rel);
+      mean(suitability, gridDomain/region_rel);
 }
 ```
 
@@ -455,26 +457,23 @@ Note the doubled single quotes (`''`) inside the indirect expression string — 
 
 ## try it yourself!
 
-In this exercise, you will apply templates, indirect expressions and `for_each_ind` to refactor a configuration that repeats the same analysis logic for multiple land-use types.
+In this exercise, you will apply templates, indirect expressions and `for_each` to refactor a configuration that repeats the same analysis logic for multiple land-use types.
 
 - Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip to a folder like *C:/prj/GeoDMSAcademy*.
 - Open the file *exercise.dms* in the `GeoDMS_Academy\meta_scripting\cfg` subfolder with the GeoDMS GUI.
-- The configuration currently contains three separate containers — `residential`, `commercial` and `industrial` — each with an identical set of calculations applied to different input data. The code works correctly but is highly repetitive.
+- The configuration currently contains three separate containers — `residential`, `commercial` and `industrial` — each with an identical set of calculations applied to different input data. The code works correctly, but is highly repetitive.
 
 We ask you to refactor the configuration in three steps:
 
 1. Define a **template** that captures the shared calculation logic. Which items are the case parameters?
 2. Replace the three containers with three case instantiations of your new template.
-3. **(Advanced)** Add a metadata table `LandUseTypes` with the names and file paths for each land-use type, use an **indirect expression** inside the template to build the source data path dynamically from a case parameter, and use `for_each_ind` to generate the three cases automatically.
+3. **(Advanced)** Add a metadata table `LandUseTypes` with the names and file paths for each land-use type, use an **indirect expression** inside the template to build the source data path dynamically from a case parameter, and use `for_each` to generate the three cases automatically.
 
 Check your result against the *result.dms* file in the same subfolder.
 
 ---
 
-Go to **previous** module: [Module 2, Loading and storing data sources](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2,-Loading-and-storing-data-sources)
+Go to **previous** module: [[Module 2, Loading and storing data sources]]
 
-Go to **next** module: [Module 3, Basic analyses with vector data](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-3,-Basic-analyses-with-vector-data)
+Go to **next** module: [[Module 4, Basic analyses with vector data]]
 
-*GeoDMS Academy*
-
-© Object Vision BV
