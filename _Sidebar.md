@@ -20,8 +20,8 @@
 -   [[7: Allocating land-use|Module 7, Allocating land-use]]
     -   [[7a: Getting started|7a, Getting started]]
     -   [[7b: Land‐use allocation exercise|7b, Land‐use allocation exercise]]
-    -   [[Appendix I, Land Use Scanner Background|Appendix 6I, Land Use Scanner Background]]
-    -   [[Appendix II, Description of the four scenarios|Appendix 6II, Description of the four scenarios]]
+    -   [[Appendix I, Land Use Scanner Background|Appendix 7I, Land Use Scanner Background]]
+    -   [[Appendix II, Description of the four scenarios|Appendix 7II, Description of the four scenarios]]
 
 ### **Deepening:**
 
