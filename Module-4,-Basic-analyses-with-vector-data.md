@@ -29,7 +29,7 @@ A selection creates a new, smaller domain unit from an existing one, keeping onl
 unit<uint32> corop_NH := select_with_org_rel(CBS_COROP/prov_code == 27[uint32])
 {
    attribute<rdc>    geometry  (poly) := org_rel -> geometry;
-   attribute<string> statnaam        := org_rel -> statnaam;
+   attribute<string> statnaam         := org_rel -> statnaam;
 }
 ```
 
@@ -86,10 +86,7 @@ When points can overlap with multiple polygons (for example, when polygons overl
 ```
 // Find all COROP regions that each station is related to (e.g. within a 10km radius)
 // This produces a new domain with one row per (station, corop) combination
-unit<uint32> station_corop_pairs := point_in_all_polygons(
-    NS_Stations/geometry,
-    CBS_COROP/geometry
-)
+unit<uint32> station_corop_pairs := point_in_all_polygons(NS_Stations/geometry, CBS_COROP/geometry)
 {
    attribute<NS_Stations> station_rel;
    attribute<CBS_COROP>   corop_rel;
@@ -198,10 +195,11 @@ Geometry operations transform or combine geometries to produce new ones. Each op
 
 ### library choice: geos, bg, bp
 
-The GeoDMS offers three geometry libraries: `geos_` (GEOS), `bg_` (Boost Geometry), and `bp_` (Boost Polygon). In general:
+The GeoDMS offers four geometry libraries: `geos_` (GEOS), `bg_` (Boost Geometry), `cgal_` (CGAL), and `bp_` (Boost Polygon). In general:
 
 * Use `geos_` functions as your first choice: they are the fastest, most reliable, and handle float64 coordinates natively.
 * Fall back to `bg_` if a specific `geos_` variant is not yet available.
+* CGAL is very precise, but much slower. 
 * Avoid `bp_` functions in new configurations unless you specifically need to work with integer coordinates (spoint/ipoint). They are slower and limited to integer precision.
 
 This module uses `geos_` throughout; wherever a `geos_` function does not yet exist for a specific operation, the `bg_` equivalent is noted.
@@ -244,15 +242,13 @@ parameter<rdc> nl_outline (poly) :=
     geos_union_polygon(CBS_COROP/geometry);
 ```
 
-To dissolve by group (for example, merge COROP regions to provincial level), use `bp_union_polygon` with a relation:
+To dissolve by group (for example, merge COROP regions to provincial level), use a relation:
 
 ```
 // Dissolve COROP regions to province level, grouped by province_rel
 attribute<rdc> province_geometry (poly, province) :=
-    bp_union_polygon(CBS_COROP/geometry, CBS_COROP/province_rel);
+    geos_union_polygon(CBS_COROP/geometry, CBS_COROP/province_rel);
 ```
-
-Note: for grouped dissolve, `bp_union_polygon` is currently the recommended option as the `geos_` variant does not yet support this signature.
 
 ### difference
 
@@ -290,13 +286,10 @@ For a full polygon overlay that creates a new domain with all unique polygon fra
 
 ```
 // Overlay COROP with province boundaries to get all unique fragments
-unit<uint32> corop_x_province := geos_overlay_polygon(
-    CBS_COROP/geometry,
-    province/geometry
-)
+unit<uint32> corop_x_province := geos_overlay_polygon(CBS_COROP/geometry, province/geometry)
 {
-   attribute<CBS_COROP> corop_rel;
-   attribute<province>  province_rel;
+   attribute<CBS_COROP> corop_rel; //returned as first_rel
+   attribute<province>  province_rel; //returned as second_rel
 }
 ```
 
@@ -337,7 +330,13 @@ unit<float64> degrees        := baseunit('deg', float64);
 unit<fpoint>  latlong        := fpoint;  // Y = lat, X = lon, in degrees
 ```
 
-For other conversions (RD to ED50, RD to Google Maps projection), see [rd2latlonged50](https://geodms.nl/docs/rd2latlonged50.html) and [rd2latlongge](https://geodms.nl/docs/rd2latlongge.html).
+For other conversions (RD to ED50, RD to Google Maps projection), see [rd2latlonged50](https://geodms.nl/docs/rd2latlonged50.html) and [rd2latlongge](https://geodms.nl/docs/rd2latlongge.html). Next to using these dedicated coordinate conversion operators, you can convert like you would value units with `[]`. For example:
+
+```
+// Convert WGS84 back to RD New
+attribute<rdc> station_rd (NS_Stations) := station_wgs84[rdc];
+```
+
 
 ---
 
@@ -361,32 +360,20 @@ The following functions are related but not covered in detail here:
 Work through the following exercises:
 
 1. **Selection**: select all COROP regions whose area exceeds 2000 km². Compute the area first using `area`, then apply `select_with_org_rel`. How many regions remain?
-
 2. **Spatial relation**: use `point_in_polygon` to find the COROP region for each train station. Then aggregate: count the number of stations per COROP region using `sum` and a constant attribute.
-
 3. **Constructing geometry**: the CSV file `addresses.csv` in the data folder has columns `x_rd` and `y_rd`. Use `point_xy` to add a geometry attribute, then map the addresses in the GUI.
-
 4. **Buffer and overlay**: create a 5 km buffer around each train station. Use `point_in_polygon` to find which COROP region each buffer centroid falls in (use `centroid_or_mid` on the buffer geometry). Compare this with the direct `point_in_polygon` result from exercise 2.
-
 5. **Dissolve**: merge all COROP regions that belong to the same province into a single province polygon using `bp_union_polygon`. Visualise the result alongside the original COROP boundaries.
 
 The reference solution is in `result.dms` in the same `cfg` subfolder.
 
 ---
 
-
-
-
-**Work-in-progress**
-
-For now you can look at:
-[Simplify geometry](https://github.com/ObjectVision/GeoDMS/wiki/Simplify-geometry "wikilink")
-[Dissolve (merge geometries)](https://github.com/ObjectVision/GeoDMS/wiki/Dissolve-(merge-geometries) "wikilink")
-[Cut out polygon from other polygon](https://github.com/ObjectVision/GeoDMS/wiki/Cut-out-polygon-from-other-polygon "wikilink")
-[Spatial Overlap](https://github.com/ObjectVision/GeoDMS/wiki/Spatial-Overlap "wikilink")
-[Buffer processing example](https://github.com/ObjectVision/GeoDMS/wiki/Buffer-processing-example "wikilink")
-[Polygon processing example](https://github.com/ObjectVision/GeoDMS/wiki/Polygon-processing-example "wikilink")
-[simplify points with convex hull](https://github.com/ObjectVision/GeoDMS/wiki/simplify-points-with-convex-hull "wikilink")
+For other examples, see:
+* [Spatial Overlap](https://github.com/ObjectVision/GeoDMS/wiki/Spatial-Overlap "wikilink")
+* [Buffer processing example](https://github.com/ObjectVision/GeoDMS/wiki/Buffer-processing-example "wikilink")
+* [Polygon processing example](https://github.com/ObjectVision/GeoDMS/wiki/Polygon-processing-example "wikilink")
+* [simplify points with convex hull](https://github.com/ObjectVision/GeoDMS/wiki/simplify-points-with-convex-hull "wikilink")
 
 ------------------------------------------------------------------------
 
