@@ -31,24 +31,19 @@ This Academy teaches you how to read, understand and write these configuration f
 
 The Academy is structured so that you build up knowledge module by module. You can work through it front to back, or jump to a specific topic if you already have some experience.
 
-**Module 0** gets you set up: installing the software, opening your first configuration, and configuring your editor.
+* **Module 0** gets you set up: installing the software, opening your first configuration, and configuring your editor.
+* **Module 1** introduces the core concepts of the GeoDMS language through four sub-modules:
+  * **1a** covers item naming and the namespace concept
+  * **1b** explains the unit system (value types and metrics)
+  * **1c** shows how to work across multiple domain units using relations, lookups and aggregations
+  * **1d** covers classification and visualisation styles for thematic maps
+* **Module 2** covers reading and writing data in various formats (shapefiles, CSV, rasters, and the native FSS format).
+* **Module 3** introduces meta scripting: templates, indirect expressions and `for_each` to write reusable and scalable configurations.
+* **Module 4** covers (spatial) selections, building geometric relations, measuring geometry properties, constructing and manipulating geometries, and converting coordinate systems
+* **Module 5** shows how to work with grid domains, convert between vector and grid representations, perform neighbourhood operations, and navigate grid coordinates
+* **Module 6** goes into network calculations (road and public transport) 
+* **Module 7** presents the discrete land-use allocation using the land use scanner demo version.
 
-**Module 1** introduces the core concepts of the GeoDMS language through four sub-modules:
-* **1a** covers item naming and the namespace concept
-* **1b** explains the unit system (value types and metrics)
-* **1c** shows how to work across multiple domain units using relations, lookups and aggregations
-* **1d** covers classification and visualisation styles for thematic maps
-
-**Module 2** covers reading and writing data in various formats (shapefiles, CSV, rasters, and the native FSS format).
-
-**Module 3** introduces meta scripting: templates, indirect expressions and `for_each` to write reusable and scalable configurations.
-
-**Module 4** covers (spatial) selections, build geometric relations, measure geometry properties, construct and manipulate geometries, and convert coordinate systems
-
-**Module 5** shows how to work with grid domains, convert between vector and grid representations, perform neighbourhood operations, and navigate grid coordinates
-
-**Modules 6 and 7** go into network calculations (road and public transport) and discrete land-use allocation.
-
-The **Deepening** section contains supplementary material on specific topics such as building your own network dataset.
+The **Deepening** section contains supplementary material on specific topics, such as building your own network dataset.
 
 ---
