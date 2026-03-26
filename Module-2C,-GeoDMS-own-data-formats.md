@@ -130,28 +130,6 @@ unit<uint32> write_municipalities
 
 The `(..)` notation refers to the grandparent (`write_municipalities`) as the domain unit for the attributes inside the subcontainer.
 
-### FSS and for_each
-
-If an FSS file contains a container with many similarly structured attributes, you can use `for_each_ndv` to read them dynamically rather than declaring each one by hand:
-
-```
-unit<uint32> municipalities
-:   StorageName     = "%LocalDataProjDir%/municipalities.fss"
-,   StorageReadOnly = "True"
-{
-   attribute<string>  name;
-
-   container indicators :=
-      for_each_ndv(
-          indicator_types/name
-         , municipalities
-         , float32
-      );
-}
-```
-
-Meta scripting with `for_each` is covered in [Module 3](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-3,-Meta-scripting-templates-and-for_each).
-
 ## which format to use?
 
 | | MMD | FSS |
