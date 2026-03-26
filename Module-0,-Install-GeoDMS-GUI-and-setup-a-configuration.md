@@ -18,7 +18,7 @@ A quick note on how the GeoDMS works: your model lives in one or more plain text
 All exercises in this Academy are bundled in a single project. Download it once now and use it throughout all modules.
 
 1. Download your first configuration [here](https://www.geodms.nl/downloads/GeoDMS_Academy/geodms_academy_my_first_configuration_20210510.zip)
-2. Unzip it to a folder on your machine, for example `C:/prj/GeoDMSAcademy`. This folder is your **ProjDir** (project directory).
+2. Unzip it to a folder on your machine, for example `C:/ProjDir/FirstConfig`. This folder is your **ProjDir** (project directory).
 3. Inside, you will find a `cfg` subfolder. The root configuration file for this first exercise is `cfg/basics_my_first_geodms_project.dms`.
 
 Now open the configuration in the GeoDMS GUI:
