@@ -23,7 +23,7 @@ The **values unit** of the relation is the domain unit being pointed to — in t
 
 This leads to the definition:
 
-*A relation is an attribute with domain unit A and values unit B (where B is also a domain unit). It relates attributes between domain units A and B.*
+> *A relation is an attribute with domain unit A and values unit B (where B is also a domain unit). It relates attributes between domain units A and B.*
 
 By using index numbers rather than string keys, the GeoDMS can evaluate relations very efficiently, even on large datasets.
 
