@@ -1,70 +1,94 @@
 [[images/academy.png]] [[images/save.png]]
 
-*learning objective: How to configure writing data to data storage in a GeoDMS project*
+*learning objective: configuring data export in a GeoDMS project*
 
 ## introduction
 
-With the GeoDMS, you can also store/export data using different storage types.
+Storing results from a GeoDMS model follows the same pattern as reading data: you configure `StorageName` and `StorageType` on a tree item. The key differences from loading are:
 
-We are working on implementing [GDAL](https://gdal.org/) to also store/export data, enabling export to many (GIS) formats. At the moment, data can be exported to ESRI Shapefile, GeoPackage, ASCII Files (e.g. .csv and .xml) and GeoTiff. But now and again, new formats using gdal are being added, like recently, the arrow format was added as an efficient alternative to CSV. 
- 
-This module focuses on writing to shape files. For information on exporting/storing data in these formats, see the described formats.
+* `StorageType` uses a write variant, such as `gdalwrite.vect` instead of `gdal.vect`.
+* The item must have an expression (`:=`) that defines what to write.
+* The `StorageReadOnly` property is not set (it defaults to false for write configurations).
+* The data is only written when you **trigger the result item** in the GeoDMS GUI, for example by double-clicking it or by running Tools > Update All. Simply having the configuration present does not write anything.
 
-## loading
+Results are typically written to the `%LocalDataProjDir%` folder so they do not end up alongside your source data.
 
-In the example below, we will use the configuration for the Corop data from module 2A. To read the data from an ESRI Shapefile, the configuration looks as follows:
+## exporting a shapefile
+
+Take the COROP polygon data from Module 2A as the source:
 
 ```
-unit<uint32> Corop  
-: StorageName     = "%ProjDir%/Data/CBS_COROP_2012.shp"
-, StorageType     = "gdal.vect"
-, StorageReadOnly = "True" 
-{  
-   attribute<Geography/rdc> geometry (poly); 
+// Reading (from Module 2A):
+unit<uint32> Corop
+:   StorageName     = "%ProjDir%/Data/CBS_COROP_2012.shp"
+,   StorageType     = "gdal.vect"
+,   StorageReadOnly = "True"
+{
+   attribute<rdc>    geometry  (poly);
+   attribute<string> statnaam;
 }
 ```
 
-The configured geometry [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature-attribute "wikilink") loads a [polygon](https://github.com/ObjectVision/GeoDMS/wiki/polygon "wikilink") geometry for each Corop entry.
+To export a new shapefile with the geometry and region name:
 
-## storing
-
-Assume we now want to export this data into new shape files. The configuration for writing the new shape file with the polygon geometry and the corop label is presented here:
-
-``` 
+```
+// Writing:
 unit<uint32> CoropExport := Corop
-, StorageName = "%LocalDataProjDir%/CBS_COROP_2012.shp"
-, StorageType = "gdalwrite.vect"
-{ 
-   attribute<Geography/rdc> geometry (poly) := Corop/geometry;
-   attribute<string>        label           := Corop/statnaam;
+,   StorageName = "%LocalDataProjDir%/CBS_COROP_export.shp"
+,   StorageType = "gdalwrite.vect"
+{
+   attribute<rdc>    geometry  (poly) := Corop/geometry;
+   attribute<string> label            := Corop/statnaam;
 }
 ```
 
-A new [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain-unit): CoropExport is configured with as [expression](https://github.com/ObjectVision/GeoDMS/wiki/expression "wikilink") a direct reference to the domain unit used to read the data (Corop).
+What is happening here:
 
-In the example, the data is assumed to be configured in the same context. If the Corop unit was, for example, configured in a SourceData container, the reference would be SourceData/Corop.
+* `unit<uint32> CoropExport := Corop` creates a new domain unit with the same number of rows as `Corop`. The `:= Corop` expression is what ties this unit to the source data and what triggers the export when the item is activated in the GUI.
+* Each attribute listed as a subitem is written to the output file. The `geometry` attribute with composition `(poly)` is written to the `.shp` and `.shx` files. All non-geometry attributes are written to the `.dbf` file.
+* `StorageType = "gdalwrite.vect"` tells the GeoDMS to write rather than read. Using `gdal.vect` here would cause an error because the `StorageReadOnly` property would need to be `True` for a read, which conflicts with having an expression.
 
-The ESRI Shapefile model consists of a set of physical files, of which the .shp, .shx and .dbf are essential. With the GeoDMS, the .shp (and .shx index file) is written separately from the .dbf file, as they use a different [StorageManager](https://github.com/ObjectVision/GeoDMS/wiki/StorageManager "wikilink").
+**Triggering the export**: double-click `CoropExport` in the GeoDMS GUI tree view, or right-click and choose "Update Subtree". The GeoDMS will compute all expressions, then write the result to the configured file.
 
-In the example, you see that the resulting .dbf file is configured for the CoropExport [unit](https://github.com/ObjectVision/GeoDMS/wiki/unit "wikilink"). All configured [subitems](https://github.com/ObjectVision/GeoDMS/wiki/Subitem "wikilink"), without the geometry, are stored in the .dbf file (in the example only label).
+If the source data (`Corop`) is in a different container, for example `SourceData/Corop`, adjust the references accordingly:
 
-Results written with the GeoDMS are often written to the [LocalDataDir](https://github.com/ObjectVision/GeoDMS/wiki/LocalDataDir "wikilink"), therefore the *[placeholder](https://github.com/ObjectVision/GeoDMS/wiki/Folders-and-Placeholders "wikilink"): LocalDataProjDir* is used in the [StorageName](https://github.com/ObjectVision/GeoDMS/wiki/StorageName "wikilink") for exporting the data.
+```
+unit<uint32> CoropExport := SourceData/Corop
+,   StorageName = "%LocalDataProjDir%/CBS_COROP_export.shp"
+,   StorageType = "gdalwrite.vect"
+{
+   attribute<rdc>    geometry  (poly) := SourceData/Corop/geometry;
+   attribute<string> label            := SourceData/Corop/statnaam;
+}
+```
 
-An index file (.shx) is also stored if the .shp is written.
+## other export formats
 
-When reading a shapefile, the `StorageType` property is set to `gdal.vect` in combination with the `StorageReadOnly` property set to TRUE. To prevent accidental overwriting of a source file, the user has to set the StorageType property to `gdalwrite.vect` when storing a file (in that case, the `StorageReadOnly` property is automatically (and invisibly) set to FALSE). 
+The same pattern applies to other GDAL write formats. Change the `StorageType` and file extension accordingly:
 
+| Format | StorageType | Extension |
+|---|---|---|
+| ESRI Shapefile | `gdalwrite.vect` | `.shp` |
+| GeoPackage | `gdalwrite.vect` | `.gpkg` |
+| CSV | `gdalwrite.vect` | `.csv` |
+| GeoTiff | `gdalwrite.grid` | `.tif` |
+
+For GeoTiff output, the domain unit must be a two-dimensional grid unit (same as when reading). The grid projection information is written automatically based on the domain unit's coordinate configuration.
+
+New formats are added with new GeoDMS releases. For example, the Apache Arrow format (`.arrow`, `.feather`) was added as an efficient alternative to CSV for large tabular datasets.
 
 ## try it yourself!
-Use the same example configuration of module 2A (it can be downloaded [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip)); you will need from the data subfolder (..\GeoDMS_Academy\data_sources\data) only the ESRI shape file : *NS_Stations_2019_RD* (points).
 
-Configure reading (already done in module 2A) and write the shape file in the configuration file: *exercise.dms* (in the cfg subfolder of your downloaded project) and use the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-GUI "wikilink") to export the data.
+Use the project from Module 2A (`GeoDMS_Academy/data_sources/cfg/exercise.dms`).
 
-*tip: use the %ProjDir% [placeholder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders "wikilink") in the StorageName [property](https://github.com/ObjectVision/GeoDMS/wiki/property "wikilink") to refer to the files in the data subfolder.*
+1. Configure reading the `NS_Stations_2019_RD` point shapefile (already done in Module 2A if you completed that exercise).
+2. Add an `Export` container to the configuration.
+3. Inside `Export`, configure writing the station data to a new shapefile in `%LocalDataProjDir%`. Include at least the geometry and the station name attribute.
+4. Trigger the export in the GeoDMS GUI by double-clicking the export unit. Verify the output file appears in your LocalData folder.
 
-First, try to figure it out yourself. The configuration with the results is also available in the downloaded project. Just open the *result.dms* file with the GeoDMS GUI in the cfg subfolder of your downloaded project. See the container Export.
+The reference solution is in `result.dms` in the same `cfg` subfolder. See the `Export` container.
 
-------------------------------------------------------------------------
+---
 
 Go to **previous** module: [[Module 2A, Loading different data sources]]
 
