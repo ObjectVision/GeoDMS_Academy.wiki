@@ -4,38 +4,100 @@
 
 ## introduction
 
-The GeoDMS calculates with data items. Items are structured to understand the semantics of those data items, and units are used to check the calculation logic. A unit in the GeoDMS defines the type, meaning and range of the data used in the model. In previous modules, we learned that for data items, we always need to configure a values unit and, if the data item is an attribute, also a domain unit. Values units and domain units are not two separated worlds of units; they only differ in the role they play. To make this clear, we will use an example of an attribute with the area of each province in the Netherlands.
+In the previous module, we learned that every data item has a **values unit** and, if it is an attribute, also a **domain unit**. These are not two separate worlds — they are the same concept playing two different roles. This module explains both roles in detail.
+
+We use a running example throughout: an attribute describing the surface area of each province in the Netherlands.
 
 ## values unit
 
-In its role as a values unit, it defines how to interpret the values of a data item. In this example, the value unit is square meters (or a similar unit like hectare or km2). This values unit gives meaning to a value in the attribute. The area of a province is not x but x square meters. Each unit configured in a GeoDMS configuration can be used as a values unit. A values unit consists of two components:
+A values unit defines how to interpret the values of a data item. For our surface area attribute, the values unit is square metres (or a similar unit such as hectares or km²). Without the values unit, a number like `5100` is meaningless — with the values unit it becomes `5100 m²`.
 
-1.  required, the value type. This type indicates which type of data is described by the value's unit, for example, numeric, string, or boolean data. If the data is numeric, it also describes if the data is a (un)signed integer, floating point or two-dimensional (coordinates) and the size (in bits) needed to store the data. See [value types](https://github.com/ObjectVision/GeoDMS/wiki/value-type) for an overview of all available types.
-2.  optional, the metric. To understand the metric concept, think about your high school's physics lessons. Like with data, you can also calculate with units. Starting with a set of base units, other units can be derived and used as valid units for derived calculations. The square meter unit in our example is based on the multiplication of two times the base unit meter. The metric plays an important role in understanding data items and in checking modelling logic.
+A values unit has two components:
 
-With the value's unit, you implicitly or explicitly define the set of allowed values, the so-called range. The value type table lists each value type's default minimum and maximum values. By configuring the range, you can explicitly limit the default range of the value type. In our example, the range of the square meters could be configured to zero and higher (as values indicating square meters could not be negative).
+**1. Value type (required)**
 
-This could be used to check for model inconsistencies.
+The value type describes the kind of data: is it an integer, a floating-point number, a string, a boolean, or a coordinate pair? For numeric types, it also specifies whether the number is signed or unsigned, and how many bits are used to store each value.
 
-*Reading tip: for more information and examples, see [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values-unit) and metric*
+Examples of numeric value types: `uint8`, `uint32`, `int32`, `float32`, `float64`. See [value types](https://geodms.nl/docs/value-type.html) for the full list.
+
+**2. Metric (optional)**
+
+The metric captures the physical unit of a value — think of units from physics class: metres, seconds, euros. Starting from a set of base units, derived units are built by combining them:
+
+```
+// Define base units:
+unit<float32> meter   := baseunit('m', float32);
+unit<float32> second  := baseunit('s', float32);
+
+// Derive units from base units:
+unit<float32> m2      := meter * meter;
+unit<float32> km      := 1000.0 * meter;
+unit<float32> km_per_h := km / second * 3600.0;
+```
+
+With these definitions, the surface area attribute would be:
+
+```
+attribute<m2> surface (province);
+```
+
+And calculating population density becomes unit-safe:
+
+```
+unit<float32> inh_per_m2 := nr_inhabitants / m2;
+
+attribute<inh_per_m2> pop_density (province) := inhabitants / surface;
+```
+
+The GeoDMS uses the metric to check your calculation logic. If you accidentally divide inhabitants by `meter` instead of `m2`, the GeoDMS can detect that the resulting unit does not match the declared values unit and will give an error. This is one of the key advantages of the metric system.
+
+**Range**
+
+The values unit also implicitly or explicitly defines the **range** of allowed values. Each value type has a default minimum and maximum (see the [value type](https://geodms.nl/docs/value-type.html) table). You can explicitly narrow this range — for example, surface area cannot be negative:
+
+```
+unit<float32> m2 := baseunit('m2', float32);  // default range
+unit<float32> m2_positive := range(m2, 0.0, max_value(float32));  // non-negative
+```
+
+Configuring a range allows the GeoDMS to check for model inconsistencies at runtime.
+
+*Reading tip: for more information and examples, see [values unit](https://geodms.nl/docs/values-unit.html)*
 
 ## domain unit
 
-Some units also serve a role in determining the number of elements ([cardinality)](https://github.com/ObjectVision/GeoDMS/wiki/Cardinality) of the data item. This role is called the domain unit. In our example, the domain unit is the Province. Each attribute with this domain unit describes an aspect of a province in the Netherlands. It is thus a set of 12 elements in a defined order. The domain unit configures the entity/table to which the attribute belongs. It defines the number of elements and the order or position within an attribute. This definition results in a selection of value types that can be used for units to serve in a role as domain units. See the column CanBeDomainUnit in the table value type. The number of elements of the domain unit is usually explicitly configured with the NrofRows property in the Range function or derived from a data source.
+A domain unit defines the **set of entities** to which an attribute belongs: how many there are and in what order. For our example, the domain unit is `province` — a set of 12 elements, one per Dutch province.
 
-*Reading tip: for more information and examples, see [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain-unit)*
+The domain unit determines the number of rows in the attribute. This is usually configured explicitly using the `nrofrows` property, or derived from a data source:
+
+```
+// Explicitly configured:
+unit<uint32> province : nrofrows = 12;
+
+// Derived from a data source (covered in Module 2):
+unit<uint32> province : StorageName = "%ProjDir%/data/provinces.shp"
+                      , StorageType = "gdal.vect"
+                      , StorageReadOnly = "True";
+```
+
+Not every value type can serve as a domain unit — only types that can index elements (typically unsigned integers and some spatial types). See the column *CanBeDomainUnit* in the [value type](https://geodms.nl/docs/value-type.html) table.
+
+*Reading tip: for more information and examples, see [domain unit](https://geodms.nl/docs/domain-unit.html)*
 
 ## try it yourself!
 
-In this exercise, you will learn how to configure and use units.
--   Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
--   Open the file *exercise.dms* (in the GeoDMS_Academy\basics_understanding_units\cfg subfolder of your downloaded project) with a text editor. A source file with OSM highways for Amsterdam is configured in this configuration.
--   Configure the units needed to calculate the travel time along each highway segment. Use 100 km/hr as the travel speed. Tip: Calculate the road length using the [Arc length](https://github.com/ObjectVision/GeoDMS/wiki/Arc_length) function.
--   In the data subfolder, you also find a shape file with provinces. Configure a province domain unit based on this province shape file. Hint: see [ESRI Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile).
+In this exercise, you will configure units and use them in expressions.
 
-First, try to figure it out yourself. The configuration with the results is also available in the downloaded project; open the *result.dms* file with the GeoDMS GUI in the cfg subfolder of your downloaded project. The result configuration shows an example of a working implementation.
+* Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip it to a project folder such as *C:/prj/GeoDMSAcademy*.
+* Open *exercise.dms* (in the `GeoDMS_Academy/basics_understanding_units/cfg` subfolder) in a text editor. The configuration already includes an OSM highway dataset for Amsterdam.
+* Configure the units and attributes needed to calculate the **travel time** along each highway segment, assuming a travel speed of 100 km/h. Tip: calculate the road length using the [arc_length](https://geodms.nl/docs/arc_length.html) function.
 
-------------------------------------------------------------------------
+> Note: the province shapefile in the `data` subfolder can also be used to configure a domain unit based on a data source — but reading shapefiles is covered in [Module 2](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2,-Loading-and-storing-data-sources). If you want to try this now, take a look at [ESRI Shapefile](https://geodms.nl/docs/esri-shapefile.html) for a hint; otherwise skip this part and come back after completing Module 2.
+
+Try to solve the travel time exercise yourself first. The reference solution is in *result.dms* in the same `cfg` subfolder.
+
+---
+
 
 Go to **previous** module: [[Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces]]
 
