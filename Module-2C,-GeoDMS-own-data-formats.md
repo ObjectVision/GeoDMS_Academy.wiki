@@ -50,7 +50,7 @@ Trigger the write by double-clicking the unit in the GeoDMS GUI, or via Tools > 
 
 ### reading MMD
 
-Reading MMD has a unique feature: **you can leave the unit body empty**, and the GeoDMS will auto-declare all attributes stored in the file based on the metadata inside the `.mmd` file:
+Reading MMD has a unique feature: **you can leave the unit body empty**, and the GeoDMS will auto-declare all attributes stored in the file based on the metadata inside the `.mmd` file. Including its value types! 
 
 ```
 unit<uint32> read_mmd
@@ -63,12 +63,13 @@ unit<uint32> read_mmd
 
 All attributes written to the file become available as subitems of `read_mmd` automatically. This is especially useful for large files with many attributes, where writing out all declarations by hand would be tedious and fragile.
 
-You can also declare attributes explicitly if you only need a subset:
+You can also declare attributes explicitly if you only need a subset, but then use the `SyncMode` property:
 
 ```
 unit<uint32> read_mmd
 :   StorageName     = "%LocalDataProjDir%/result.mmd"
 ,   StorageReadOnly = "True"
+,   SyncMode        = "None"
 {
    attribute<string> OrgName;
    attribute<s>      Traveltime;
