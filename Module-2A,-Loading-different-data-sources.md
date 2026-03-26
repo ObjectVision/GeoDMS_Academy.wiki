@@ -1,163 +1,162 @@
-*learning objective: How to configure reading data from data sources in a [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) project*
+![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/academy.png) ![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/database-file.png)
 
-## source data
+*learning objective: configuring data sources to read non-spatial, vector and grid data in a GeoDMS project*
 
-Configuring [data sources](https://github.com/ObjectVision/GeoDMS/wiki/Data-source) in a SourceData section of your configuration is a good convention. This results in a natural division between the original data and the calculated data/results.
+## introduction
 
-For many data formats, we use [GDAL](https://gdal.org/) for reading; GDAL supports many formats; in this academy, we will only describe the most used formats.
+In this module you will learn how to read the most common data formats into a GeoDMS configuration. All reading uses the same three-property pattern introduced in Module 2: `StorageName`, `StorageType` and `StorageReadOnly`. What changes between formats is the `StorageType` value and sometimes how the resulting attributes are declared.
 
-## different data types
+## the SourceData convention
 
-A relevant distinction in the data used can be made between:
-
--   spatial data (data describing coordinates on the world or attributes directly related to these coordinates)
--   non-spatial data
-
-We will start by describing how to load/read the non-spatial data.
-
-## non-spatial data
-
-Probably the most used non-spatial [data source](https://github.com/ObjectVision/GeoDMS/wiki/Data-source) in GeoDMS projects is the .csv file.
-
-The [GDAL](https://gdal.org/) [StorageManager](https://github.com/ObjectVision/GeoDMS/wiki/StorageManager "wikilink") (a software component used to read/write data from a source) is used for many formats, including .csv files.
-
-Assume we have a .[csv](https://github.com/ObjectVision/GeoDMS/wiki/Csv) file with three attributes: *municipalityname*, *municipalitycode* and *nrinhabitants*.
-
-Configuring such a file looks as follows: 
+A widely used convention in GeoDMS projects is to place all data-reading configuration inside a dedicated `SourceData` container:
 
 ```
-unit<uint32> municipality 
-:   StorageName     = "%ProjDir%/Data/municipality.csv"  
-,   StorageType     = "gdal.vect"
-,   StorageReadOnly = "True"
-{  
-    attribute<nr_inh> nr_inhabitants := nrinhabitants[nr_inh];
+container SourceData
+{
+   unit<uint32> municipality : StorageName = "%ProjDir%/Data/municipality.csv"
+                             , StorageType = "gdal.vect"
+                             , StorageReadOnly = "True"
+   { ... }
+
+   unit<uint32> provinces    : StorageName = "%ProjDir%/Data/provinces.shp"
+                             , StorageType = "gdal.vect"
+                             , StorageReadOnly = "True"
+   { ... }
 }
 ```
 
--   The [StorageName](https://github.com/ObjectVision/GeoDMS/wiki/StorageName "wikilink") property refers to the file read.
--   The [StorageType](https://github.com/ObjectVision/GeoDMS/wiki/StorageType "wikilink") property informs the GeoDMS we will use the gdal.vect (part of [GDAL](https://gdal.org)) StorageManager.
--   With the [StorageReadOnly](https://github.com/ObjectVision/GeoDMS/wiki/StorageReadOnly "wikilink") property is configured that the data is meant to be read-only, so only as a source to read data from.
+Keeping source data separate from calculated results makes configurations easier to read and maintain. It also makes it immediately clear which items are inputs and which are derived.
 
-By default all *[attributes](https://github.com/ObjectVision/GeoDMS/wiki/attribute "wikilink")* are read from the .csv file with the default [Value Type](https://github.com/ObjectVision/GeoDMS/wiki/Value-Type "wikilink"): [string](https://github.com/ObjectVision/GeoDMS/wiki/string "wikilink") as [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values-unit "wikilink"). For *municipalityname* and *municipalitycode*, this is fine.
+The placeholder `%ProjDir%` refers to the project directory configured in Module 0. See [Folders and Placeholders](https://geodms.nl/docs/folders-and-placeholders.html) for the full list of available placeholders.
 
-For *nrinhabitants* a numeric [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values_unit "wikilink") with [metric](https://github.com/ObjectVision/GeoDMS/wiki/metric "wikilink") is preferred, so we configure explicitly nr_inhabitants with as values unit nr_inh.
+## non-spatial data: CSV
 
-Other non-spatial data is read from other table formats like [.dbf](https://github.com/ObjectVision/GeoDMS/wiki/dbf "wikilink") or .[xml](https://github.com/ObjectVision/GeoDMS/wiki/xml "wikilink") or other ASCII formats like .asc or .txt.
+CSV files are the most common non-spatial source in GeoDMS projects. They are read using the `gdal.vect` StorageManager.
 
-## spatial data
-
-Spatial data is also read from files/databases. For spatial data, an important distinction is made between:
-
--   [Vector data](https://github.com/ObjectVision/GeoDMS/wiki/Vector-data "wikilink")
--   [Grid Data](https://github.com/ObjectVision/GeoDMS/wiki/Grid-Data "wikilink")
-
-### vector data
-
-The essence of vector data is that world coordinates are configured in an attribute of a vector domain unit, for which other attributes are usually configured or related.
-
-In the GeoDMS, we call the attributes with the coordinates the [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature-attribute "wikilink").
-
-Vector data is often read from [ESRI Shapefiles](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile "wikilink"). The following example shows how a point vector data is configured:
+Suppose you have a file `municipality.csv` with columns `municipalityname`, `municipalitycode` and `nrinhabitants`. The configuration looks like this:
 
 ```
-unit<uint32> PC4 
-:  StorageName     = "%ProjDir%/Data/pc4.shp" 
+unit<uint32> municipality
+:   StorageName     = "%ProjDir%/Data/municipality.csv"
+,   StorageType     = "gdal.vect"
+,   StorageReadOnly = "True"
+{
+   attribute<string>  municipalityname;
+   attribute<string>  municipalitycode;
+   attribute<nr_inh>  nr_inhabitants   := nrinhabitants[nr_inh];
+}
+```
+
+A few things to note:
+
+* By default, all columns in the CSV file are read as `string`. For `municipalityname` and `municipalitycode` that is fine.
+* For `nrinhabitants` we want a numeric values unit with a metric. We configure `nr_inhabitants` explicitly and convert using `[nr_inh]` (the unit conversion shorthand introduced in Module 1b). The source column name `nrinhabitants` is used in the expression; the resulting attribute is given the cleaner name `nr_inhabitants`.
+* If you do not declare an attribute explicitly, the GeoDMS still reads all columns from the file as `string` attributes, accessible under their column names. Explicit declarations let you rename, reinterpret, or convert specific columns.
+
+Other non-spatial formats (`.dbf`, `.xml`, `.txt`) are read in the same way with `gdal.vect`. For databases such as PostGIS, different StorageManagers apply; see the links at the end of this page.
+
+## spatial data: vector
+
+Spatial data comes in two fundamental types: **vector** and **grid**. Vector data stores explicit coordinates in a feature attribute; grid data uses a two-dimensional domain where each cell has an implicit position.
+
+### shapefiles and other vector formats
+
+Vector data is often read from [ESRI Shapefiles](https://geodms.nl/docs/esri-shapefile.html). The configuration is identical to CSV, with the addition of a `geometry` attribute for the coordinates:
+
+```
+unit<uint32> PC4
+:  StorageName     = "%ProjDir%/Data/pc4.shp"
 ,  StorageType     = "gdal.vect"
-,  StorageReadOnly = "True"  
+,  StorageReadOnly = "True"
 {
    attribute<rdc> geometry;
 }
 ```
 
-The StorageName, StorageType, and StorageReadOnly properties are configured similarly to the example with .csv data.
+The `geometry` attribute is the **feature attribute**: it holds the spatial coordinates and tells the GeoDMS GUI that this domain unit can be shown in a map. We strongly recommend always naming this attribute `geometry`. If you use a different name, you must additionally configure `DialogType = "Map"` and `DialogData = "your_attribute_name"` to make maps work correctly.
 
-The [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature-attribute "wikilink") in this example is the configured attribute geometry. We advise naming this attribute geometry. The GeoDMS is then informed that this attribute can be used to map the data.
+The values unit of the feature attribute must be a two-dimensional coordinate type. In this example `rdc` is the Dutch national coordinate system (RD New, [EPSG:28992](https://epsg.io/28992)). See [How to configure a coordinate system](https://geodms.nl/docs/how-to-configure-a-coordinate-system.html) for how to define coordinate system units.
 
-It is also possible to use another name, but then the DialogData property must be configured to 'map' and the DialogType to the name you have chosen.
+**Geometry types**
 
-As a feature attribute contains coordinates (X and Y), the value type of the values unit need to be two-dimensional (PointGroup). In this example, the values unit is rdc, the default coordinate system of the Netherlands (RD New, EPSG:28992).
-
-See [How to configure a coordinate system](https://github.com/ObjectVision/GeoDMS/wiki/How-to-configure-a-coordinate-system "wikilink") for more information on [coordinate system](https://github.com/ObjectVision/GeoDMS/wiki/coordinate-system "wikilink") units.
-
-In this example, the geometry contains points, one rdc coordinate for each entry in the domain unit. If your shapefiles contains [arc](https://github.com/ObjectVision/GeoDMS/wiki/arc "wikilink") or
-[polygon](https://github.com/ObjectVision/GeoDMS/wiki/polygon "wikilink") data, which means it contains sequences of coordinates.
-
-In the GeoDMS, the configuration is similar, with as only exception of how the feature attribute is configured:
-
-for arc data:
+The geometry composition type depends on the shape type in your file:
 
 ```
-attribute<rdc> geometry (arc);
+attribute<rdc> geometry;        // points (default, no composition keyword needed)
+attribute<rdc> geometry (arc);  // lines / polylines
+attribute<rdc> geometry (poly); // polygons
 ```
 
-and for polygon data:
+All other attributes in a shapefile (the `.dbf` columns) are also read automatically as `string`. Declare them explicitly if you want to rename or convert them:
 
 ```
-attribute<rdc> geometry (poly);
+unit<uint32> CBS_COROP
+:  StorageName     = "%ProjDir%/Data/CBS_COROP_2012.shp"
+,  StorageType     = "gdal.vect"
+,  StorageReadOnly = "True"
+{
+   attribute<rdc>    geometry  (poly);
+   attribute<string> statnaam;
+   attribute<uint32> aant_inw  := aant_inwoners[uint32];
+}
 ```
 
-Between the () brackets, the [composition](https://github.com/ObjectVision/GeoDMS/wiki/composition "wikilink") type needs to be configured.
+For other vector formats (GeoPackage, FileGeoDatabase, PostGIS), the StorageType changes but the pattern is the same. See:
 
-To configure other data types, follow the links below:
-- [[Geopackage|https://github.com/ObjectVision/GeoDMS/wiki/Geopackage]]
-- [[FileGeoDatabase|https://github.com/ObjectVision/GeoDMS/wiki/FileGeoDatabase]]
-- [[PostGis|https://github.com/ObjectVision/GeoDMS/wiki/PostGis]]
-- [[XML/GML|https://github.com/ObjectVision/GeoDMS/wiki/Xml]]
-- [[FSS|https://github.com/ObjectVision/GeoDMS/wiki/FSS]]
+* [GeoPackage](https://geodms.nl/docs/geopackage.html)
+* [FileGeoDatabase](https://geodms.nl/docs/filegeodatabase.html)
+* [PostGIS](https://geodms.nl/docs/postgis.html)
 
-### grid data
+## spatial data: grid
 
-In vector data, the feature attribute contains coordinates; in grid data, the domain unit is always two-dimensional. This means each element of an attribute of a [grid domain](https://github.com/ObjectVision/GeoDMS/wiki/Grid-Domain "wikilink") describes a cell with a row and a column number.
+In grid data, the domain unit is two-dimensional: each element represents a cell identified by its row and column position. There is no explicit geometry attribute; the spatial location of each cell is derived from the projection information stored in the file or a sidecar file.
 
-These row and column numbers of a cell are based on the value type, in this case [ipoint](https://github.com/ObjectVision/GeoDMS/wiki/ipoint "wikilink"), usually starting with 0 and in increasing order, and are called the local coordinates.
-
-To use grid data in a GIS, we need to refer these local coordinates to locations on the Earth. [Projection](https://github.com/ObjectVision/GeoDMS/wiki/projection "wikilink") information is used for this purpose.
-
-Most grid data in GeoDMS projects is read from [(Geo)Tiff](https://github.com/ObjectVision/GeoDMS/wiki/GeoTiff "wikilink") files. See the following examples:
+Most grid data in GeoDMS projects is read from [GeoTiff](https://geodms.nl/docs/geotiff.html) files:
 
 ```
-unit<ipoint> bodemgebruik2015  
-: StorageName     = "%ProjDir%/Data/bbg2015_100m_10k.tif"
-, StorageType     = "gdal.grid"
-, StorageReadOnly = "true" 
-, DialogData      = "rdc_base"
-{  
+unit<ipoint> land_use_2015
+:   StorageName     = "%ProjDir%/Data/bbg2015_100m_10k.tif"
+,   StorageType     = "gdal.grid"
+,   StorageReadOnly = "True"
+,   DialogData      = "rdc_base"
+{
    attribute<uint8> GridData;
 }
 ```
 
-The bodemgebruik2015 domain unit in both examples is a two-dimensional (ipoint) domain. The number of cells is derived from the bbg2015_100m_10k.tif file.
+Some differences from vector data:
 
-The StorageName and StorageReadOnly properties are configured in a similar manner as with the .csv data. The StorageType property is configured to a different StorageManager: gdal.grid.
+* The domain unit value type is `ipoint` (a two-dimensional integer point), not `uint32`. The number of cells (rows and columns) is derived from the file itself.
+* `StorageType` is `gdal.grid` instead of `gdal.vect`.
+* `DialogData = "rdc_base"` tells the GeoDMS which coordinate system unit to use when interpreting the projection information. `rdc_base` is the standard RD New base unit. This line is required for the map view to work correctly.
+* The `GridData` attribute refers to the actual cell values in the tiff file. If no domain unit is specified for it, the parent unit (`land_use_2015`) is used as the domain unit automatically.
 
-The [projection](https://github.com/ObjectVision/GeoDMS/wiki/projection "wikilink") information, needed to know the location of the grid in the coordinate_system of your project, is for tiff read stored in the tiff file itself or in a separate .tfw file. The combination of the tiff with this projection information is also called a GeoTiff.
-
-The [DialogData](https://github.com/ObjectVision/GeoDMS/wiki/DialogData "wikilink") = "rdc_base" configuration line is necessary to inform the GeoDMS on [the coordinate system unit](https://github.com/ObjectVision/GeoDMS/wiki/How-to-configure-a-coordinate-system "wikilink"), in order to interpret the projection information.
-
-The GridData attribute refers to the actual data in the tiff file. The difference between both examples is the configuration of the domain unit of this attribute:
-
-1.  In the first example no domain unit is explicitly configured, the [parent item](https://github.com/ObjectVision/GeoDMS/wiki/parent-item "wikilink") bodemgebruik2015 is used as [domain unit](DomainUnit "wikilink"). The number of cells is based on the .tiff file and the
-    projection information is used to translate the local coordinates to the coordinate system of your project.
-2.  In the second example, a domain unit is configured. A grid domain can be configured explicitly in the GeoDMS syntax, see e.g. Grid Domain\>\> explicit configuration with GeoDMS functions. If attributes are configured for the same [domain](Domain_unit "wikilink"), it is easier to combine them in calculations.
+If you need to combine multiple grid attributes from different files on the same grid domain, you can define the grid domain explicitly and reuse it for each file. See [Grid Domain](https://geodms.nl/docs/grid-domain.html) for details.
 
 ## try it yourself!
-Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_. 
--   Open the file *exercise.dms* (in the GeoDMS_Academy\data_sources\cfg subfolder of your downloaded project) with a text editor. 
 
-In the data subfolder of this projDir (..\GeoDMS_Academy\data_sources\data) you will find:
+* Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) if you have not done so already, and unzip it to `C:/prj/GeoDMSAcademy`.
+* Open `exercise.dms` (in the `GeoDMS_Academy/data_sources/cfg` subfolder) in your text editor.
 
--   a .csv file : *gemeente.csv*
--   three shape files: *NS_Stations_2019_RD* (points), *OSM_Motorways_NL* (arcs), *CBS_COROP_2012* (polygons)
--   a GeoTiff: *bbg2015_100m_10k.tif*.
+In the `data` subfolder you will find:
 
-Configure all these files in the configuration file: *exercise.dms* (in the cfg subfolder of your downloaded project) and use the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS_GUI "wikilink") to make a table of the csv data and maps for the vector and grid data.
+* `gemeente.csv`: a CSV file with municipality attributes
+* `NS_Stations_2019_RD.shp`: point shapefile with train stations
+* `OSM_Motorways_NL.shp`: arc shapefile with motorway segments
+* `CBS_COROP_2012.shp`: polygon shapefile with COROP regions
+* `bbg2015_100m_10k.tif`: a GeoTiff with land-use classification data
 
-*tip: use the %ProjDir% [placeholder](https://github.com/ObjectVision/GeoDMS/wiki/Folders-and-Placeholders "wikilink") in the StorageName [property](property "wikilink") to refer to the files in the data subfolder.*
+Configure all five files in the `SourceData` container in `exercise.dms`. Then open the GeoDMS GUI and verify your work:
 
-First, try to figure it out yourself. The configuration with the results is also available in the downloaded project; open the *result.dms* file with the GeoDMS GUI in the cfg subfolder of your downloaded project and see container SourceData.
+* Make a table of the CSV data (double-click the domain unit or an attribute).
+* Make map views of the three shapefiles (double-click the geometry attribute).
+* Make a map view of the grid data (double-click `GridData`).
 
-------------------------------------------------------------------------
+Use `%ProjDir%` in all StorageName paths to keep them portable.
+
+The reference solution is in `result.dms` in the same `cfg` subfolder. See the `SourceData` container there.
+
+---
 
 Go to **previous** module: [[Module 2, Loading and storing data sources]]
 
