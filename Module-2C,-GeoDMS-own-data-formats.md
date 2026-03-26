@@ -160,4 +160,4 @@ The reference solution is in `result.dms` in the same `cfg` subfolder.
 
 Go to **previous** module: [[Module 2B, Storing different data sources]]
 
-Go to **next** module: [[Module 3, Basic analyses with vector data]]
+Go to **next** module: [[Module 3, Meta scripting ‐ templates and for_each]]
