@@ -101,14 +101,14 @@ In the second example, `const(100[nr_inh], province)` produces the value `100 nr
 The GeoDMS supports standard arithmetic operators and a conditional (`if-then-else`) expression using `?` and `:`:
 
 ```
-parameter<float32> area_km2         := surface_m2 / 1000000.0f;
+parameter<float32> area_km2         := surface_m2 / 1000000f;
 parameter<bool>    is_large_province := inhabitants > 1000000[nr_inh];
 parameter<nr_inh>  capped_pop        := inhabitants > 1000000[nr_inh] ? 1000000[nr_inh] : inhabitants;
 ```
 
 In the conditional expression, the condition before `?` is evaluated. If true, the result is the value after `?`; otherwise the value after `:`.
 
-Note the `f` suffix on numeric literals: `1000000.0f` means the value is of type `float32`. Without a suffix, the GeoDMS assumes `uint32` for values without a decimal separator and `float64` for values with one. It is good practice to always specify the value type explicitly. See the [value type](https://geodms.nl/docs/value-type.html) page for all available types and shorthand notations.
+Note the `f` suffix on numeric literals: `1000000f` means the value is of type `float32`. Without a suffix, the GeoDMS assumes `uint32` for values without a decimal separator and `float64` for values with one. It is good practice to always specify the value type explicitly. See the [value type](https://geodms.nl/docs/value-type.html) page for all available types and shorthand notations.
 
 *Reading tip: for an overview of all operators and functions, see [operators and functions](https://geodms.nl/docs/operators-and-functions.html)*
 
@@ -130,10 +130,9 @@ In this exercise, you will make calculations on attributes of the same domain.
 
 First try to figure it out yourself. The reference solution is available in *result.dms* in the same `cfg` subfolder.
 
-* If you are familiar with Python, see also [GeoDMS through Python: Module 1](https://github.com/ObjectVision/GeoDMS_Academy/wiki/GeoDMS-through-Python:-Module-1).
-
+* If you are familiar with Python, see also [[GeoDMS through Python: Module 1]].
 ---
 
-Go to **previous** module: [Module 0, Install GeoDMS GUI and setup a configuration](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0,-Install-GeoDMS-GUI-and-setup-a-configuration)
+Go to **previous** module: [[Module 0, Install GeoDMS GUI and setup a configuration]]
 
-Go to **next** module: [Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-1a,-Learning-the-basic-concepts-of-GeoDMS,-naming-items-and-namespaces)
+Go to **next** module: [[Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces]]
