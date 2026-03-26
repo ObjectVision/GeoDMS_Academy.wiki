@@ -1,38 +1,50 @@
-## Welcome to the GeoDMS Academy
+## welcome to the GeoDMS Academy
 
-[[images/academy.png]]
+Welcome to the wonderful world of the *Geo Data and Model Software ([GeoDMS](https://geodms.nl))*.
 
-## introduction
+The GeoDMS is an open source [GIS](https://en.wikipedia.org/wiki/Geographic_information_system) modelling framework for fast, transparent and reproducible calculations on large geographical datasets. It is continuously in development and used by, amongst others, the [Netherlands Environmental Assessment Agency (PBL)](http://www.pbl.nl), the [Joint Research Centre of the European Commission](https://ec.europa.eu/jrc/en/about/jrc-site/ispra), [Vrije Universiteit Amsterdam](http://www.vu.nl), Deltares and multiple Dutch municipalities.
 
-Welcome to the wonderful world of the *Geo Data and Model Software ([GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/home))*.
+## what is the GeoDMS good at?
 
-The GeoDMS is an open source [GIS](https://en.wikipedia.org/wiki/Geographic_information_system) modelling framework which can be used to make fast calculations in a controlled, transparent and reproducible way on large (geographical) datasets.
+The GeoDMS is especially suitable for:
 
-The software is continuously in development and is, amongst others, being used by the [The Netherlands Environmental Assessment Agency](http://www.pbl.nl), the [Joint Research Centre of the European Commission](https://ec.europa.eu/jrc/en/about/jrc-site/ispra), the
-[Vrije Universiteit Amsterdam](http://www.vu.nl), [Deltares](https://www.deltares.nl/over-ons), Province North Holland, and multiple Dutch municipalities.
+* modelling and analysing large geographical datasets, such as large grids, building registers, or road networks;
+* combining multiple calculation steps in a controlled, reproducible way;
+* parameterising calculation schemes to perform scenario analyses and compare results;
+* discrete allocation under capacity restrictions, [accessibility](https://github.com/ObjectVision/AccessibilityModelling/wiki/home) and network calculations;
+* being able to reproduce and understand what you calculated last week, and transfer your model logic to a colleague.
 
-## features
+The GeoDMS is less suitable for:
 
-The GeoDMS is especially suitable for applications with one or more of the following characteristics:
+* quickly making a simple thematic map (use QGIS or ArcGIS for that);
+* managing or versioning data (use a database or version management system for that).
 
--   modelling/analysing large geographical datasets, such as large grids, building registers, or road networks;
--   combining multiple calculation steps to reach a certain result;
--   parameterise calculation schemes to perform scenario analyses and compare their results;
--   discrete allocation under capacity restrictions, [accessibility](https://github.com/ObjectVision/AccessibilityModelling/wiki/home) and network
-    calculations/assignments;
--   being able to reproduce and understand what you calculated last week and transfer your model logic to your successor.
+## how does it work?
 
-The GeoDMS is less suitable to:
+Working with the GeoDMS involves two tools used side by side: the **[GeoDMS GUI](https://geodms.nl/docs/user-guide-geodms-gui.html)** and a **text editor**. In the GUI you navigate the tree of results, inspect data and maps, and trigger calculations. In the text editor you write and edit **configuration files** — plain text files (`.dms`) that describe your data sources, calculation rules and visualisation settings. Everything in the GeoDMS is scripted: there are no point-and-click analysis menus.
 
--   make a fast (simple) thematic map. Desktop GIS applications like QGIS or ArcGIS are more suitable for this purpose;
--   manage data; a [database](wikipedia:Database#Database_management_system "wikilink") (management system) or version management system is more useful for this.
+This Academy teaches you how to read, understand and write these configuration files, from first principles to advanced techniques.
 
-## GUI and scripts
+## outline of the Academy
 
-Working and modelling with GeoDMS consists of two components: the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/User-Guide-GeoDMS-GUI) graphical user interface (GUI) and a [text editor](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-File-Editor). With the GeoDMS GUI you open a GeoDMS [configuration file](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-file). In such a file, commands to read data, [expressions](https://github.com/ObjectVision/GeoDMS/wiki/Expression) to perform analyses, [visualisation styles](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation-Style) to show data and export outputs are specified.
+The Academy is structured so that you build up knowledge module by module. You can work through it front to back, or jump to a specific topic if you already have some experience.
 
-In desktop GIS applications (QGIS, ArcGIS), analysing and modelling can be done with menu functions. In the GeoDMS, all analysis steps need to be scripted. This academy focuses on how to read, understand and write these scripts, the key concepts of the GeoDMS and the grammar of the GeoDMS language. The [User Guide](https://github.com/ObjectVision/GeoDMS/wiki/User-Guide-GeoDMS-GUI) can be used as a guide and reference on how to work with the GeoDMS GUI.
+**Module 0** gets you set up: installing the software, opening your first configuration, and configuring your editor.
 
-## outline of this academy
+**Module 1** introduces the core concepts of the GeoDMS language through four sub-modules:
+* **1a** covers item naming and the namespace concept
+* **1b** explains the unit system (value types and metrics)
+* **1c** shows how to work across multiple domain units using relations, lookups and aggregations
+* **1d** covers classification and visualisation styles for thematic maps
 
-This GeoDMS Academy is structured to enable you to accumulate knowledge when you work through it front to back, or you can just dive into certain topics when you are already acquainted with the topic discussed in earlier modules.
+**Module 2** covers reading and writing data in various formats (shapefiles, CSV, rasters, and the native FSS format).
+
+**Module 3** introduces meta scripting: templates, indirect expressions and `for_each` to write reusable and scalable configurations.
+
+**Modules 4 and 5** cover spatial analyses on vector and grid data respectively.
+
+**Modules 6 and 7** go into network calculations (road and public transport) and discrete land-use allocation.
+
+The **Deepening** section contains supplementary material on specific topics such as building your own network dataset.
+
+---
