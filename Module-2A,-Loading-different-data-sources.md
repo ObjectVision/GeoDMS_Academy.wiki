@@ -13,15 +13,21 @@ A widely used convention in GeoDMS projects is to place all data-reading configu
 ```
 container SourceData
 {
-   unit<uint32> municipality : StorageName = "%ProjDir%/Data/municipality.csv"
-                             , StorageType = "gdal.vect"
-                             , StorageReadOnly = "True"
-   { ... }
+   unit<uint32> municipality 
+   : StorageName = "%ProjDir%/Data/municipality.csv"
+   , StorageType = "gdal.vect"
+   , StorageReadOnly = "True"
+   { 
+     ... 
+   }
 
-   unit<uint32> provinces    : StorageName = "%ProjDir%/Data/provinces.shp"
-                             , StorageType = "gdal.vect"
-                             , StorageReadOnly = "True"
-   { ... }
+   unit<uint32> provinces    
+   : StorageName = "%ProjDir%/Data/provinces.shp"
+   , StorageType = "gdal.vect"
+   , StorageReadOnly = "True"
+   { 
+     ... 
+   }
 }
 ```
 
