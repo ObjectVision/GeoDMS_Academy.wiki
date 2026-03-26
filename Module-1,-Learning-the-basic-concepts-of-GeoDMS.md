@@ -2,9 +2,19 @@
 
 *learning objective: learning key concepts of the GeoDMS and working with expressions on attributes of the same domain*
 
-## key concepts
+## introduction
 
-The GeoDMS structures all elements for modelling in a hierarchical tree. Every element in this tree is called a [tree item](https://geodms.nl/docs/tree-item.html). Each tree item has a [name](https://geodms.nl/docs/naming-conventions.html). Tree items can play different roles — we will cover these in later modules. Items that hold data on which calculations can be made are called [data items](https://geodms.nl/docs/data-item.html).
+In Module 0 you installed the GeoDMS and opened a configuration file. Now it is time to understand what is actually in such a file and how to write your own calculations.
+
+A GeoDMS configuration file describes your entire model in plain text: which data to read, how to calculate results from it, and how to visualise those results. Everything is written as **tree items** in a hierarchical structure. When you open a configuration file in the GUI, this hierarchy appears in the tree view on the left.
+
+This module introduces the three building blocks that appear in every GeoDMS configuration:
+
+* **data items**: the items that hold actual values (numbers, strings, coordinates)
+* **structuring items**: containers and units that organise data items into a logical tree
+* **expressions**: the calculation rules that derive new values from existing ones
+
+Modules 1a through 1d build on these concepts and go deeper into naming conventions, units, multi-domain calculations, and visualisation. You do not need to read them in order, but if this is your first time with the GeoDMS, working through them front to back is recommended.
 
 ## data items
 
