@@ -47,6 +47,6 @@ The regions for which the claims are specified may partially overlap, but for ea
 
 ----------------------------------------------------------------------------------------------------
 
-Go to **previous** module: [[7b: Land‐use allocation exercise]]
+Go to **previous** module: [[7b, Land‐use allocation exercise]]
 
 Go to **next** page: [[Appendix 7II, Description of the four scenarios]]
