@@ -6,7 +6,7 @@
 
 In the previous module, we learned about relations between domain units. A special and very common use of relations is **classification**: relating a numeric attribute to a small set of classes. The result — a classified thematic map — is one of the most common outputs of a GeoDMS model.
 
-*Classifying data in the GeoDMS means relating a numeric attribute to a class unit via a class breaks attribute. Each value in the original domain is assigned to a class based on where it falls between the class breaks.*
+> *Classifying data in the GeoDMS means relating a numeric attribute to a class unit via a class breaks attribute. Each value in the original domain is assigned to a class based on where it falls between the class breaks.*
 
 In this module, we first look at the default classification the GeoDMS GUI provides, then at how to configure a class unit explicitly for full control over classes and visualisation styles.
 
@@ -30,8 +30,7 @@ unit<uint8> province_size : nrofrows = 4
    attribute<uint32>  BrushColor   : [rgb(255,255,204), rgb(161,218,180),
                                       rgb(65,182,196),  rgb(34,94,168)]
                                    , DialogType = "BrushColor";
-   attribute<string>  LabelText    : ['< 500k', '500k - 1M', '1M - 2M', '> 2M']
-                                   , DialogType = "LabelText";
+   attribute<string>  Label        : ['< 500k', '500k - 1M', '1M - 2M', '> 2M'];
 }
 ```
 
