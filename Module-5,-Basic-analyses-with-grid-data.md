@@ -107,9 +107,7 @@ Local coordinates are useful for position-relative calculations: finding neighbo
 
 ### geographic coordinates
 
-`get_x` and `get_y` were the functions for retrieving the actual geographic (RD New) coordinates of each cell's centre point. These functions were temporarily **disabled from version 14.15.3** because of a bug where they returned local grid coordinates instead of geographic coordinates for certain configurations. They are being reimplemented.
-
-Until the reimplemented versions are available, the geographic centre of a cell can be derived from the grid domain's projection. Consult the GeoDMS documentation for the current recommended approach: [get\_x](https://geodms.nl/docs/get_x.html).
+`get_x` and `get_y` are the functions for retrieving the actual geographic (RD New) coordinates of each cell's centre point. 
 
 ---
 
