@@ -7,7 +7,8 @@
 As GeoDMS configurations grow in size and complexity, repeating the same model logic for multiple scenarios, datasets or time periods quickly becomes tedious and error-prone. Meta scripting addresses this by providing two powerful mechanisms:
 
 - **Templates**: define reusable model logic once and instantiate it multiple times with different inputs.
-- **for_each / for_each_ind**: generate a set of tree items dynamically, based on the contents of a data item.
+- **for_each**: generate a set of tree items dynamically, based on a list or the contents of a data item.
+- **indirect expression**
 
 Together, these concepts bring a level of abstraction to GeoDMS scripting comparable to functions and loops in a general-purpose programming language. They are essential for writing clean, maintainable models and for scenario analyses where the same calculations need to be applied across many variants.
 
