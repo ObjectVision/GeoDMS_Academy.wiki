@@ -89,7 +89,7 @@ The `DialogType` property tells the GeoDMS GUI how to use each attribute in a cl
 | `"SymbolColor"` | colour for point symbols |
 | `"LabelText"` | text shown in the legend |
 
-Visualisation styles differ for point, arc, polygon, and grid data. It is important to match the style type to the geometry type of the data you are visualising. See [visualisation styles](https://geodms.nl/docs/visualisation-style.html) for the full reference.
+Visualisation styles differ for point, arc, polygon, and grid data. It is important to match the style type to the geometry type of the data you are visualising. See [visualisation styles](https://geodms.nl/docs/visualisation-style.html) for the full reference. The property LabelText is unnecessary to configure if the attribute is already called `Label` and if you are in the place of domain definition.
 
 ## class units versus code units
 
