@@ -4,7 +4,7 @@
 
 ## Modelling the future of the Netherlands
 
-Now that you are familiar with the model, it is time to bring this knowledge into practice. You are provided with a fully functional copy of the Land Use Scanner that already contains a basic reference to four socio-economic scenarios (see [[Appendix II|Appendix 6II, Description of the four scenarios]] for a description). Scenario-specific land-use claims have been added to the model, and all available spatial datasets are included in the suitability maps. No weights have been added to these maps, however. The land-use claims and suitability maps are combined in the allocation module, and results are available from the Simulations container.
+Now that you are familiar with the model, it is time to bring this knowledge into practice. You are provided with a fully functional copy of the Land Use Scanner that already contains a basic reference to four socio-economic scenarios (see [[Appendix II|Appendix 7II, Description of the four scenarios]] for a description). Scenario-specific land-use claims have been added to the model, and all available spatial datasets are included in the suitability maps. No weights have been added to these maps, however. The land-use claims and suitability maps are combined in the allocation module, and results are available from the Simulations container.
 
 ------------------------------------------------------------------------
 
@@ -48,8 +48,8 @@ For example, maybe add a distance map to a buffered road network.
 
 ------------------------------------------------------------------------
 
-Go to **previous** module: [[6a: Getting started]]
+Go to **previous** module: [[7a: Getting started]]
 
-Go to **next** page: [[Appendix 6I, Land Use Scanner Background]]
+Go to **next** page: [[Appendix 7I, Land Use Scanner Background]]
 
 
