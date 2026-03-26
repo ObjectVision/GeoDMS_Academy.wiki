@@ -132,7 +132,7 @@ unit<ipoint> land_use_2015
 
 Some differences from vector data:
 
-* The domain unit value type is `ipoint` (a two-dimensional integer point), not `uint32`. The number of cells (rows and columns) is derived from the file itself.
+* The domain unit value type is, for example, `ipoint` (a two-dimensional integer point), not `uint32`. The number of cells (rows and columns) is derived from the file itself.
 * `StorageType` is `gdal.grid` instead of `gdal.vect`.
 * `DialogData = "rdc_base"` tells the GeoDMS which coordinate system unit to use when interpreting the projection information. `rdc_base` is the standard RD New base unit. This line is required for the map view to work correctly.
 * The `GridData` attribute refers to the actual cell values in the tiff file. If no domain unit is specified for it, the parent unit (`land_use_2015`) is used as the domain unit automatically.
