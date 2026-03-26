@@ -104,8 +104,7 @@ An example of a code unit for energy labels:
 ```
 unit<uint8> EnergyLabel : nrofrows = 7
 {
-   attribute<string>  LabelText   : ['A','B','C','D','E','F','G']
-                                  , DialogType = "LabelText";
+   attribute<string>  Label       : ['A','B','C','D','E','F','G'];
    attribute<uint32>  BrushColor  : [rgb(0,255,0),   rgb(35,215,0),
                                      rgb(70,175,0),  rgb(105,140,0),
                                      rgb(140,105,0), rgb(175,70,0),
