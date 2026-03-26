@@ -12,7 +12,7 @@
     -   [[2a: loading different data sources|Module 2A, Loading different data sources]]
     -   [[2b: storing different data sources|Module 2B, Storing different data sources]]
     -   [[2c: GeoDMS own data formats|Module 2C, GeoDMS own data formats]]
--   [[3: Meta scripting; templates and for_each]]
+-   [[3: Meta scripting; templates and for_each| Module 3: Meta scripting - templates and for_each]]
 -   [[3: Basic analyses with vector data (WORK IN PROGRESS)|Module 3, Basic analyses with vector data]]
 -   [[4: Basic analyses with grid data (WORK IN PROGRESS)|Module 4, Basic analyses with grid data]]
 -   [[5a: Working with networks over a road network|Module 5a, Working with networks over a road network]]
