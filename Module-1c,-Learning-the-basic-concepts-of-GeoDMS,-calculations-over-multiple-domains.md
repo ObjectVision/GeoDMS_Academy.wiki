@@ -103,7 +103,7 @@ attribute<nr_inh> total_inhabitants (province) :=
 
 The second argument to `sum` is the relation — it tells the GeoDMS which province each neighbourhood belongs to.
 
-![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/join.png)
+![ezgif com-animated-gif-maker](https://github.com/user-attachments/assets/ecb6573e-2e6c-404e-88ae-a941e54e1bda)
 
 *Reading tip: for an overview of all aggregation functions, see [aggregation functions](https://geodms.nl/docs/aggregation-functions.html)*
 
