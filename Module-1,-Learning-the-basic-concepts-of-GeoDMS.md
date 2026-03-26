@@ -4,7 +4,7 @@
 
 ## introduction
 
-In Module 0 you installed the GeoDMS and opened a configuration file. Now it is time to understand what is actually in such a file and how to write your own calculations.
+In [[Module 0|Module 0, Install GeoDMS GUI and setup a configuration]] you installed the GeoDMS and opened a configuration file. Now it is time to understand what is actually in such a file and how to write your own calculations.
 
 A GeoDMS configuration file describes your entire model in plain text: which data to read, how to calculate results from it, and how to visualise those results. Everything is written as **tree items** in a hierarchical structure. When you open a configuration file in the GUI, this hierarchy appears in the tree view on the left.
 
