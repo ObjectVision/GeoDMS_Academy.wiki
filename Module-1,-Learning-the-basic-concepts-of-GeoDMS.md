@@ -1,127 +1,139 @@
-[[images/academy.png]] [[images/basics.png]]
+![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/academy.png) ![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/basics.png)
 
 *learning objective: learning key concepts of the GeoDMS and working with expressions on attributes of the same domain*
 
 ## key concepts
 
-We start with key concepts fundamental to understanding the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki). The GeoDMS structures all elements for modelling in a hierarchical structure (a tree). Therefore, all items are called [tree items](https://github.com/ObjectVision/GeoDMS/wiki/Tree-item). Each tree item has a [name](https://github.com/ObjectVision/GeoDMS/wiki/Naming-conventions). Tree items can have different roles; we will discuss them in the modules. Items that refer to data with which calculations can be made are called [data items](https://github.com/ObjectVision/GeoDMS/wiki/Data-item).
+The GeoDMS structures all elements for modelling in a hierarchical tree. Every element in this tree is called a [tree item](https://geodms.nl/docs/tree-item.html). Each tree item has a [name](https://geodms.nl/docs/naming-conventions.html). Tree items can play different roles — we will cover these in later modules. Items that hold data on which calculations can be made are called [data items](https://geodms.nl/docs/data-item.html).
 
-### data item
+## data items
 
-Data items in the GeoDMS can be parameters or attributes. 
+Data items in the GeoDMS are either **attributes** or **parameters**.
 
-Each attribute has:
--   a [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain-unit), which defines the entity (the table). For example, we have a data set with provinces in the Netherlands. As the Netherlands has 12 provinces, the domain unit has 12 rows, one row for each province. For this domain unit, we have data about each province: for example, name, number of inhabitants, surface, and [geometry](https://github.com/ObjectVision/GeoDMS/wiki/geometry). In the GeoDMS, these are different [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute)s for the same domain unit: province.
+An **attribute** describes a property of a set of entities. Think of a table: the rows represent the entities, and each column is an attribute. Each attribute therefore has:
 
-So, if we see a data set as a table, the number of rows (and its fixed order) is the domain unit, and the columns represent an attribute of that domain unit.
+* a **[domain unit](https://geodms.nl/docs/domain-unit.html)**: the entity set (the table). For example, a dataset of the 12 Dutch provinces. This domain unit defines how many rows there are and their order. Each attribute of this domain unit describes a property of each province — its name, population, surface area, or geometry.
+* a **[values unit](https://geodms.nl/docs/values-unit.html)**: defines how to interpret the values of the attribute — the value type (e.g. integer, string, coordinates) and optionally a metric (e.g. metres, euros).
 
-Except for attributes, a data item can also be a [parameter](https://github.com/ObjectVision/GeoDMS/wiki/parameter). A parameter is a data item with a domain unit of just one row (one value). For a parameter, no domain unit has to be configured.
+A **parameter** is a data item with exactly one value — in effect a domain unit of one row. No domain unit needs to be configured for a parameter.
 
-Data items refer to data, which can be numbers, text, booleans or coordinates. To inform the GeoDMS about the kind of data, each data item also has:
-
--   a [values unit](https://github.com/ObjectVision/GeoDMS/wiki/values-unit), which defines the [value type](https://github.com/ObjectVision/GeoDMS/wiki/value-type) and the [metric](https://github.com/ObjectVision/GeoDMS/wiki/metric). The value type defines the type of values (string, integer, boolean), the metric, and the semantics of the values (meter, second, euro).
-
-examples:
+The following example shows four attributes for a province domain unit. Note that `nr_inh` and `m2` are user-defined values units (covered in detail in [Module 1b](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-1b,-Learning-the-basic-concepts-of-GeoDMS,-understanding-units)):
 
 ```
-attribute<string> name           (province);
-attribute<nr_inh> inhabitants    (province);
-attribute<m2>     surface        (province);
-attribute<rdc>    geometry (poly, province); //poly indicates coordinates need to be interpreted as a polygon.
+attribute<string>  name         (province);
+attribute<nr_inh>  inhabitants  (province);
+attribute<m2>      surface      (province);
+attribute<rdc>     geometry     (poly, province);
 ```
 
-### structuring items
+The keyword `poly` in the last line tells the GeoDMS that the coordinates in `geometry` should be interpreted as polygon boundaries.
 
-GeoDMS configurations tend to have many data items. To structure a configuration, we use structuring tree items.
+## structuring items
 
-[Attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute)s with the same domain unit are often grouped together using
-[containers](https://github.com/ObjectVision/GeoDMS/wiki/container) or [units](https://github.com/ObjectVision/GeoDMS/wiki/unit). They can be compared to folders on your disk to group files together in a hierarchical structure.
+GeoDMS configurations quickly grow to include many data items. To keep them organised, the GeoDMS uses [containers](https://geodms.nl/docs/container.html) and [units](https://geodms.nl/docs/unit.html) as structuring items — comparable to folders on disk.
 
-When you open the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-GUI), you'll see in the tree view at the left, where all items are structured hierarchically, comparable to folders and files in the Windows Explorer.
+When you open the [GeoDMS GUI](https://geodms.nl/docs/user-guide-geodms-gui.html), the tree view on the left shows all items in this hierarchical structure, much like Windows Explorer.
 
-examples:
+Attributes that belong to the same domain unit are typically grouped together. There are two common patterns:
 
 ```
-unit<uint32> province: nrofrows = 12 
-container region
+// Pattern 1: using a container as parent
+unit<uint32> province : nrofrows = 12
+
+container region
 {
-   attribute<string> name             (province);
-   attribute<nr_inh> inhabitants      (province);
-   attribute<m2>     surface          (province);
-   attribute<rdc>    geometry   (poly, province);
-}
-```
-```
-unit<uint32> province: nrofrows = 12 
-{
-   attribute<string> name;
-   attribute<nr_inh> inhabitants;
-   attribute<m2>     surface;
-   attribute<rdc>    geometry (poly);
+   attribute<string>  name         (province);
+   attribute<nr_inh>  inhabitants  (province);
+   attribute<m2>      surface      (province);
+   attribute<rdc>     geometry     (poly, province);
 }
 ```
 
-The first example uses a generic structuring element, the container. In the second example, the unit is the domain unit for the attribute but also has a similar structuring function. As the unit is the [parent item](https://github.com/ObjectVision/GeoDMS/wiki/parent-item) and the domain unit of all the configured attributes, the GeoDMS derives the domain unit for these attributes from the parent item and does not have to be configured.
-
-Some basic syntax rules:
-
--   Attributes are configured with values units between \<\> characters in front of the [name](https://github.com/ObjectVision/GeoDMS/wiki/Tree-item-name) and domain units between $()$ characters after the name.
--   [Subitems](https://github.com/ObjectVision/GeoDMS/wiki/Subitem) are configured between { } characters.
--   Tree items end with a $;$ character unless they are used as parent items.
-
-*Reading tip: for more information, see the section: [configuration basics](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-Basics)*
-
-### expression
-
-Data items refer to actual data. This data can be read from a [data source](https://github.com/ObjectVision/GeoDMS/wiki/data-source) or calculated with an [expression](https://github.com/ObjectVision/GeoDMS/wiki/expression). To configure an expression for an attribute, use the following syntax:
-
 ```
-attribute<ValuesUnit> name (DomainUnit) := expression;
+// Pattern 2: using the unit itself as parent
+unit<uint32> province : nrofrows = 12
+{
+   attribute<string>  name;
+   attribute<nr_inh>  inhabitants;
+   attribute<m2>      surface;
+   attribute<rdc>     geometry     (poly);
+}
 ```
 
-We already learned that attributes have a values unit, a name, and a domain unit. After the colon `:`, a tree item can be configured with more [properties](https://github.com/ObjectVision/GeoDMS/wiki/property).
+In pattern 2, the `province` unit is the [parent item](https://geodms.nl/docs/parent-item.html) of the attributes. Because it is also the domain unit, the GeoDMS derives the domain unit for each attribute from the parent and it does not need to be specified again.
 
-The calculation rule or expression is an often configured [property](https://github.com/ObjectVision/GeoDMS/wiki/property). The `=` sign after the colon indicates an expression is configured; see the following examples:
+**Some basic syntax rules:**
+
+* Values units are written between `<>` in front of the item name.
+* Domain units are written between `()` after the item name.
+* Subitems are configured between `{}`.
+* Tree items end with `;` unless they act as a parent item (i.e. they have subitems).
+
+*Reading tip: for more information, see [configuration basics](https://geodms.nl/docs/configuration-basics.html)*
+
+## expressions
+
+Data items refer to actual data. This data can be read from a [data source](https://geodms.nl/docs/data-source.html) or calculated with an [expression](https://geodms.nl/docs/expression.html). An expression is configured after `:=`:
 
 ```
-attribute<nr_inh> inhabitants       (province) := sourcedata/provinces/inhabitants[nr_inh];
-attribute<nr_inh> inhabitants_const (province) := const(100[nr_inh], province);
-
-parameter<float32> some_calculation := 2f * 9f^2f + 3f * sqrt(4f);
-parameter<float32> some_condition   := A == 1f ? B : C;
+attribute<ValuesUnit> name (DomainUnit) := expression;
 ```
 
-The expression for the *inhabitants* example refers to another item (sourcedata/provinces/inhabitants), for instance, where data is read from a source file. The `[nr_inh]` part of the expression is a short notation of the [value](https://github.com/ObjectVision/GeoDMS/wiki/value) function, used to convert the source attribute to the requested value's unit: *nr_inh*.
+The `:=` notation indicates that an expression (a calculation rule) follows. A few examples:
 
-The expression for the *inhabitants_const* example results in a value of `100` for each value of the attribute `inhabitants_const` in the domain unit `province`.
+```
+// Reading data from a source, with unit conversion:
+attribute<nr_inh> inhabitants (province) := sourcedata/provinces/inhabitants[nr_inh];
 
-The expression for the first parameter *some_calculation* shows some basic [operators](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions) and [arithmetic functions](https://github.com/ObjectVision/GeoDMS/wiki/arithmetic-functions). The `f` character after each number is shorthand for [value type](https://github.com/ObjectVision/GeoDMS/wiki/value-type) [float32](https://github.com/ObjectVision/GeoDMS/wiki/float32 "wikilink"). See the [value type](https://github.com/ObjectVision/GeoDMS/wiki/value-type) table for all shorthand notations.
+// A constant value for each element in the domain:
+attribute<nr_inh> inhabitants_const (province) := const(100[nr_inh], province);
 
-It is necessary to configure the value type of each numeric value; otherwise, the default value type uint32 is assumed for values without a decimal separator and float64 with a decimal separator. In the expression of the second parameter *some_condition,* a condition is used in an `if` operator, with the advised syntax `?` and `:`. Before the `?`, a condition is configured to determine whether the outcome is true or false. The `?` says then this, and the `:` says and else this.
+// A parameter: a single calculated value:
+parameter<float32> population_density_max := max(inhabitants / surface);
+```
 
-*Reading tip: for an overview of all operators and functions, see the section [operators and functions](https://github.com/ObjectVision/GeoDMS/wiki/operators-and-functions)*
+In the first example, `[nr_inh]` is a shorthand for the [value](https://geodms.nl/docs/value.html) function — it converts the source attribute to the values unit `nr_inh`. This kind of unit conversion is explained in detail in Module 1b.
+
+In the second example, `const(100[nr_inh], province)` produces the value `100 nr_inh` for every province.
+
+**Arithmetic and conditions**
+
+The GeoDMS supports standard arithmetic operators and a conditional (`if-then-else`) expression using `?` and `:`:
+
+```
+parameter<float32> area_km2         := surface_m2 / 1000000.0f;
+parameter<bool>    is_large_province := inhabitants > 1000000[nr_inh];
+parameter<nr_inh>  capped_pop        := inhabitants > 1000000[nr_inh] ? 1000000[nr_inh] : inhabitants;
+```
+
+In the conditional expression, the condition before `?` is evaluated. If true, the result is the value after `?`; otherwise the value after `:`.
+
+Note the `f` suffix on numeric literals: `1000000.0f` means the value is of type `float32`. Without a suffix, the GeoDMS assumes `uint32` for values without a decimal separator and `float64` for values with one. It is good practice to always specify the value type explicitly. See the [value type](https://geodms.nl/docs/value-type.html) page for all available types and shorthand notations.
+
+*Reading tip: for an overview of all operators and functions, see [operators and functions](https://geodms.nl/docs/operators-and-functions.html)*
 
 ## try it yourself!
 
-In this exercise, you will learn to make calculations with the GeoDMS on attributes of the same domain:
--   Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
--   Open the file *exercise.dms* (in the GeoDMS_Academy\basics_single_domain\cfg subfolder of your downloaded project) with a text editor.
--   Note that at this point you don't have to understand every aspect of the .dms file, for instance, reading of SourceData will be explained in [[Module 2, Loading and storing data sources]].
+In this exercise, you will make calculations on attributes of the same domain.
 
--   Try to create the following attributes in the Results container:
-    -   the number of capitals per province (always the value 1 for each province);
-    -   a province code, the first two characters of each province name, in uppercases (tip: look at the [String functions](https://github.com/ObjectVision/GeoDMS/wiki/String-functions));
-    -   a true or false value indicating if a province has more than 1 million inhabitants;
-    -   to find out which province has the largest population density (tip: use the [Geometric function](https://github.com/ObjectVision/GeoDMS/wiki/Geometric-functions): [area](https://github.com/ObjectVision/GeoDMS/wiki/area)).
--   Start the GeoDMS GUI, open your configuration and make a table of all the new attributes.
+* Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip it to a project folder such as *C:/prj/GeoDMSAcademy*.
+* Open *exercise.dms* (in the `GeoDMS_Academy/basics_single_domain/cfg` subfolder) in a text editor.
+* Note that you do not need to understand how the source data is read yet — this is covered in [Module 2](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2,-Loading-and-storing-data-sources).
+* In the `Results` container, add the following attributes:
 
-First, try to figure it out yourself. The configuration with the results is also available in the downloaded project; just open the *result.dms*
-file with the GeoDMS GUI in the cfg subfolder of your downloaded project.
+  1. The number of capitals per province — always the value `1` for each province.
+  2. A province code: the first two characters of each province name, in uppercase. Tip: see [string functions](https://geodms.nl/docs/string-functions.html).
+  3. A boolean indicating whether a province has more than 1 million inhabitants.
+  4. The population density per province in inhabitants per km². Tip: use the [area](https://geodms.nl/docs/area.html) function.
 
--   In case you are familiar with Python, see [[GeoDMS through Python: Module 1]].
+* Open the GeoDMS GUI, load your configuration and make a table view of all the new attributes to verify your results.
 
-------------------------------------------------------------------------
+First try to figure it out yourself. The reference solution is available in *result.dms* in the same `cfg` subfolder.
 
-Go to **previous** module:  [[Module 0, Install GeoDMS GUI and setup a configuration]]
+* If you are familiar with Python, see also [GeoDMS through Python: Module 1](https://github.com/ObjectVision/GeoDMS_Academy/wiki/GeoDMS-through-Python:-Module-1).
 
-Go to **next** module: [[Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces]]
+---
+
+Go to **previous** module: [Module 0, Install GeoDMS GUI and setup a configuration](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0,-Install-GeoDMS-GUI-and-setup-a-configuration)
+
+Go to **next** module: [Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-1a,-Learning-the-basic-concepts-of-GeoDMS,-naming-items-and-namespaces)
