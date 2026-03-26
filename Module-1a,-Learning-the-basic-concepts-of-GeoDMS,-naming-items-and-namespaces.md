@@ -4,58 +4,69 @@
 
 ## modelling elements
 
-In programming languages, variables are often indicated as A, B, C,..., I. In a spreadsheet, cells are indicated by row and column names, for instance, cell A1. Naming your modelling elements in such a way, with abstract, non-meaningful characters, is simple and works for small models. When models get larger, this is less suitable for understanding, maintaining and sharing your model.
+In programming languages, variables are often named `A`, `B`, `C` or `i`. In a spreadsheet, cells are addressed by row and column, such as `A1`. This is fine for small models, but as models grow, abstract names make them hard to understand, maintain and share.
 
-In the GeoDMS, which focuses on transparent modelling, we try to solve this in two ways:
+In the GeoDMS, which focuses on transparent and reproducible modelling, we address this in two ways:
 
--   Tree item naming
--   Using a [NameSpace](https://github.com/ObjectVision/GeoDMS/wiki/NameSpace) structure
+* meaningful **tree item names**
+* using a **[namespace](https://geodms.nl/docs/namespace.html)** structure
 
 ## tree item names
 
-The GeoDMS syntax supports this, and we advise using clear, meaningful, and unambiguous tree item names for items in your model. An attribute with the number of inhabitants of a region should be named *inhabitants* or *nr_inhabitants* and not only the name *i* or *vari*.
+Use clear, meaningful and unambiguous names for tree items. An attribute with the number of inhabitants of a province should be named `inhabitants` or `nr_inhabitants`, not `i` or `v`.
 
-The following syntax rules apply for tree item names:
+The following **syntax rules** apply to all tree item names:
 
-1.  may only contain **(alpha)numeric** characters and **underscores**
-2.  may **not** **start** with a **numeric** character
+1. May only contain **(alpha)numeric characters and underscores** (`a-z`, `A-Z`, `0-9`, `_`).
+2. May **not start with a digit**.
 
-Syntax rules are required, and most other advice concerning tree item names are conventions.
+Examples of invalid and valid names:
 
-*Reading tip: for more information, see the page: [naming conventions](https://github.com/ObjectVision/GeoDMS/wiki/naming-conventions)*
+```
+// invalid names:
+attribute<float32> 1st_value    (province);  // starts with digit
+attribute<float32> surface area (province);  // contains space
+attribute<float32> surface-area (province);  // contains hyphen
 
-## NameSpace
+// valid names:
+attribute<float32> first_value  (province);
+attribute<float32> surface_area (province);
+attribute<float32> surfaceArea  (province);
+```
 
-In the previous paragraph, we mentioned an attribute: *nr_inhabitants*. Such an attribute needs to be interpreted in a particular context. Does it apply to the number of inhabitants of a country or region for a specific year, for the actual situation for a modelled scenario, etc? Space, time, and scenario are amongst other potential relevant modelling dimensions. If they are relevant in the context of your model, they should become part of the full name of a tree item.
+The syntax rules above are required — violations cause errors. Most other naming guidance is a convention.
 
-The full name of a tree item is the name of the item itself and all its parents. This full name should contain all relevant aspects to interpret the tree item. The NameSpace concept in the GeoDMS relates to this idea of context. A set of [parent items](https://github.com/ObjectVision/GeoDMS/wiki/parent-item) defines a specific context. Within this context, names need to be clear and unique but should not redundantly contain information already defined by the parents.
+*Reading tip: for more information, see [naming conventions](https://geodms.nl/docs/naming-conventions.html)*
 
-This NameSpace is relevant in how items refer to each other. Within the same context ([subitems](https://github.com/ObjectVision/GeoDMS/wiki/Subitem) of the same parent item that refer to other items in that context) it is sufficient only to use the name. If an item refers to another item in another context, the relevant part of the context (relevant parents' names) needs to be added to the reference.
+## namespace
 
-*Reading tip: for more information on how items can refer to other items, see the page: [NameSpace](https://github.com/ObjectVision/GeoDMS/wiki/NameSpace)*
+An attribute name like `nr_inhabitants` always needs context to be meaningful. Does it apply to a country or a region? For which year? For the actual situation or a modelled scenario? Space, time, and scenario are potential modelling dimensions that may need to be reflected in the full name.
+
+The **full name** of a tree item is the item's own name combined with the names of all its parent items. This full name should contain all the context needed to interpret the item unambiguously.
+
+The **namespace** concept relates to this idea of context. A set of parent items defines a specific context. Within that context, names need to be clear and unique, but should not repeat information already captured by the parents.
+
+This matters when items refer to each other. Within the same context (subitems of the same parent), it is sufficient to use the item name alone. If an item in one context refers to an item in a different context, you need to include the relevant part of the path.
+
+*Reading tip: for more information on how items refer to each other, see [namespace](https://geodms.nl/docs/namespace.html)*
 
 ## try it yourself!
 
-In this exercise, you will learn how to name tree items and how to refer to other tree items.
+In this exercise, you will learn how to name tree items correctly and how to resolve reference errors.
 
--   Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip the downloaded project file to a projDir like _C:/prj/GeoDMSAcadamy_.
--   Open the file *exercise.dms* (in the GeoDMS_Academy\basics_naming_items\cfg subfolder of your downloaded project) with the GeoDMS GUI.
--   Try to open items in the GeoDMS GUI in the Results -> province container; you see items in red indicating errors. These errors are
-    made on purpose!
+* Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip it to a project folder such as *C:/prj/GeoDMSAcademy*.
+* Open *exercise.dms* (in the `GeoDMS_Academy/basics_naming_items/cfg` subfolder) in both a **text editor** (to read and edit the configuration) and the **GeoDMS GUI** (to see the results and errors).
+* In the GeoDMS GUI, open the items under `Results/province`. You will notice that some items appear **in red**. Red items indicate a configuration error — usually that an item refers to another item that cannot be found. Hover over a red item or check the Detail Page at the bottom of the GUI for the error message.
 
-The errors result from some items referring to other items that cannot be found.
+The errors are intentional. You are asked to fix the following two issues:
 
-In this exercise, we ask you to solve the following issues in this configuration file:
+1. **Naming errors**: some tree item names in the configuration do not follow the naming rules. Identify and correct them.
+2. **Reference errors**: some items refer to other items using incorrect paths or names. Resolve the red items by correcting the references.
 
-1. The Tree item names in the configuration do not always correspond with the naming conventions of the GeoDMS. Could you try to solve these naming issues?
-2. The red items must be solved using the correct tree item names. Could you try to solve these issues?
+Try to solve these yourself first. The reference solution is available in *result.dms* in the same `cfg` subfolder — it shows one possible correct implementation. Other valid solutions exist.
 
-First, could you try to figure it out yourself? The configuration with the results is also available in the downloaded project; open the *result.dms*
-file with the GeoDMS GUI in the cfg subfolder of your downloaded project.
+---
 
-The result configuration shows an example (and an alternative) for a working implementation according to the naming conventions. Other solutions are also possible.
-
-------------------------------------------------------------------------
 
 Go to **previous** module: [[Module 1, Learning the basic concepts of GeoDMS]]
 
