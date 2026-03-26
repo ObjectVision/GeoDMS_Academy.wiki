@@ -221,4 +221,4 @@ subsidies</p></td>
 
 ------------------------------------------------------------------------
 
-Go to **previous** page: [[Appendix 6I, Land Use Scanner Background]]
+Go to **previous** page: [[Appendix 7I, Land Use Scanner Background]]
