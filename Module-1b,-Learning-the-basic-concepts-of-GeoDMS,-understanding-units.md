@@ -75,9 +75,10 @@ The domain unit determines the number of rows in the attribute. This is usually 
 unit<uint32> province : nrofrows = 12;
 
 // Derived from a data source (covered in Module 2):
-unit<uint32> province : StorageName = "%ProjDir%/data/provinces.shp"
-                      , StorageType = "gdal.vect"
-                      , StorageReadOnly = "True";
+unit<uint32> province 
+: StorageName = "%ProjDir%/data/provinces.shp"
+, StorageType = "gdal.vect"
+, StorageReadOnly = "True";
 ```
 
 Not every value type can serve as a domain unit — only types that can index elements (typically unsigned integers and some spatial types). See the column *CanBeDomainUnit* in the [value type](https://geodms.nl/docs/value-type.html) table.
