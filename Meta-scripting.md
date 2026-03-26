@@ -193,10 +193,10 @@ The conventional pattern uses `[rel]` as an index placeholder, referring to the 
 
 ```
 container RegionGrids := for_each_nedv(
-    Regions/Name                                        // name
-    ,'SourceData/' + Regions/Name + '[grid/region_rel]' // expression per item (indirect)
-    ,grid                                               // domain unit
-    ,float32                                            // values unit
+    Regions/Name                                        // [n]ame
+    ,'SourceData/' + Regions/Name + '[grid/region_rel]' // [e]xpression per item (indirect)
+    ,grid                                               // [d]omain unit
+    ,float32                                            // [v]alues unit
 );
 ```
 
