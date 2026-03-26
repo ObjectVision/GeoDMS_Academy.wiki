@@ -102,4 +102,4 @@ This assignment uses the continuous allocation procedure, but the discrete alloc
 
 ------------------------------------------------------------------------
 
-Go to **next** module: [[6a: Getting started]]
+Go to **next** module: [[7a: Getting started]]
