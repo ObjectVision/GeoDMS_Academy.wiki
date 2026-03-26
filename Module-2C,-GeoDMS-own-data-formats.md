@@ -35,7 +35,7 @@ MMD is available from GeoDMS v18 onwards. For projects that need to run on older
 Writing MMD follows the same pattern as writing a shapefile (see Module 2B): configure a domain unit with a `StorageName` ending in `.mmd`, and list the attributes to export as subitems with expressions:
 
 ```
-unit<uint64> store_mmd := Result
+unit<uint32> store_mmd := Result
 ,   StorageName = "%LocalDataProjDir%/result.mmd"
 {
    attribute<string>  OrgName     := Result/OrgName;
@@ -46,14 +46,14 @@ unit<uint64> store_mmd := Result
 }
 ```
 
-Note the domain type is `uint64` here. MMD supports large datasets and uses 64-bit indexing. Trigger the write by double-clicking the unit in the GeoDMS GUI, or via Tools > Update All.
+Trigger the write by double-clicking the unit in the GeoDMS GUI, or via Tools > Update All.
 
 ### reading MMD
 
 Reading MMD has a unique feature: **you can leave the unit body empty**, and the GeoDMS will auto-declare all attributes stored in the file based on the metadata inside the `.mmd` file:
 
 ```
-unit<uint64> read_mmd
+unit<uint32> read_mmd
 :   StorageName     = "%LocalDataProjDir%/result.mmd"
 ,   StorageReadOnly = "True"
 {
@@ -66,7 +66,7 @@ All attributes written to the file become available as subitems of `read_mmd` au
 You can also declare attributes explicitly if you only need a subset:
 
 ```
-unit<uint64> read_mmd
+unit<uint32> read_mmd
 :   StorageName     = "%LocalDataProjDir%/result.mmd"
 ,   StorageReadOnly = "True"
 {
@@ -177,6 +177,7 @@ The exercise file already contains the source data configurations from Module 2A
 The reference solution is in `result.dms` in the same `cfg` subfolder.
 
 ---
+
 
 Go to **previous** module: [[Module 2B, Storing different data sources]]
 
