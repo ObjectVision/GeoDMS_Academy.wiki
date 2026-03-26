@@ -352,7 +352,7 @@ The following functions are related but not covered in detail here:
 
 ---
 
-## try it yourself!
+## try it yourself! [TO BE ADDED!]
 
 * Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) if you have not done so already, and unzip it to `C:/prj/GeoDMSAcademy`.
 * Open `exercise.dms` (in the `GeoDMS_Academy/basic_analyses_vector/cfg` subfolder) in your text editor. The configuration already includes the source data from Module 2A.
