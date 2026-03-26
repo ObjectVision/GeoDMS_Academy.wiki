@@ -377,6 +377,6 @@ For other examples, see:
 
 ------------------------------------------------------------------------
 
-Go to **previous** module: [[Module 3, GeoDMS own data formats]]
+Go to **previous** module: [[Module 3, Meta scripting ‐ templates and for_each]]
 
 Go to **next** module: [[Module 5, Basic analyses with grid data]]
