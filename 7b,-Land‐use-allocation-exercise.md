@@ -48,7 +48,7 @@ For example, maybe add a distance map to a buffered road network.
 
 ------------------------------------------------------------------------
 
-Go to **previous** module: [[7a: Getting started]]
+Go to **previous** module: [[7a, Getting started]]
 
 Go to **next** page: [[Appendix 7I, Land Use Scanner Background]]
 
