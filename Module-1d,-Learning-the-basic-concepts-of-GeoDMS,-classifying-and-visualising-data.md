@@ -12,11 +12,11 @@ downloaded project with the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/
 
 Double-click on the item *SourceData/province/inwoners* in the Treeview, and a map appears, with the GeoDMS GUI's default classification made.
 
-In this map we see that the [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute "wikilink"): *nrinhabitants* is classified into 8 classes. In the legend, we see the class number (0..7) for the layer, the lower class break and the number of occurrences of the provinces for this class.
+In this map, we see that the [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute "wikilink"): *nrinhabitants* is classified into 8 classes. In the legend, we see the class number (0..7) for the layer, the lower class break and the number of occurrences of the provinces for this class.
 
 So, in this example, the original [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/domain-unit "wikilink") province with 12 entries is classified as a new class domain unit with 8 entries.
 
-*Classifying your data in the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) means an original numeric attribute is related to a class unit with a class breaks attribute.*
+*Classifying your data in the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki) means that an original numeric attribute is related to a class unit with a class breaks attribute.*
 
 The number of classes is usually (much) smaller than the number of entries in the original domain. A class unit is, therefore, useful for
 instance to configure [visualisation style](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation-Style "wikilink"), like colours, symbols or pen styles.
@@ -35,7 +35,7 @@ See the m4_k domain unit of Example 1 on the [classification](https://github.com
 
 ### how do you use a configured class unit to make a classified map?
 
-There are two ways how attributes in the original domain unit can be related to the class unit in order to make a classified map:
+There are two ways in which attributes in the original domain unit can be related to the class unit to make a classified map:
 
 1.  by classifying the data with the [classify](https://github.com/ObjectVision/GeoDMS/wiki/classify "wikilink") function, resulting in a new attribute with the [index numbers](https://github.com/ObjectVision/GeoDMS/wiki/index-numbers "wikilink") of the class unit (a [relation](https://github.com/ObjectVision/GeoDMS/wiki/relation "wikilink")).  
     In the example, the configuration would look like this (assume we configured a province_size class unit with a ClassBreaks attribute) in the Classifications [container](https://github.com/ObjectVision/GeoDMS/wiki/container "wikilink"):  
@@ -53,7 +53,7 @@ The difference is that with option 1, a new relation is configured explicitly (a
 
 For each class in a class unit, one or more [visualisation styles](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation-Style "wikilink") can be configured. The [DialogType](https://github.com/ObjectVision/GeoDMS/wiki/DialogType "wikilink") classification is used to indicate for which purpose the style is used.
 
-it is important to understand your data, especially the [feature attribute](https://github.com/ObjectVision/GeoDMS/wiki/feature-attribute "wikilink"). Visualisation styles differ for [point](https://github.com/ObjectVision/GeoDMS/wiki/point "wikilink"), [arc](https://github.com/ObjectVision/GeoDMS/wiki/arc "wikilink"), [polygon](https://github.com/ObjectVision/GeoDMS/wiki/polygon "wikilink") and [grid](https://github.com/ObjectVision/GeoDMS/wiki/grid "wikilink") data.
+It is important to understand your data, especially the feature attribute. Visualisation styles differ for point, arc, polygon, and grid data.
 
 See the pages [visualisation styles](https://github.com/ObjectVision/GeoDMS/wiki/Visualisation-Style "wikilink") for instructions on how to configure different styles.
 
@@ -69,15 +69,15 @@ Code units are often initially configured with a [unique](https://github.com/Obj
 
 An example of a code unit:
 
-<pre>
-unit &lt;uint8&gt; EnergyLabel: nrofrows = 7  
+``` 
+unit <uint8> EnergyLabel: nrofrows = 7  
 {  
-   attribute&lt;string&gt; code      : DialogType = "LabelText", ['A','B','C','D','E','F','G'];`  
-   attribute&lt;uint32&gt; BrushColor: DialogType = "BrushColor",
-     [rgb(0,255,0),rgb(35,215,0),rgb(70,175,0),rgb(105,140,0),rgb(140,105,0),rgb(175,70,0),rgb(210,35,10)];
+   attribute<string> code      : ['A','B','C','D','E','F','G'], DialogType = "LabelText";
+   attribute<uint32> BrushColor: [rgb(0,255,0),rgb(35,215,0),rgb(70,175,0),rgb(105,140,0),rgb(140,105,0),rgb(175,70,0),rgb(210,35,10)], DialogType = "BrushColor";
 }
-</pre>
-*Class units (with a class break attribute) are used to classify numerical attributes; code units define the set of unique occurrences of categorized attributes.*
+``` 
+
+*Class units (with a class break attribute) are used to classify numerical attributes; code units define the set of unique occurrences of categorised attributes.*
 
 The relation towards the code unit is usually configured with a [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/rlookup "wikilink") function towards the attribute with the unique codes.
 
@@ -85,9 +85,9 @@ The relation towards the code unit is usually configured with a [rlookup](https:
 
 In the example configuration, configure:
 
-1.  the 2 options (see how to refer to a class unit) to make a thematic map of the inwoners attribute with different colours for each class
-2.  code units for the landsdeel and the ligging
-3.  the attributes to make thematic attributes for landsdeel and ligging. *Tip: use the [unique](https://github.com/ObjectVision/GeoDMS/wiki/unique "wikilink") operator to make your code unit.*
+1. The 2 options (see how to refer to a class unit) to make a thematic map of the inwoners attribute with different colours for each class
+2. Code units for the landsdeel and the ligging
+3. The attributes to make thematic attributes for landsdeel and ligging. *Tip: use the [unique](https://github.com/ObjectVision/GeoDMS/wiki/unique "wikilink") operator to make your code unit.*
 
 First, try to figure it out yourself. The configuration with the results is also available in the downloaded project; just open the *result.dms* file with the GeoDMS GUI in the cfg subfolder of your downloaded project.
 
