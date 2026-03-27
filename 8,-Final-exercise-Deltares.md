@@ -18,7 +18,7 @@ The Netherlands is divided into **dike ring areas** (*dijkringgebieden*): polder
 
 Your task is to analyse how much of each dike ring area falls into each hazard class, identify the most at-risk areas, and use meta scripting to do it efficiently.
 
-Download the configuration with data here: https://github.com/ObjectVision/RS_Deltares_Cursus/archive/refs/heads/main.zip
+Download the configuration with data [here](https://github.com/ObjectVision/RS_Deltares_Cursus/archive/refs/heads/main.zip).
 
 The configuration skeleton is provided in `exercise.dms`. The data is already wired up in the `SourceData` container. You work in the `Analyse` container.
 
