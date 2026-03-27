@@ -81,13 +81,13 @@ The calculation of area + share is identical for every hazard class. Only the cl
 
 ---
 
-### Task 5 — for_each_ind: generate all six analyses automatically  *(Module 3, step 3)*
+### Task 5 — for_each: generate all six analyses automatically  *(Module 3, step 3)*
 
 The `Classifications/OverstromingsgevaarzoneringK` unit already has:
 - a `name` attribute with the six class names
 - a `V` sub-container with typed index references per class
 
-Restructure your template so the case parameter is a typed index into `OverstromingsgevaarzoneringK` rather than a separate attribute. Then use `for_each_ind` with `OverstromingsgevaarzoneringK/name` to generate all six analyses automatically.
+Restructure your template so the case parameter is a typed index into `OverstromingsgevaarzoneringK` rather than a separate attribute. Then use `for_each` with `OverstromingsgevaarzoneringK/name` to generate all six analyses automatically.
 
 The result should be a container `HazardByClass` with six sub-containers, one per class.
 
@@ -139,7 +139,7 @@ Use `%LocalDataProjDir%` as the output location.
 | 1–2 | Reading data, relations, aggregation |
 | 3 | Classification and visualisation |
 | 4 | Templates and case instantiation |
-| 5 | `for_each_ind` with a domain unit |
+| 5 | `for_each` with a domain unit |
 | 6 | Combining template output in a derived calculation |
 | 7 | Selections |
 | 8 | Writing output data |
