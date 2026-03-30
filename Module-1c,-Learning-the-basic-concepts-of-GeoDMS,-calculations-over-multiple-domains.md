@@ -118,7 +118,7 @@ Work through the following steps:
 
 1. Create a new attribute with the first two characters of each PC4 code — this is the PC2 code for each point.
 2. Use the [unique](https://geodms.nl/docs/unique.html) operator to create a new domain unit `PC2_points` from the unique PC2 values. `unique` takes an attribute and returns a new domain unit containing each distinct value exactly once, along with a `values` attribute holding those values.
-3. Create a relation `pc2_rel` from the `PC4_points` domain to the new `PC2_points` domain using `rlookup`.
+3. Create a relation `pc2_rel` from the `PC4_points` domain to the new `PC2_points` domain using [rlookup](https://geodms.nl/docs/rlookup.html).
 4. Count the number of PC4 points per PC2 point using [sum](https://geodms.nl/docs/sum.html) or [count](https://geodms.nl/docs/count.html) with the relation.
 
 Try to solve these steps yourself first. The reference solution is in *result.dms* in the same `cfg` subfolder.
