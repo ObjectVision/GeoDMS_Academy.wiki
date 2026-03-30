@@ -469,7 +469,7 @@ We ask you to refactor the configuration in three steps:
 
 1. Define a **template** that captures the shared calculation logic. Which items are the case parameters?
 2. Replace the three containers with three case instantiations of your new template.
-3. **(Advanced)** Add a metadata table `LandUseTypes` with the names and file paths for each land-use type, use an **indirect expression** inside the template to build the source data path dynamically from a case parameter, and use `for_each` to generate the three cases automatically.
+3. **(Advanced)** Add a classifications table `LandUseTypes` with the names of each land-use type, use an **indirect expression** inside the template to build the source data path dynamically from a case parameter, and use `for_each` to generate the three cases automatically.
 
 Check your result against the *result.dms* file in the same subfolder.
 
