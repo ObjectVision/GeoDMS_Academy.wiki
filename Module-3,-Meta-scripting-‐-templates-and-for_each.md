@@ -342,12 +342,13 @@ This is a common pattern when working with a large collection of raster files th
 When the generated items need subitems of their own, a **template** is used instead of an expression. 
 
 ```
-container PopulationByYear := for_each_ne(
-     period/Name                            // name attribute (e.g. '2000', '2010', '2020', '2030')
-    ,'YearTemplate('+quote(period/Name)+')' // template to instantiate with the period name
-);
+container PopulationByYear := 
+   for_each_ne(
+       period/Name                            // name attribute (e.g. '2000', '2010', '2020', '2030')
+       ,'PerYear_T('+quote(period/Name)+')' // template to instantiate with the period name
+   );
 
-template YearTemplate
+template PerYear_T
 {
   // begin case parameters
   parameter<string> year_name;
@@ -389,10 +390,11 @@ The evaluation of `for_each` is triggered when the GeoDMS GUI generates the meta
 The attribute used as the `name` argument must contain values that are valid as GeoDMS item names (alphanumeric and underscores only, not starting with a digit). If your names contain spaces or other special characters, use the [`asitemname`](https://geodms.nl/docs/asitemname.html) function to convert them:
 
 ```
-container results := for_each_ne(
-     asitemname(MyDomain/RawNames)
-    ,'some_expression[rel]'
-);
+container results := 
+    for_each_ne(
+        asitemname(MyDomain/RawNames)
+        ,'SomeTemplate('+quote(MyDomain/RawNames)+')'
+    );
 ```
 
 ---
@@ -406,7 +408,7 @@ These three mechanisms are most powerful when used together. A common pattern in
 3. Use **`for_each`** to instantiate the template automatically for each element of a scenario domain unit.
 
 ```
-template ScenarioAnalysis
+template ScenarioAnalysis_T
 {
   // begin case parameters
   parameter<string> scenario_name;
@@ -432,7 +434,7 @@ Adding a new scenario requires only adding a row to `ScenarioList` — no change
 A further level of flexibility is possible by using an indirect expression in the template body to select between alternative calculation rules based on a case parameter:
 
 ```
-template ScenarioAnalysis
+template ScenarioAnalysis_T
 {
   // begin case parameters
   parameter<string> scenario_name;
