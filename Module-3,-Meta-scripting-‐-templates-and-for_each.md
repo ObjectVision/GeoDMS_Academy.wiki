@@ -461,7 +461,7 @@ In this exercise, you will apply templates, indirect expressions and `for_each` 
 
 - Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip to a folder like *C:/prj/GeoDMSAcademy*.
 - Open the file *main.dms* in the `GeoDMS_Academy\meta_scripting\cfg` subfolder with the GeoDMS GUI.
-- The configuration currently contains three separate containers — `residential`, `commercial` and `industrial` — each with an identical set of calculations applied to different input data. The code works correctly, but is highly repetitive.
+- The configuration currently contains three separate containers — `residential`, `nature` and `agriculture` — each with an identical set of calculations applied to different input data. The code works correctly, but is highly repetitive.
 
 We ask you to refactor the configuration in three steps:
 
