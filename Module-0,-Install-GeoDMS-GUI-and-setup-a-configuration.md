@@ -50,7 +50,7 @@ For instructions on importing it, see [Setup GeoDMS language file in Notepad++](
 
 **Link the editor to the GUI**
 
-In the GeoDMS GUI, go to **Tools > Settings** (or the Settings menu) and open the **Editor** tab:
+In the GeoDMS GUI, go to **Settings > Local Machine Options** and look at the section: COnfiguration File Editor:
 
 ![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/SettingsEditor.png)
 
