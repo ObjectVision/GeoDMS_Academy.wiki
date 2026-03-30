@@ -117,7 +117,7 @@ In this exercise, you will create a relation between two postcode domain units a
 Work through the following steps:
 
 1. Create a new attribute with the first two characters of each PC4 code — this is the PC2 code for each point.
-2. Use the [unique](https://geodms.nl/docs/unique.html) function to create a new domain unit `PC2_points` from the unique PC2 values. `unique` takes an attribute and returns a new domain unit containing each distinct value exactly once, along with a `values` attribute holding those values.
+2. Use the [unique](https://geodms.nl/docs/unique.html) operator to create a new domain unit `PC2_points` from the unique PC2 values. `unique` takes an attribute and returns a new domain unit containing each distinct value exactly once, along with a `values` attribute holding those values.
 3. Create a relation `pc2_rel` from the `PC4_points` domain to the new `PC2_points` domain using `rlookup`.
 4. Count the number of PC4 points per PC2 point using `sum` or [count](https://geodms.nl/docs/count.html) with the relation.
 
