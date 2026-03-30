@@ -72,7 +72,7 @@ Once you have a relation, you can use it in two main ways:
 
 **Lookup: bringing an attribute from one domain to another**
 
-The `[]` operator performs an index lookup — it maps a value from domain B to each element of domain A using the relation:
+The `[]` operator performs an index [lookup](https://geodms.nl/docs/lookup.html) — it maps a value from domain B to each element of domain A using the relation:
 
 ```
 // For each municipality, look up the province name:
