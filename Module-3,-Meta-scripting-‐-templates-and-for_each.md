@@ -20,7 +20,7 @@ Together, these concepts bring a level of abstraction to GeoDMS scripting compar
 
 ### what is a template?
 
-In GeoDMS, a **template** is a container of calculation rules (model logic) that includes at least one **case parameter** — an input whose value is not yet known at definition time. A template can be compared to a function in a programming language: the logic is defined once, and you call it with different arguments to produce different results.
+In GeoDMS, a **template** is a container of calculation rules (model logic) that includes at least one **case parameter**: an input whose value is not yet known at definition time. A template can be compared to a function in a programming language: the logic is defined once, and you call it with different arguments to produce different results.
 
 The formal definitions:
 
@@ -33,7 +33,7 @@ The formal definitions:
 A template is defined using the `template` keyword followed by the template name and a set of subitems enclosed in curly braces:
 
 ```
-template MyTemplate
+template MyTemplate_T
 {
   // begin case parameters
   attribute<float32> input_attribute (domain);
@@ -56,7 +56,7 @@ Key points:
 A case parameter can optionally be given a default value via an expression or primary data:
 
 ```
-template MyTemplate
+template MyTemplate_T
 {
   // begin case parameters
   attribute<float32> input_attribute (domain) := const(0.0, domain);
@@ -73,12 +73,10 @@ If a default is set, the template can be instantiated without specifying a value
 To use a template, you create a **case instantiation**: a container whose expression calls the template name and provides values for each case parameter.
 
 ```
-container Cases
-{
-  container scenario_A := MyTemplate(data/scenario_A_values);
-  container scenario_B := MyTemplate(data/scenario_B_values);
-  container scenario_C := MyTemplate(data/scenario_C_values);
-}
+container Result_Scenario_A := MyTemplate_T('Scenario_A');
+container Result_Scenario_B := MyTemplate_T('Scenario_B');
+container Result_Scenario_C := MyTemplate_T('Scenario_C');
+
 ```
 
 Each instantiation creates a separate subtree with all the items defined in the template, but calculated using the supplied case parameter values. This makes it straightforward to compare results across scenarios in the GeoDMS GUI.
@@ -90,7 +88,7 @@ Each instantiation creates a separate subtree with all the items defined in the 
 The following example defines a template that calculates accessibility scores for a given set of facilities, then aggregates the results to multiple spatial levels:
 
 ```
-template CalcAccessibility
+template CalcAccessibility_T
 {
   // begin case parameters
   attribute<meter>  dist_to_facility (residential/vbo);
@@ -99,15 +97,15 @@ template CalcAccessibility
 
   attribute<meter>  dist_clipped (residential/vbo) := min_elem(dist_to_facility, 5000[meter]);
 
-  container by_neighbourhood := AggregateToNeighbourhood(dist_clipped);
-  container by_municipality  := AggregateToMunicipality(dist_clipped);
+  container by_neighbourhood := AggregateToNeighbourhood_T(dist_clipped);
+  container by_municipality  := AggregateToMunicipality_T(dist_clipped);
 }
 
 container Accessibility
 {
-  container supermarket    := CalcAccessibility(distances/supermarket,    'Supermarket');
-  container general_pract  := CalcAccessibility(distances/general_pract,  'GP');
-  container primary_school := CalcAccessibility(distances/primary_school, 'Primary school');
+  container supermarket    := CalcAccessibility_T(distances/supermarket,    'Supermarket');
+  container general_pract  := CalcAccessibility_T(distances/general_pract,  'GP');
+  container primary_school := CalcAccessibility_T(distances/primary_school, 'Primary school');
 }
 ```
 
@@ -118,7 +116,7 @@ Because all three cases use the same template, a change to the model logic (e.g.
 Templates can call other templates. This allows you to build up a hierarchy of reusable components:
 
 ```
-template AggregateToNeighbourhood
+template AggregateToNeighbourhood_T
 {
   // begin case parameters
   attribute<meter> dist_values (residential/vbo);
@@ -128,7 +126,7 @@ template AggregateToNeighbourhood
 }
 ```
 
-The template `CalcAccessibility` above calls `AggregateToNeighbourhood` and `AggregateToMunicipality`, which are themselves templates. This nested structure is a common pattern in larger GeoDMS models.
+The template `CalcAccessibility_T` above calls `AggregateToNeighbourhood_T` and `AggregateToMunicipality_T`, which are themselves templates. This nested structure is a common pattern in larger GeoDMS models.
 
 ---
 
@@ -145,6 +143,12 @@ This is the mechanism that makes truly generic model logic possible. Where a tem
 ### syntax
 
 An indirect expression always starts with a **`=`** character (an equals sign, placed immediately before the opening single quote):
+
+```
+attribute<bool> total (domain) := ='SomePath/'+ScenarioName+'/SomeAttribute';
+```
+
+Or create a list within the, for example, the or-operator:
 
 ```
 attribute<bool> total (domain) := ='or(' + asItemList(LandUseTypes/Name) + ')';
@@ -180,7 +184,7 @@ attribute<bool> is_any_type (grid) := ='or(' + asItemList(LandUseTypes/Name) + '
 The helper function `asItemList` joins the values of an attribute into a comma-separated string. The resulting direct expression evaluated by GeoDMS is:
 
 ```
-or(residential, commercial, industrial)
+or(residential, agriculture, nature)
 ```
 
 Adding a new land-use type to the `LandUseTypes` unit automatically includes it in the calculation — without touching the expression itself.
@@ -393,7 +397,7 @@ The attribute used as the `name` argument must contain values that are valid as 
 container results := 
     for_each_ne(
         asitemname(MyDomain/RawNames)
-        ,'SomeTemplate('+quote(MyDomain/RawNames)+')'
+        ,'SomeTemplate_T('+quote(MyDomain/RawNames)+')'
     );
 ```
 
@@ -425,7 +429,7 @@ template ScenarioAnalysis_T
 
 container Scenarios := for_each_ne(
     ScenarioList/name
-    ,'ScenarioAnalysis('+quote(ScenarioList/name)+')' 
+    ,'ScenarioAnalysis_T('+quote(ScenarioList/name)+')' 
 );
 ```
 
