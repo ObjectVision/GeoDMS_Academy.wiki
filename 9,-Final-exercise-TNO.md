@@ -98,17 +98,17 @@ TNO wants claims at the province, COROP or municipality level instead of the thr
    Option B, use the provided helper. The demo includes a helper that derives finer-region claims from the original three-zone claims by splitting each zone claim over its regions in proportion to the current area of that class per region. The totals per class are preserved, so the model stays balanced exactly as before, only at a finer spatial resolution. The core of it looks like this, per class:
 
 ```
-// current cells of a class per region (cell size cancels in the ratio)
-attribute<float32> current_<class> (Provincie) :=
-    sum(BaseGrid/current== ggModel/V/<class> ? 1f : 0f, BaseGrid/prov_rel);
+// current area of a class per region
+attribute<claimHa> Current_Provincie (Provincie) := ='sum(Current_situation/current_landuse/'+lu_name+', provincie/per_domain)';
 
 // share of the region within its zone, via the zone relation
-attribute<float32> share_<class> (Provincie) :=
-    current_<class> / sum(current_<class>, Provincie/Landsdelen_rel)[Provincie/Landsdelen_rel];
+attribute<float64> Share_Provincie (Provincie) := Current_Provincie / Current_RandstadIntermediatePeripheral[Provincie/Landsdelen_rel];
 
 // finer claim = original zone claim of that region times its share
-attribute<float32> claim_<class> (Provincie) :=
-    Claims_zone/<class>[Provincie/Landsdelen_rel] * share_<class>;
+attribute<claimHa> Claim_Provincie (Provincie) := Claim_RandstadIntermediatePeripheral[Provincie/Landsdelen_rel] * Share_Provincie;
+
+// claims are additional, so add the current area to it.
+attribute<claimHa> Total_Provincie (Provincie) := Current_Provincie + Claim_Provincie;
 ```
 
 For the demo, option B gives you a working result without hand-authoring a single number. 
