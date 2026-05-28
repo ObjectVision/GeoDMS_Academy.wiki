@@ -12,9 +12,9 @@ The model is a simplified version of the RuimteScanner (Land Use Scanner, RS 1.0
 
 | Ingredient | What it is | Where it lives in the config |
 | --- | --- | --- |
-| Claims | The regional demand (in hectares) per land-use class, per allocation region | `Claims` |
-| Suitability | A score per grid cell per land-use class, expressing how fit a cell is for that use | `Suitability` |
-| Allocation region | The spatial unit at which claims are defined and balanced | parameter `allocregio` |
+| Claims | The regional demand (in hectares) per land-use class, per allocation region | `/Scenario_Components/Regional_Demand/<Scenario>/per_LU_type/<lu-class>` |
+| Suitability | A score per grid cell per land-use class, expressing how fit a cell is for that use | `/Scenario_Components/Local_Suitability/<Scenario>` |
+| Allocation region | The spatial unit at which claims are defined and balanced | `/ModelParameters/RegioUnit_str` |
 
 The allocation engine then assigns each cell to the class that, given the claims and the suitability, produces the most plausible spatial pattern.
 
@@ -47,8 +47,8 @@ A note on how to work: extend in small steps and check the result of each step b
 Open the configuration and explore before you change anything.
 
 - Open the land-use classification `Classifications/ggModel`. How many classes are there? This is the list of land-use types the model can allocate.
-- Open the `/Scenario_Components/Local_Suitability/<Scenario>` container. For one class, follow how its suitability score is built up from input layers. Notice that each contributing factor is a value on the grid that is normalised and then combined.
-- Open the `/Scenario_Components/Regional_Demand/<Scenario>/per_LU_type/<lu-class>` container. At which regional level are the claims currently defined? Open the claim table in a table view.
+- Open the `Suitability` container. For one class, follow how its suitability score is built up from input layers. Notice that each contributing factor is a value on the grid that is normalised and then combined.
+- Open the `Claims` container. At which regional level are the claims currently defined? Open the claim table in a table view.
 - Find the model parameter `RegioUnit`. What does it point to now?
 - Open the final allocation result (`/Final_Results/A1_GE_Discr`) in a map view. This is the picture you will be changing.
 
