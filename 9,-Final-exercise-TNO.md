@@ -21,8 +21,8 @@ This exercise mirrors three concrete extensions that TNO wants to make to its ow
 
 | TNO goal | Task in this exercise |
 | --- | --- |
-| Define claims at a finer regional level (province, COROP, municipality) instead of Randstad, Intermediate and Periphery | Task 3 |
 | Add more suitability layers | Task 2 |
+| Define claims at a finer regional level (province, COROP, municipality) instead of Randstad, Intermediate and Periphery | Task 3 |
 | Split land-use further, for example, economic sectors into sub-classes | Task 4 |
 
 By the end, you will have added a suitability factor, a finer allocation region, and a new land-use class to a running model, and you will have seen the effect of each change on the allocation result.
