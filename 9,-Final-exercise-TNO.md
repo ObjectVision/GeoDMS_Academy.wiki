@@ -1,4 +1,3 @@
-# GeoDMS Academy closing exercise
 
 ## Extending the RuimteScanner at TNO
 
