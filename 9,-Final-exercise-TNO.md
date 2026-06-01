@@ -113,6 +113,37 @@ attribute<claimHa> Total_Provincie (Provincie) := Current_Provincie + Claim_Prov
 
 For the demo, option B gives you a working result without hand-authoring a single number. 
 
+<details>
+  <summary>Answer for B</summary>
+
+``` 
+Template Claims_per_LU_T
+{
+	parameter<string>    lu_name;
+	attribute<RegioUnit> Regios (domain);
+	///
+	
+
+	attribute<claimHa>      Current_RandstadIntermediatePeripheral (RandstadIntermediatePeripheral) := ='sum(Current_situation/current_landuse/'+lu_name+', RandstadIntermediatePeripheral/per_domain)';
+	attribute<claimHa>      Claim_RandstadIntermediatePeripheral   (RandstadIntermediatePeripheral) := ='rjoin(id(RandstadIntermediatePeripheral)+1,Read_Excel/'+lu_name+'/RstIntPer[uint32], Read_Excel/'+lu_name+'/'+scenario_name_short+'[claimHa])'; //claims in excel hebben regio=0 voor exterior. RegioUnit heeft geen exterior, dus +1
+	attribute<claimHa>      Total_RandstadIntermediatePeripheral   (RandstadIntermediatePeripheral) := Current_RandstadIntermediatePeripheral + Claim_RandstadIntermediatePeripheral;
+	
+	// hack om landsdeel claims te converteren naar provincies
+	attribute<claimHa>      Current_Provincie                                           (Provincie) := ='sum(Current_situation/current_landuse/'+lu_name+', provincie/per_domain)';
+	attribute<float64>      Share_Provincie                                             (Provincie) := Current_Provincie / Current_RandstadIntermediatePeripheral[Provincie/Landsdelen_rel];
+	attribute<claimHa>      Claim_Provincie                                             (Provincie) := Claim_RandstadIntermediatePeripheral[Provincie/Landsdelen_rel] * Share_Provincie;
+	attribute<claimHa>      Total_Provincie                                             (Provincie) := Current_Provincie + Claim_Provincie;
+	
+	attribute<claimHa>      Claim                                                       (RegioUnit) := ='Claim_'+ModelParameters/RegioUnit_str;
+	attribute<claimHa>      Total                                                       (RegioUnit) := ='Total_'+ModelParameters/RegioUnit_str;
+	attribute<OperatorType> Operator                                                    (RegioUnit) := const(1, RegioUnit, OperatorType);
+	attribute<EUR_M2>       logAj                                                       (RegioUnit) := const(0, RegioUnit, Eur_m2);
+}
+``` 
+</detail>
+
+
+
 4. Run and compare. Recalculate and open the result. The regional pattern of the claims is now finer. Compare to Task 1: the same total demand is now distributed across more regions.
 
 Reflection: try a different CBS level (COROP or municipality) by changing the `RegioUnit` and rerunning. What happens to the result as the regions get smaller? Where do you start to see the limits of the available data?
