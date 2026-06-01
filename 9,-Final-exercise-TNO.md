@@ -69,11 +69,11 @@ Checkpoint: You have a result map and at least one reference number written down
 
 ### Task 2: Add a new suitability factor (Modules 1c, 1d, 2)
 
-This is the most contained extension and a good warm-up. You add one new input layer and let it influence where a class is allocated.
+This is the most contained extension and a good warm-up. You add one new input layer and let it influence where a land-use class is allocated.
 
-The supplied configuration contains an extra input layer in `SourceData` that is not yet used, for example, a distance-to-motorway grid or a groundwater layer. You will normalise it and add it to the suitability of one class.
+The supplied configuration contains an extra input layer in `data` that is not yet used, for example, a sand thickness layer. You will normalise it and add it to the suitability of one class.
 
-1. Add data. Open the new layer in `SourceData` and view it on the grid. Make sure it is defined on the same domain as the other suitability inputs. If it is a polygon or point source, rasterise it to the grid first (module 2).
+1. Add data. Open the new layer in the `data/current_situation/thematic_maps/naturelandscape` and view it on the grid. Make sure it is defined on the same domain as the other suitability inputs. If it is a polygon or point source, rasterise it to the grid first (module 2).
 2. Normalise it. A suitability contribution is a comparable score, not a raw value. Convert the raw layer to a score on a fixed range, for example, 0 to 1. Think about direction. If a high raw value means less suitable (for example, distance to a desired feature), invert the score with `1f - factor_score`.
 3. Wire it into suitability. Open the suitability definition of the class you want to influence (for example, the residential or the working class) and add your normalised factor as an extra weighted term. 
 4. Run and compare. Recalculate, open the allocation result, and compare it to your Task 1 reference. Where did the allocation of this class move towards or away from?
