@@ -128,11 +128,11 @@ Template Claims_per_LU_T
 	attribute<claimHa>      Claim_RandstadIntermediatePeripheral   (RandstadIntermediatePeripheral) := ='rjoin(id(RandstadIntermediatePeripheral)+1,Read_Excel/'+lu_name+'/RstIntPer[uint32], Read_Excel/'+lu_name+'/'+scenario_name_short+'[claimHa])'; //claims in excel hebben regio=0 voor exterior. RegioUnit heeft geen exterior, dus +1
 	attribute<claimHa>      Total_RandstadIntermediatePeripheral   (RandstadIntermediatePeripheral) := Current_RandstadIntermediatePeripheral + Claim_RandstadIntermediatePeripheral;
 	
-	// hack om landsdeel claims te converteren naar provincies
-	attribute<claimHa>      Current_Provincie                                           (Provincie) := ='sum(Current_situation/current_landuse/'+lu_name+', provincie/per_domain)';
-	attribute<float64>      Share_Provincie                                             (Provincie) := Current_Provincie / Current_RandstadIntermediatePeripheral[Provincie/Landsdelen_rel];
-	attribute<claimHa>      Claim_Provincie                                             (Provincie) := Claim_RandstadIntermediatePeripheral[Provincie/Landsdelen_rel] * Share_Provincie;
-	attribute<claimHa>      Total_Provincie                                             (Provincie) := Current_Provincie + Claim_Provincie;
+	// hack om landsdeel claims te converteren naar Provinces
+	attribute<claimHa>      Current_Province                                             (Province) := ='sum(Current_situation/current_landuse/'+lu_name+', Province/per_domain)';
+	attribute<float64>      Share_Province                                               (Province) := Current_Province / Current_RandstadIntermediatePeripheral[Province/Landsdelen_rel];
+	attribute<claimHa>      Claim_Province                                               (Province) := Claim_RandstadIntermediatePeripheral[Province/Landsdelen_rel] * Share_Province;
+	attribute<claimHa>      Total_Province                                               (Province) := Current_Province + Claim_Province;
 	
 	attribute<claimHa>      Claim                                                       (RegioUnit) := ='Claim_'+ModelParameters/RegioUnit_str;
 	attribute<claimHa>      Total                                                       (RegioUnit) := ='Total_'+ModelParameters/RegioUnit_str;
@@ -140,9 +140,10 @@ Template Claims_per_LU_T
 	attribute<EUR_M2>       logAj                                                       (RegioUnit) := const(0, RegioUnit, Eur_m2);
 }
 
+
 ----
 
-unit<UInt32> Provincie := CBS_Gebiedsindelingen/Provincie_gegeneraliseerd
+unit<UInt32> Province := CBS_Gebiedsindelingen/Provincie_gegeneraliseerd
 , Descr = "CBS Provincie indeling"
 {
 	attribute<rdc_meter>      geometry                                 (poly) := CBS_Gebiedsindelingen/Provincie_gegeneraliseerd/geometry;
@@ -158,6 +159,18 @@ unit<UInt32> Provincie := CBS_Gebiedsindelingen/Provincie_gegeneraliseerd
 													, null_u
 												);
 	container V := for_each_nedv(name, string(id(.))+'[..]', void, .);
+}
+
+unit<UInt32> COROP     := CBS_Gebiedsindelingen/coropgebied_gegeneraliseerd
+, Descr = "CBS COROP indeling"
+{
+	attribute<rdc_meter>      geometry                                 (poly) := CBS_Gebiedsindelingen/coropgebied_gegeneraliseerd/geometry[rdc_meter];
+	attribute<String>         Label                                           := statnaam;
+	attribute<String>         name                                            := AsItemName(statnaam);
+	attribute<.>              Per_rdc_100m                         (rdc_100m) := poly2grid(geometry, rdc_100m);
+	attribute<.>              per_domain                             (domain) := poly2grid(geometry, domain);
+	
+	attribute<RandstadIntermediatePeripheral>     Landsdelen_rel := point_in_polygon(centroid_or_mid(geometry), RandstadIntermediatePeripheral/geometry);
 }
 
 
