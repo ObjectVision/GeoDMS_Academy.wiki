@@ -140,7 +140,9 @@ Template Claims_per_LU_T
 	attribute<EUR_M2>       logAj                                                       (RegioUnit) := const(0, RegioUnit, Eur_m2);
 }
 ``` 
-</detail>
+
+
+</details>
 
 
 
