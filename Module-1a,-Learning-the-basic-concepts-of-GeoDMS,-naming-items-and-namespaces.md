@@ -56,7 +56,7 @@ In this exercise, you will learn how to name tree items correctly and how to res
 
 * Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip it to a project folder such as *C:/prj/GeoDMSAcademy*.
 * Open *exercise.dms* (in the `GeoDMS_Academy/basics_naming_items/cfg` subfolder) in both a **text editor** (to read and edit the configuration) and the **GeoDMS GUI** (to see the results and errors).
-* In the GeoDMS GUI, open the items under `Results/province`. You will notice that some items appear **in red**. Red items indicate a configuration error — usually that an item refers to another item that cannot be found. Hover over a red item or check the Detail Page at the bottom of the GUI for the error message.
+* In the GeoDMS GUI, open the items under `Results/province`. You will notice that some items appear **in red**. Red items indicate a configuration error — usually that an item refers to another item that cannot be found. Hover over a red item or check the Detail Page at the right, or look in the event log at the bottom of the GUI for the error message.
 
 The errors are intentional. You are asked to fix the following two issues:
 
