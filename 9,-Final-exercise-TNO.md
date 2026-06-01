@@ -139,6 +139,28 @@ Template Claims_per_LU_T
 	attribute<OperatorType> Operator                                                    (RegioUnit) := const(1, RegioUnit, OperatorType);
 	attribute<EUR_M2>       logAj                                                       (RegioUnit) := const(0, RegioUnit, Eur_m2);
 }
+
+----
+
+unit<UInt32> Provincie := CBS_Gebiedsindelingen/Provincie_gegeneraliseerd
+, Descr = "CBS Provincie indeling"
+{
+	attribute<rdc_meter>      geometry                                 (poly) := CBS_Gebiedsindelingen/Provincie_gegeneraliseerd/geometry;
+	attribute<String>         Label                                           := statnaam;
+	attribute<String>         name                                            := replace(AsItemName(statnaam), 'Fryslân', 'Friesland');
+	attribute<.>              Per_rdc_100m                         (rdc_100m) := poly2grid(geometry, rdc_100m);
+	attribute<.>              per_domain                             (domain) := poly2grid(geometry, domain);
+	
+	attribute<RandstadIntermediatePeripheral>     Landsdelen_rel := switch(
+													case(id(.) == v/Groningen || id(.) == v/Drenthe || id(.) == v/Zeeland || id(.) == v/Limburg || id(.) == v/Friesland || id(.) == v/Overijssel, RandstadIntermediatePeripheral/v/Peripheral)
+													, case(id(.) == v/Gelderland  || id(.) == v/Noord_Brabant || id(.) == v/Flevoland, RandstadIntermediatePeripheral/v/Intermediate)
+													, case(id(.) == v/Noord_Holland || id(.) == v/Zuid_Holland || id(.) == v/Utrecht, RandstadIntermediatePeripheral/v/Randstad)
+													, null_u
+												);
+	container V := for_each_nedv(name, string(id(.))+'[..]', void, .);
+}
+
+
 ``` 
 
 
