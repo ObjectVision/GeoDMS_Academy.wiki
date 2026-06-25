@@ -140,7 +140,7 @@ In this exercise, you will make calculations on attributes of the same domain.
 
 First try to figure it out yourself. The reference solution is available in *result.dms* in the same `cfg` subfolder.
 
-* If you are familiar with Python, see also [[GeoDMS through Python: Module 1]].
+* If you are familiar with Python, see also [GeoDMS through Python](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-through-Python).
 ---
 
 Go to **previous** module: [[Module 0, Install GeoDMS GUI and setup a configuration]]
