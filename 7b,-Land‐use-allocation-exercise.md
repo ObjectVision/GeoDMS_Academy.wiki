@@ -33,13 +33,22 @@ Now that you understand the impact of suitability factors, it is time to look in
 
 1. Save the predominant land-use map to, for example, a Word document. Then, change the claim for a region for a scenario and run again. What are the impacts?
 
-## Assignment 3. Adding an additional suitability factor
+## Assignment 3. Using restriction layers as suitability factors
 
-Now that you understand the interplay of suitability and regional demand, we can think more in terms of policy analysis. An increasingly important factor in residential development in the Netherlands is climate adaptation. So, we want to investigate the impact of a policy measure, such as not building on too wet, too weak, or too subsidence-prone soils, or in flood-prone areas. 
+Now that you understand the interplay of suitability and regional demand, we can think more in terms of policy analysis. An increasingly important factor in residential development in the Netherlands is climate adaptation. So, we want to investigate the impact of a policy measure, such as not building on too wet, too weak, or too subsidence-prone soils, or in flood-prone areas.
 
-1. First, add a few new grid layers called TooWetSoil.tif, TooWeakSoil.tif, TooSubsidenceProneSoil.tif, and TooMuchFloodDanger.tif, which are located in ...\lus_demo\data\Current_situation\Thematic_maps\Water, and add them to /Current_Situation/Thematic_maps/Water. What value type are these layers? How can you discern that?
-2. Now how to use this data set? Of course, add it to the suitability factors (e.g. /Scenario_Components/Local_Suitability/A1_GE/residential). What value should you give this?
-3. Now, determine the impact of this policy measure. Hint: look here /Simulations/A1_GE/Results/Continuous/Evaluation/Floodrisk/Result/LU_Damage.
+The model already contains the grid layers we need for this:
+
+- The soil layers (read from TooWetSoil.tif, TooWeakSoil.tif and TooSubsidenceProneSoil.tif in ...\lus_demo\data\Current_situation\Thematic_maps\NatureLandscape) are configured as the attributes *IsWetSoil*, *IsWeakSoil* and *IsSubsidenceProne* in /Current_Situation/Thematic_maps/NatureLandscape.
+- The flood danger layers (read from WaterDepth_cm.tif and FloodHazardZones.tif in ...\lus_demo\data\Current_situation\Thematic_maps\Safety) are configured as *floodWaterdepth*, *FloodHazardZones* and *HasFloodHazard* in /Current_Situation/Thematic_maps/Safety.
+
+1. First, inspect these layers in the TreeView and view them on the map. What value type do these layers have? How can you discern that? Hint: look at the detail pages in the GeoDMS GUI, or find the attribute declarations in ...\lus_demo\cfg\demo\Current_situation\thematic_maps.dms.
+2. Now how to use these data sets? They are already present as suitability factors in the scenario scripts (e.g. /Scenario_Components/Local_Suitability/A1_GE/residential in A1.dms), but with a weight of 0.0 [Eur_M2], so they currently have no effect at all. For example:
+   ```
+   -  0.0 [Eur_M2] * NatureLandscape/IsWetSoil[Float64]
+   ```
+   Implement the policy measure by giving these factors a clearly negative weight for the urban land-use types. What value should you give them? And should a yes/no layer such as *IsWetSoil* get the same weight as a rescaled continuous one such as *floodWaterdepth*?
+3. Now, determine the impact of this policy measure by rerunning the simulation and comparing the results before and after the change. Hint: look here /Simulations/A1_GE/Results/Continuous/Evaluation/Floodrisk/Result/LU_Damage.
 
 ## Assignment 4. Add your own additional suitability factor
 

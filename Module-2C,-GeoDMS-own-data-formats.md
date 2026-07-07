@@ -142,6 +142,21 @@ The `(..)` notation refers to the grandparent (`write_municipalities`) as the do
 
 If you are starting a new project on GeoDMS v18 or later, use MMD. If you are working with an existing FSS-based project or need compatibility with older GeoDMS versions, stick with FSS.
 
+## strategic decoupling
+
+The preprocessing pipeline from the introduction has a name in GeoDMS practice: **strategic decoupling**. Instead of one long calculation chain from raw source files to final results, you deliberately cut the chain in two: a preparation part that writes stable intermediates to MMD or FSS once, and a model part that reads those files back and calculates onwards from there.
+
+The word *strategic* matters. Once written, the file on disk is just a data source: the GeoDMS does not track that it was once derived from your raw inputs. There is **no automatic invalidation**. If the source data or the preprocessing expressions change, the files keep their old contents until you re-run the write step yourself. Refreshing a decoupled intermediate is a deliberate step in your workflow, not something that happens behind your back.
+
+That makes decoupling a good fit for some parts of a project and a poor fit for others:
+
+* **Do decouple** stable, expensive preprocessing: source data integration, conversions of large input files, transformations that rarely change. You write them once, and every subsequent run starts from the fast native format.
+* **Do not decouple** the parts you are actively developing. As long as an expression still changes daily, you would have to remember to re-run the write step after every edit, and a forgotten refresh means silently calculating with stale data.
+
+Within a single session you do not need decoupling at all: the GeoDMS tracks dependencies, calculates lazily and never computes the same result twice. Decoupling pays off *between* runs, and between colleagues who share the same prepared data.
+
+For the reasoning behind this design and how production models organise their write and read containers, see [strategic decoupling](https://github.com/ObjectVision/GeoDMS/wiki/Strategic-decoupling) on the GeoDMS wiki.
+
 ## try it yourself!
 
 * Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) if you have not done so already, and unzip it to `C:/prj/GeoDMSAcademy`.
@@ -152,6 +167,7 @@ The exercise file already contains the source data configurations from Module 2A
 1. Add a `Preprocessing` container that writes key attributes from the municipality CSV and the COROP shapefile to MMD (or FSS if you are on GeoDMS v17 or earlier). Include at least the geometry and one numeric attribute for each dataset.
 2. Trigger the export in the GeoDMS GUI. Verify the output files appear in your LocalData folder.
 3. Add a `Model` container that reads back the same data from the MMD/FSS files instead of from the original source files. Verify the data is identical.
+4. Strategic decoupling in action: add an extra attribute to the `Preprocessing` container, but do not trigger the export yet. Notice that the `Model` container keeps reading the old file contents; nothing recalculates automatically. Only after you re-trigger the write (as in step 2) does the new attribute reach the read side. This deliberate refresh is exactly the point of the strategic decoupling section above.
 
 The reference solution is in `result.dms` in the same `cfg` subfolder.
 
@@ -160,4 +176,4 @@ The reference solution is in `result.dms` in the same `cfg` subfolder.
 
 Go to **previous** module: [[Module 2B, Storing different data sources]]
 
-Go to **next** module: [[Module 3, Meta scripting ‐ templates and for_each]]
+Go to **next** module: [[Module 2D, GeoDMS and Python]]

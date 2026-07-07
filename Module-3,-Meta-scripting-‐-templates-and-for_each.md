@@ -241,7 +241,7 @@ attribute<woning> result (AllocRegio) := = condition ? 'OtherItem' : 'const(0[wo
 
 When debugging, always check **General > CalculationRule** in the Detail Page first — it shows you the direct expression that was generated and evaluated.
 
-*Reading tip: for more information, see the page: [error tracking in indirect expressions](https://github.com/ObjectVision/GeoDMS/wiki/Error-tracking-in-indirect-expressions)*
+*Reading tip: for more information, see the page: [error tracking in indirect expressions](https://github.com/ObjectVision/GeoDMS/wiki/Error-tracking-in-indirect-expressions); for the general debugging workflow (reading errors, FailReason, testing intermediate items), see [[Module 1e, Learning the basic concepts of GeoDMS, reading errors and debugging]]*
 
 ### be aware: performance
 

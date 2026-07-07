@@ -58,6 +58,8 @@ In this exercise, you will learn how to name tree items correctly and how to res
 * Open *exercise.dms* (in the `GeoDMS_Academy/basics_naming_items/cfg` subfolder) in both a **text editor** (to read and edit the configuration) and the **GeoDMS GUI** (to see the results and errors).
 * In the GeoDMS GUI, open the items under `Results/province`. You will notice that some items appear **in red**. Red items indicate a configuration error — usually that an item refers to another item that cannot be found. Hover over a red item, check the Detail Pages on the right, or look in the event log at the bottom of the GUI for the error message.
 
+*Reading tip: reading error messages and debugging systematically is covered in depth in [[Module 1e, Learning the basic concepts of GeoDMS, reading errors and debugging]]*
+
 The errors are intentional. You are asked to fix the following two issues:
 
 1. **Naming errors**: some tree item names in the configuration do not follow the naming rules. Identify and correct them.

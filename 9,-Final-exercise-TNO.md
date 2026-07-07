@@ -74,7 +74,7 @@ This is the most contained extension and a good warm-up. You add one new input l
 The supplied configuration contains an extra input layer in `data` that is not yet used, for example, a sand thickness layer. You will normalise it and add it to the suitability of one class.
 
 1. Add data. Open the new layer in the `data/current_situation/thematic_maps/naturelandscape` and view it on the grid. Make sure it is defined on the same domain as the other suitability inputs. If it is a polygon or point source, rasterise it to the grid first (module 2).
-2. Normalise it. A suitability contribution is a comparable score, not a raw value. Convert the raw layer to a score on a fixed range, for example, 0 to 1. Think about direction. If a high raw value means less suitable (for example, distance to a desired feature), invert the score with `1f - factor_score`.
+2. Normalise it. A suitability contribution is a comparable score, not a raw value. Convert the raw layer to a score on a fixed range, for example, 0 to 1. Think about direction. If a high raw value means less suitable (for example, distance to a desired feature), invert the score with `1f - factor_score`. And check your units: open your factor score in the Detail Pages and look at its values unit and metric. The raw layer carries the unit of whatever it measures; the score you feed into the suitability should not. If the metric still shows, say, metres, step 3 would be adding metres to scores, and this factor would drown out, or vanish next to, the others.
 3. Wire it into suitability. Open the suitability definition of the class you want to influence (for example, the residential or the working class) and add your normalised factor as an extra weighted term. 
 4. Run and compare. Recalculate, open the allocation result, and compare it to your Task 1 reference. Where did the allocation of this class move towards or away from?
 
@@ -232,5 +232,11 @@ Sketch the four touch points (classification, start state, suitability, claim, o
 | 3 | Switching the allocation region, deriving claims | Allocation region and claims |
 | 4 | Adding a land-use class end to end | Classification, start state, suitability, claims |
 | 5 | Translating the recipe to your own case | All of the above |
+
+---
+
+Go to **previous** module: [[8, Final exercise Deltares]]
+
+Go to **next** module: [[Module 10, Starting your own project]]
 
 

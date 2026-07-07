@@ -44,6 +44,8 @@ attribute<meter2> Opp := count(per_rdc_25m, per_rdc_25m)[float64] * rdc_25m/NrMe
 ```
 Add an attribute `Opp_km2` that expresses this in km².
 
+Check your units: give `Opp_km2` a proper km² values unit and verify in the Detail Pages that its metric indeed shows km². Going from m² to km² is a factor of 1,000,000, not 1,000; with a bare division the wrong factor still produces plausible-looking numbers, while a declared metric lets the GeoDMS flag the mismatch for you.
+
 Open `Dijkringen` in a table view. Which dike ring area is the largest?
 
 ---

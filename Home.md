@@ -39,14 +39,16 @@ The Academy is structured so that you build up knowledge module by module. You c
   * **1b** explains the unit system (value types and metrics)
   * **1c** shows how to work across multiple domain units using relations, lookups and aggregations
   * **1d** covers classification and visualisation styles for thematic maps
-* **Module 2** covers reading and writing data in various formats (shapefiles, CSV, rasters, and the native GeoDMS formats FSS and MMD).
+  * **1e** teaches you to read error messages and debug a configuration systematically
+* **Module 2** covers reading and writing data in various formats (shapefiles, CSV, rasters, parquet, and the native GeoDMS formats FSS and MMD), and how to combine the GeoDMS with Python.
 * **Module 3** introduces meta scripting: templates, indirect expressions and `for_each` to write reusable and scalable configurations.
 * **Module 4** covers (spatial) selections, building geometric relations, measuring geometry properties, constructing and manipulating geometries, and converting coordinate systems.
 * **Module 5** shows how to work with grid domains, convert between vector and grid representations, perform neighbourhood operations, and navigate grid coordinates.
 * **Module 6** goes into network calculations (road and public transport).
 * **Module 7** presents the discrete land-use allocation using the Land Use Scanner demo version, with two appendices on its background and scenarios.
 * **Modules 8 and 9** are final exercises: two realistic capstone cases (Deltares and TNO) in which you combine everything you learned.
+* **Module 10** shows how to leave the ready-made exercises behind and start your own project from scratch.
 
-The **Deepening** section contains supplementary material on specific topics, such as building your own network dataset.
+The **Deepening** section contains supplementary material on specific topics, such as building your own network dataset and understanding performance and memory.
 
 ---

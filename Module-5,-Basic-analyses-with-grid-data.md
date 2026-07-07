@@ -266,7 +266,7 @@ Work through the following exercises:
 2. **Aggregate**: for each COROP region, compute the share of cells with land-use class 1 (residential). Which COROP has the highest residential share?
 3. **Neighbourhood potential**: define a circular kernel with a 500m radius (5 cells at 100m resolution). Use `potential` to compute the number of residential cells within 500m of each grid cell. Visualise the result as a continuous map.
 4. **Diversity**: compute the land-use diversity within a 300m neighbourhood (3-cell radius). Which areas show the highest diversity?
-5. **District**: identify connected patches of a single land-use class of your choice. Compute the area of each patch (count of cells multiplied by cell area). What is the largest contiguous patch?
+5. **District**: identify connected patches of a single land-use class of your choice. Compute the area of each patch (count of cells multiplied by cell area). What is the largest contiguous patch? Check your units: open the patch area attribute in the [Detail Pages](https://github.com/ObjectVision/GeoDMS/wiki/Detail-pages) and verify that its values unit carries an area metric (m² or km²). If the metric is missing, you multiplied by a bare number instead of the cell area, and your largest patch is really a cell count in disguise.
 
 The reference solution is in `result.dms` in the same `cfg` subfolder.
 

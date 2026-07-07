@@ -61,6 +61,26 @@ A few things to note:
 
 Other non-spatial formats (`.dbf`, `.xml`, `.txt`) are read in the same way with `gdal.vect`. For databases such as PostGIS, different StorageManagers apply; see the links at the end of this page.
 
+## non-spatial data: Parquet
+
+For larger tables, [Apache Parquet](https://github.com/ObjectVision/GeoDMS/wiki/Parquet) is an efficient alternative to CSV. Parquet is a columnar, binary format: the data is compressed and the value type of each column is stored in the file itself. Reading uses the same `gdal.vect` StorageManager; the `.parquet` extension is enough for the GeoDMS to select the matching GDAL driver:
+
+```
+unit<uint32> municipality_parquet
+:   StorageName     = "%ProjDir%/Data/municipality.parquet"
+,   StorageType     = "gdal.vect"
+,   StorageReadOnly = "True"
+{
+}
+```
+
+Two differences from CSV:
+
+* Columns arrive with the value type stored in the file (for example `uint32` or `float64`) instead of as `string`, so type conversions are rarely needed.
+* The unit body can stay empty: all columns from the file are read and become available under their own names. Declare attributes explicitly only if you want to rename or convert them.
+
+Parquet is also the recommended format for exchanging tabular data with Python (`pandas`, `pyarrow`). That story is covered in [[Module 2D, GeoDMS and Python]].
+
 ## spatial data: vector
 
 Spatial data comes in two fundamental types: **vector** and **grid**. Vector data stores explicit coordinates in a feature attribute; grid data uses a two-dimensional domain where each cell has an implicit position.

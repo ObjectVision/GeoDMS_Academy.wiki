@@ -71,11 +71,44 @@ The same pattern applies to other GDAL write formats. Change the `StorageType` a
 | ESRI Shapefile | `gdalwrite.vect` | `.shp` |
 | GeoPackage | `gdalwrite.vect` | `.gpkg` |
 | CSV | `gdalwrite.vect` | `.csv` |
+| Parquet | `gdalwrite.vect` | `.parquet` |
 | GeoTiff | `gdalwrite.grid` | `.tif` |
 
 For GeoTiff output, the domain unit must be a two-dimensional grid unit (same as when reading). The grid projection information is written automatically based on the domain unit's coordinate configuration.
 
 New formats are added with new GeoDMS releases. For example, the Apache Arrow format (`.arrow`, `.feather`) was added as an efficient alternative to CSV for large tabular datasets.
+
+## exporting a Parquet file
+
+For tabular results, [Apache Parquet](https://github.com/ObjectVision/GeoDMS/wiki/Parquet) is an efficient alternative to CSV: the data is compressed and the value type of each column is stored in the file itself, so a reading process gets correctly typed columns without extra metadata files. The write configuration is the same as for a shapefile, with a `.parquet` extension in the StorageName:
+
+```
+unit<uint32> MunicipalityExport := SourceData/municipality
+,   StorageName = "%LocalDataProjDir%/municipality.parquet"
+,   StorageType = "gdalwrite.vect"
+{
+   attribute<string> name           := SourceData/municipality/municipalityname;
+   attribute<nr_inh> nr_inhabitants := SourceData/municipality/nr_inhabitants;
+}
+```
+
+Attributes of all value types are written, except value types of the point group: a `geometry` attribute cannot be written to a Parquet file. Use Parquet for tabular data and a spatial format such as GeoPackage for geometries.
+
+Parquet is also the recommended format for handing tabular data over to Python (`pandas`, `pyarrow`); see [[Module 2D, GeoDMS and Python]] for the full exchange story.
+
+## export for reporting
+
+Configured StorageManagers are the right tool for reproducible data deliveries, but for a report you often just need a map as an image and a table in Excel. The GeoDMS GUI has direct tools for this; no configuration is needed.
+
+**map view to image**
+
+* Open a map view and click the copy tool in the toolbar: it copies the visible contents of the viewport as an image to the clipboard. Paste it directly into Word or PowerPoint. The layer control (the legend area) is not part of the viewport; copy its contents separately with the layer control copy tool.
+* For print quality output, use the export tool (the save button) in the map view toolbar: it exports the viewport to bitmap file(s) in your `%LocalDataProjDir%` folder, using the current region of interest. The files are named after the exported item with a row and column suffix, because large or high resolution exports are split into multiple `.bmp` tiles. Settings such as DPI, paper size and scale can be configured in a container named `ExportSettings`; without one, defaults are used (600 dpi). Legends and map titles are not included in these bitmaps; compose the final figure in your report software. See [Export viewports](https://github.com/ObjectVision/GeoDMS/wiki/Export-viewports) for all parameters.
+
+**table to Excel**
+
+* Open a table view and click the copy tool: it copies the (selected) data as semicolon delimited text to the clipboard, ready to paste into a spreadsheet. The export tool (the save button) saves the whole table as a semicolon delimited `.csv` file in your `%LocalDataProjDir%` folder, named after the exported item.
+* Alternatively, right-click a data item or container in the TreeView and choose **Export Primary Data**. In the dialog you select the folder, the file name and the format (CSV for tables); the resulting file name(s) are shown before you press Export. See [Export primary data](https://github.com/ObjectVision/GeoDMS/wiki/Export-primary-data) for a description of this dialog.
 
 ## try it yourself!
 
@@ -85,8 +118,10 @@ Use the project from Module 2A (`GeoDMS_Academy/data_sources/cfg/exercise.dms`).
 2. Add an `Export` container to the configuration.
 3. Inside `Export`, configure writing the station data to a new shapefile in `%LocalDataProjDir%`. Include at least the geometry and the station name attribute.
 4. Trigger the export in the GeoDMS GUI by double-clicking the export unit. Verify the output file appears in your LocalData folder.
+5. Optional: add a second export unit that writes the station name attribute (without the geometry) to a `.parquet` file. Trigger it and verify the file appears.
+6. Optional: open a map view of the stations and copy it to the clipboard with the copy tool, then paste it into a document. Do the same for the table with the table copy tool and paste the result into a spreadsheet.
 
-The reference solution is in `result.dms` in the same `cfg` subfolder. See the `Export` container.
+The reference solution is in `result.dms` in the same `cfg` subfolder. See the `Export` container. The optional steps are not part of the reference solution.
 
 ---
 

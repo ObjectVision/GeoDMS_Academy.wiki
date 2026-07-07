@@ -140,4 +140,4 @@ The reference solution is in *result.dms* in the same `cfg` subfolder.
 
 Go to **previous** module: [[Module 1c, Learning the basic concepts of GeoDMS, calculations over multiple domains]]
 
-Go to **next** module: [[Module 2, Loading and storing data sources]]
+Go to **next** module: [[Module 1e, Learning the basic concepts of GeoDMS, reading errors and debugging]]

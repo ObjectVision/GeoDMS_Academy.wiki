@@ -158,11 +158,37 @@ Try it yourself! Look through the impedance documentation in [impedance options,
 
 Instead of looking at the travel time to multiple destinations, we may also be interested in finding the nearest destination and getting feedback on how long it takes to travel there.
 
-Instead of using the *impedance_matrix*, we now use the *impedance_table* variant:
+Instead of using the *impedance_matrix*, we now use the *impedance_table* variant. This variant differs from the matrix variants in two ways (see [Impedance functions](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-functions)):
+
+1.  All startPoints are considered to belong to a **single** origin zone.
+2.  The result is not a unit with od-pairs, but a single [attribute](https://github.com/ObjectVision/GeoDMS/wiki/Attribute): for each node in the network, it contains the impedance of the shortest route from the *nearest* startPoint.
+
+That is exactly what we need here, with one twist: we configure the *train stations* as the startPoints. Since our network is bidirectional (apart from the motorways, which the *link_flag* argument takes care of), the travel time from the nearest station to a node is the same as the travel time from that node to the nearest station.
+
+The options string only needs the sections *bidirectional(link_flag)* and *startPoint(Node_rel)*. After the three obligatory arguments (the impedance, F1 and F2) follow the two additional arguments announced between brackets: the *link_flag* condition and the index numbers of the origin nodes:
 
 ```
-impedance_table('bidirectional(link_flag);startPoint(Node_rel)
+attribute<s> TT_nearest_station (NetworkSpec/NodeSet) :=
+impedance_table('bidirectional(link_flag);startPoint(Node_rel)'
+  , NetworkSpec/impedance
+  , NetworkSpec/F1
+  , NetworkSpec/F2  
+//////
+  ,    NetworkSpec/LinkSet/roadtype!= OSM/roadtype/motorway 
+    && NetworkSpec/LinkSet/roadtype!= OSM/roadtype/motorway_link
+  , NetworkSpec/OrgToDest/nr_orgNode  
+);
 ```
+
+Note that we configure the result as an attribute this time, not as a unit. Since we did not specify any endPoints, every node is considered a separate destination zone. The resulting attribute therefore has the *NodeSet* (the set of unique network nodes that the *MakeNetwork* template created) as its [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/Domain-unit), and the values unit of the impedance argument (seconds) as its [ValuesUnit](https://github.com/ObjectVision/GeoDMS/wiki/ValuesUnit).
+
+The last step is to relate this per-node result back to our population points, using the same node relation we used before as an [index](https://github.com/ObjectVision/GeoDMS/wiki/Lookup):
+
+```
+attribute<s> TT_nearest_station_per_dest (dest) := TT_nearest_station[NetworkSpec/OrgToDest/nr_destNode];
+```
+
+Double-click on this item and check the result in the map view: for each population point, the car travel time to the nearest intercity train station. For more background on this application, see [Impedance example origin to nearest destination](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-example-origin-to-nearest-destination).
 
 ### What else?
 

@@ -359,7 +359,7 @@ The following functions are related but not covered in detail here:
 
 Work through the following exercises:
 
-1. **Selection**: select all COROP regions whose area exceeds 2000 km². Compute the area first using `area`, then apply `select_with_org_rel`. How many regions remain?
+1. **Selection**: select all COROP regions whose area exceeds 2000 km². Compute the area first using `area`, then apply `select_with_org_rel`. How many regions remain? Before you compare against 2000, check your units: open the area attribute in the [Detail Pages](https://github.com/ObjectVision/GeoDMS/wiki/Detail-pages) and verify that its values unit and metric read km², not m². Comparing the m² attribute against a bare 2000 keeps every region, and the metric on the generic tab is the fastest way to spot that.
 2. **Spatial relation**: use `point_in_polygon` to find the COROP region for each train station. Then aggregate: count the number of stations per COROP region using `sum` and a constant attribute.
 3. **Constructing geometry**: the CSV file `addresses.csv` in the data folder has columns `x_rd` and `y_rd`. Use `point_xy` to add a geometry attribute, then map the addresses in the GUI.
 4. **Buffer and overlay**: create a 5 km buffer around each train station. Use `point_in_polygon` to find which COROP region each buffer centroid falls in (use `centroid_or_mid` on the buffer geometry). Compare this with the direct `point_in_polygon` result from exercise 2.
