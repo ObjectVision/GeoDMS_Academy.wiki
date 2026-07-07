@@ -1,4 +1,4 @@
-[[images/academy.png]] [[images/install.png]]
+![](images/academy.png) ![](images/install.png)
 
 *learning objective: install the GeoDMS, open your first configuration file, and set up your text editor*
 
@@ -17,14 +17,14 @@ A quick note on how the GeoDMS works: your model lives in one or more plain text
 
 All exercises in this Academy are bundled in a single project. Download it once now and use it throughout all modules.
 
-1. Download your first configuration [here](https://www.geodms.nl/downloads/GeoDMS_Academy/geodms_academy_my_first_configuration_20210510.zip)
-2. Unzip it to a folder on your machine, for example `C:/ProjDir/FirstConfig`. This folder is your **ProjDir** (project directory).
-3. Inside, you will find a `cfg` subfolder. The root configuration file for this first exercise is `cfg/basics_my_first_geodms_project.dms`.
+1. Download the Academy project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip)
+2. Unzip it to a folder on your machine, for example `C:/prj/GeoDMSAcademy`. This folder is your **ProjDir** (project directory).
+3. Inside, each exercise has its own subfolder. The root configuration file for this first exercise is `basics_my_first_geodms_project/cfg/basics_my_first_geodms_project.dms`.
 
 Now open the configuration in the GeoDMS GUI:
 
 1. Start the **GeoDMS GUI** (installed in the previous step).
-2. Go to **File > Open Configuration File** and navigate to `basics_my_first_geodms_project.dms`.
+2. Go to **File > Open Configuration** and navigate to `basics_my_first_geodms_project.dms`.
 3. In the **tree view** on the left, find and click the item `my_first_param`. Double-click it to open it in a table view.
 4. If the text is cut off, drag the right edge of the column header to widen it.
 
@@ -50,20 +50,20 @@ For instructions on importing it, see [Setup GeoDMS language file in Notepad++](
 
 **Link the editor to the GUI**
 
-In the GeoDMS GUI, go to **Settings > Local Machine Options** and look at the section: COnfiguration File Editor:
+In the GeoDMS GUI, go to **Settings > Local machine Options** and look at the **Configuration File Editor** section:
 
-![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/SettingsEditor.png)
+![](images/SettingsEditor.png)
 
 * Use the folder button to select your Notepad++ executable, for example `C:/Program Files/Notepad++/Notepad++.exe`.
-* Click **Set default parameters** to automatically fill in the correct launch parameters (`"%F" -n%L` for Notepad++).
+* Click **Set default parameters for editor** to automatically fill in the correct launch parameters (`"%F" -n%L` for Notepad++).
 
 **Test the editor integration**
 
 Select the item `my_first_param` in the tree view and press **Ctrl + E** (or right-click and choose **Open in Editor**). Notepad++ should open the configuration file with the cursor positioned on the line that defines `my_first_param`. If you imported the language file, the file will have syntax highlighting:
 
-![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/Academy_module0_screen2.png)
+![](images/Academy_module0_screen2.png)
 
-Now edit the text `Welcome in the GeoDMS world` to something else, save the file, and reload the configuration in the GUI (**File > Reopen**). You should see your change reflected immediately. This edit-and-reload workflow is the standard way of working with GeoDMS.
+Now edit the text `Welcome in the GeoDMS world` to something else, save the file, and reload the configuration in the GUI (**File > Reopen current Configuration**). You should see your change reflected immediately. This edit-and-reload workflow is the standard way of working with GeoDMS.
 
 ## step 4: configure local data folders
 
@@ -72,11 +72,11 @@ GeoDMS configurations often use two placeholder folders:
 * **%SourceDataDir%**: for read-only source data files (input datasets)
 * **%LocalDataDir%**: for intermediate and output files written by the model
 
-These placeholders map to physical folders on your machine. You configure them under **Tools > Settings > Local machine Options**:
+These placeholders map to physical folders on your machine. You configure them under **Settings > Local machine Options**:
 
-![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/SettingsFolders.png)
+![](images/SettingsFolders.png)
 
-By default, the GeoDMS looks for `D:/SourceData` and `D:/LocalData`. Change these to folders that exist on your machine. We recommend setting `LocalDataDir` to a local drive (not a network drive) for performance.
+By default, the GeoDMS looks for `C:/SourceData` and `C:/LocalData`. Change these to folders that exist on your machine. We recommend setting `LocalDataDir` to a local drive (not a network drive) for performance.
 
 For a broader overview of the folder structure and all available placeholders, see [Folders and Placeholders](https://geodms.nl/docs/folders-and-placeholders.html).
 

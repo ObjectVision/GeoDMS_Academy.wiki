@@ -1,4 +1,4 @@
-![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/academy.png)
+![](images/academy.png)
 
 *learning objective: learning how to use templates, indirect expressions and for_each statements to write reusable and scalable GeoDMS configurations*
 
@@ -47,9 +47,9 @@ Key points:
 - The **case parameters** are configured as the **first subitems** of the template, before any model logic.
 - It is good practice to mark the beginning and end of the case parameters with comments, as shown above.
 - Case parameters are not explicitly marked in the syntax; the convention of using comments makes the configuration much easier to read and maintain.
-- Do not use existing GeoDMS [function names](https://geodms.nl/docs/operators-and-functions.html) as template names.
+- Do not use existing GeoDMS [function names](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions) as template names.
 
-*Reading tip: for more information on case parameters, see the page: [case parameter](https://geodms.nl/docs/case-parameter.html)*
+*Reading tip: for more information on case parameters, see the page: [case parameter](https://github.com/ObjectVision/GeoDMS/wiki/Case-parameter)*
 
 ### default values for case parameters
 
@@ -81,7 +81,7 @@ container Result_Scenario_C := MyTemplate_T('Scenario_C');
 
 Each instantiation creates a separate subtree with all the items defined in the template, but calculated using the supplied case parameter values. This makes it straightforward to compare results across scenarios in the GeoDMS GUI.
 
-*Reading tip: for more information, see the page: [case instantiation](https://geodms.nl/docs/case-instantiation.html)*
+*Reading tip: for more information, see the page: [case instantiation](https://github.com/ObjectVision/GeoDMS/wiki/Case-instantiation)*
 
 ### a practical template example
 
@@ -148,7 +148,7 @@ An indirect expression always starts with a **`=`** character (an equals sign, p
 attribute<bool> total (domain) := ='SomePath/'+ScenarioName+'/SomeAttribute';
 ```
 
-Or create a list within the, for example, the or-operator:
+Or create a list within, for example, the or-operator:
 
 ```
 attribute<bool> total (domain) := ='or(' + asItemList(LandUseTypes/Name) + ')';
@@ -184,7 +184,7 @@ attribute<bool> is_any_type (grid) := ='or(' + asItemList(LandUseTypes/Name) + '
 The helper function `asItemList` joins the values of an attribute into a comma-separated string. The resulting direct expression evaluated by GeoDMS is:
 
 ```
-or(residential, agriculture, nature)
+or(residential, commercial, industrial)
 ```
 
 Adding a new land-use type to the `LandUseTypes` unit automatically includes it in the calculation — without touching the expression itself.
@@ -241,7 +241,7 @@ attribute<woning> result (AllocRegio) := = condition ? 'OtherItem' : 'const(0[wo
 
 When debugging, always check **General > CalculationRule** in the Detail Page first — it shows you the direct expression that was generated and evaluated.
 
-*Reading tip: for more information, see the page: [error tracking in indirect expressions](https://geodms.nl/docs/error-tracking-in-indirect-expressions.html)*
+*Reading tip: for more information, see the page: [error tracking in indirect expressions](https://github.com/ObjectVision/GeoDMS/wiki/Error-tracking-in-indirect-expressions)*
 
 ### be aware: performance
 
@@ -286,6 +286,7 @@ The `options` string controls which arguments the function expects. The possible
 | **t** | template to be instantiated for each new item |
 | **d**[n] | domain unit; optional **n** if units come from a named container |
 | **v**[n] | values unit; optional **n** if units come from a named container |
+| **x** | value type for the generated items: creates **units** instead of attributes |
 | **l** | label property |
 | **d** | description property |
 | **a**[t] | storagename; optional **t** for storage type |
@@ -335,7 +336,7 @@ container FactorData := for_each_ind(
     ,Units                                             // container where values units are found
     ,MetaData/Factors/ValuesUnit                       // values unit (looked up in Units container)
     ,MetaData/Factors/Descr                            // description
-    ,'%sourceDataProjDir%/' + FileName + '.tif'        // storage name per item
+    ,'%sourceDataProjDir%/' + MetaData/Factors/FileName + '.tif' // storage name per item
 );
 ```
 
@@ -360,7 +361,7 @@ template PerYear_T
 
   attribute<uint32> population (gridDomain) 
   : StorageName ="='%SourceDataDir%/pop/'+year_name+'.tif'"
-  , StorageType = "gdal.grid
+  , StorageType = "gdal.grid"
   , StorageReadOnly = "TRUE";
 
   attribute<uint32> pop_per_municipality (municipalities) := sum(population, gridDomain/municipality_rel);
@@ -381,7 +382,7 @@ container Read_Shapefiles := for_each_ind(
 );
 ```
 
-Here `x` specifies the value type directly (rather than looking it up from a container), and `at` sets both the storage name and storage type.
+Here `x` makes `for_each_ind` generate **units** of the given value type (here `uint32`) instead of attributes, and `at` sets both the storage name and storage type.
 
 ### be aware: performance
 
@@ -391,7 +392,7 @@ The evaluation of `for_each` is triggered when the GeoDMS GUI generates the meta
 
 ### asitemname
 
-The attribute used as the `name` argument must contain values that are valid as GeoDMS item names (alphanumeric and underscores only, not starting with a digit). If your names contain spaces or other special characters, use the [`asitemname`](https://geodms.nl/docs/asitemname.html) function to convert them:
+The attribute used as the `name` argument must contain values that are valid as GeoDMS item names (alphanumeric and underscores only, not starting with a digit). If your names contain spaces or other special characters, use the [`asitemname`](https://github.com/ObjectVision/GeoDMS/wiki/AsItemName) function to convert them:
 
 ```
 container results := 
@@ -420,7 +421,7 @@ template ScenarioAnalysis_T
 
   attribute<float32> suitability (gridDomain) 
   : StorageName ="='%ProjDir%/suitability/'+scenario_name +'.tif'"
-  , StorageType = "gdal.grid
+  , StorageType = "gdal.grid"
   , StorageReadOnly = "TRUE";
 
   attribute<float32> mean_suitability_per_region (regions) :=
@@ -449,7 +450,7 @@ template ScenarioAnalysis_T
   : StorageName ="=scenario_type == 'baseline' 
                     ? '%ProjDir%/baseline/'+scenario_name +'.tif'
                     : '%ProjDir%/projections/'+scenario_name +'.tif'"
-  , StorageType = "gdal.grid
+  , StorageType = "gdal.grid"
   , StorageReadOnly = "TRUE";
 
   attribute<float32> mean_suitability_per_region (regions) :=
@@ -457,7 +458,7 @@ template ScenarioAnalysis_T
 }
 ```
 
-Note the doubled single quotes (`''`) inside the indirect expression string — this is how you include a literal single quote inside a string that is itself delimited by single quotes.
+Note that the indirect expression lives inside the double-quoted property value; the single quotes inside it delimit the fixed string parts, such as `'baseline'` and the path fragments.
 
 ---
 

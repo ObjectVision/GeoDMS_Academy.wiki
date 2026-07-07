@@ -86,7 +86,7 @@ Checkpoint: the new factor appears in the suitability map of your chosen class, 
 
 ### Task 3: Add a finer allocation region (Modules 1c, 2)
 
-TNO wants claims at the province, COROP or municipality level instead of the three zones. Here, you switch the allocation region to a finer CBS area classification and supply claims at that level. Download a geopackage of the regions [here](https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-Data/cbs-gebiedsindelingen).
+TNO wants claims at the province, COROP or municipality level instead of the three zones. Here, you switch the allocation region to a finer CBS area classification and supply claims at that level. Download a geopackage of the regions [here](https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/cbs-gebiedsindelingen).
 
 1. Add data to `/Geography/RegionalUnits`. Confirm the finer region (for example, province) is read in and rasterised to the grid, so that every cell has a region. Open it on the map. 
 

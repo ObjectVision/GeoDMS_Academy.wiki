@@ -1,4 +1,4 @@
-[[images/academy.png]] [[images/class.png]]
+![](images/academy.png) ![](images/class.png)
 
 *learning objective: learning how to classify data and configure visualisation styles for thematic maps*
 
@@ -55,7 +55,7 @@ attribute<province_size> size_rel (province) :=
 
 This creates a new attribute `size_rel` in the `province` domain. Its values are index numbers into the `province_size` class unit — in effect, a relation from `province` to `province_size`. When this attribute is displayed in a map view, the GeoDMS uses the `BrushColor` defined in `province_size` to colour each province.
 
-Note: `(.)` in an expression context refers to the parent item of the current item as the domain unit. You may encounter this in nested configurations where the parent unit is the implied domain.
+Note: `(.)` in a domain specification refers to the parent item of the current item as the domain unit. You may encounter this in nested configurations where the parent unit is the implied domain.
 
 The explicit relation can also be reused for other purposes, such as aggregating data by class.
 
@@ -89,7 +89,7 @@ The `DialogType` property tells the GeoDMS GUI how to use each attribute in a cl
 | `"SymbolColor"` | colour for point symbols |
 | `"LabelText"` | text shown in the legend |
 
-Visualisation styles differ for point, arc, polygon, and grid data. It is important to match the style type to the geometry type of the data you are visualising. See [visualisation styles](https://geodms.nl/docs/visualisation-style.html) for the full reference. The property LabelText is unnecessary to configure if the attribute is already called `Label` and if you are in the place of domain definition.
+Visualisation styles differ for point, arc, polygon, and grid data. It is important to match the style type to the geometry type of the data you are visualising. See [visualisation styles](https://geodms.nl/docs/visualisation-style.html) for the full reference. The `LabelText` property does not need to be configured if the attribute is already named `Label` and is configured as a direct subitem of the domain unit.
 
 ## class units versus code units
 
@@ -117,7 +117,7 @@ If the number of codes is known, configure `nrofrows` explicitly rather than usi
 
 ```
 attribute<EnergyLabel> energy_label_rel (vbo) :=
-    rlookup(vbo/energy_label_code, EnergyLabel/LabelText);
+    rlookup(vbo/energy_label_code, EnergyLabel/Label);
 ```
 
 *Class units classify numeric data into ranges; code units define fixed sets of categories.*

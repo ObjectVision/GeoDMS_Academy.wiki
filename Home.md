@@ -1,4 +1,4 @@
-[[images/academy.png]]
+![](images/academy.png)
 
 ## welcome to the GeoDMS Academy
 
@@ -21,6 +21,8 @@ The GeoDMS is less suitable for:
 * quickly making a simple thematic map (use QGIS or ArcGIS for that);
 * managing or versioning data (use a database or version management system for that).
 
+Coming from Python and wondering whether to build your model in GeoDMS at all? Read [Why GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/Why-GeoDMS) on the main wiki first; it includes a translation table of GeoDMS concepts for pandas users.
+
 ## how does it work?
 
 Working with the GeoDMS involves two tools used side by side: the **[GeoDMS GUI](https://geodms.nl/docs/user-guide-geodms-gui.html)** and a **text editor**. In the GUI you navigate the tree of results, inspect data and maps, and trigger calculations. In the text editor you write and edit **configuration files** — plain text files (`.dms`) that describe your data sources, calculation rules and visualisation settings. Everything in the GeoDMS is scripted: there are no point-and-click analysis menus.
@@ -37,12 +39,13 @@ The Academy is structured so that you build up knowledge module by module. You c
   * **1b** explains the unit system (value types and metrics)
   * **1c** shows how to work across multiple domain units using relations, lookups and aggregations
   * **1d** covers classification and visualisation styles for thematic maps
-* **Module 2** covers reading and writing data in various formats (shapefiles, CSV, rasters, and the native FSS format).
+* **Module 2** covers reading and writing data in various formats (shapefiles, CSV, rasters, and the native GeoDMS formats FSS and MMD).
 * **Module 3** introduces meta scripting: templates, indirect expressions and `for_each` to write reusable and scalable configurations.
-* **Module 4** covers (spatial) selections, building geometric relations, measuring geometry properties, constructing and manipulating geometries, and converting coordinate systems
-* **Module 5** shows how to work with grid domains, convert between vector and grid representations, perform neighbourhood operations, and navigate grid coordinates
-* **Module 6** goes into network calculations (road and public transport) 
-* **Module 7** presents the discrete land-use allocation using the land use scanner demo version.
+* **Module 4** covers (spatial) selections, building geometric relations, measuring geometry properties, constructing and manipulating geometries, and converting coordinate systems.
+* **Module 5** shows how to work with grid domains, convert between vector and grid representations, perform neighbourhood operations, and navigate grid coordinates.
+* **Module 6** goes into network calculations (road and public transport).
+* **Module 7** presents the discrete land-use allocation using the Land Use Scanner demo version, with two appendices on its background and scenarios.
+* **Modules 8 and 9** are final exercises: two realistic capstone cases (Deltares and TNO) in which you combine everything you learned.
 
 The **Deepening** section contains supplementary material on specific topics, such as building your own network dataset.
 

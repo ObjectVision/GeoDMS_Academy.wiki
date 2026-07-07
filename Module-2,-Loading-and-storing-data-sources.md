@@ -1,4 +1,4 @@
-[[images/academy.png]] [[images/database-file.png]]
+![](images/academy.png) ![](images/database-file.png)
 
 *learning objective: understanding how the GeoDMS connects to data sources, and how to configure reading and writing data*
 
@@ -25,7 +25,7 @@ For example, `gdal.vect` is the StorageManager for reading vector formats such a
 
 A third property, `StorageReadOnly`, tells the GeoDMS whether the file connection is for reading only. Setting it to `"True"` protects source files from being accidentally overwritten.
 
-The key insight is that **no data is read or written until you actually request a result**. The GeoDMS is lazy: it only loads a file when an item connected to it is calculated, inspected in a table view, or shown in a map. Storing works the same way: the export only happens when you trigger the result item in the GUI (by double-clicking it, or using Tools > Update All).
+The key insight is that **no data is read or written until you actually request a result**. The GeoDMS is lazy: it only loads a file when an item connected to it is calculated, inspected in a table view, or shown in a map. Storing works the same way: the export only happens when you trigger the result item in the GUI (by double-clicking it, or using Update Subtree, shortcut Ctrl+T).
 
 ## three submodules
 

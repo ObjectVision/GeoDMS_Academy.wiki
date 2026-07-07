@@ -1,4 +1,4 @@
-![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/academy.png) ![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/database-file.png)
+![](images/academy.png) ![](images/database-file.png)
 
 *learning objective: configuring data sources to read non-spatial, vector and grid data in a GeoDMS project*
 
@@ -147,7 +147,7 @@ If you need to combine multiple grid attributes from different files on the same
 In the `data` subfolder you will find:
 
 * `gemeente.csv`: a CSV file with municipality attributes
-* `NS_Stations_2019_RD.shp`: point shapefile with train stations
+* `NS_stations_2019_RD.shp`: point shapefile with train stations
 * `OSM_Motorways_NL.shp`: arc shapefile with motorway segments
 * `CBS_COROP_2012.shp`: polygon shapefile with COROP regions
 * `bbg2015_100m_10k.tif`: a GeoTiff with land-use classification data

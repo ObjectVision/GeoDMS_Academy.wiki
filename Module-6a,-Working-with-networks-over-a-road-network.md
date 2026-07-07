@@ -1,4 +1,4 @@
-[[images/academy.png]]
+![](images/academy.png)
 
 *learning objective: How to use the GeoDMS to calculate with networks*
 
@@ -12,34 +12,34 @@ Before we begin, if you haven't downloaded the configuration yet, you can find i
 
 For this example, we will calculate the number of people that can be reached within a set amount of time by car from each intercity train station. For that, we need several components: a point data set containing intercity train stations, a point set with population data, and an arc data set of a car network.
 
-Go to the configuration file. Here, you'll see an empty SourceData container in which you will create three units: *Inhabitants*, *Train_stations*, and *Car_network.* If you are not sure how to configure this, look at *[Module 2, Working with different data sources]*
+Go to the configuration file. Here, you'll see an empty SourceData container in which you will create three units: *Inhabitants*, *Train_stations*, and *Car_network.* If you are not sure how to configure this, look at [[Module 2, Loading and storing data sources]].
 
-1.  *Inhabitants*, pointset in shapefile format, located at %ProjDir%/Data/Inwoners_2019_500m.shp. You should configure three [attribute](https://github.com/ObjectVision/GeoDMS/wiki/attribute)s in this [unit](https://github.com/ObjectVision/GeoDMS/wiki/unit):
+1.  *Inhabitants*, pointset in shapefile format, located at %ProjDir%/Data/Inwoners_2019_500m.shp. You should configure three [attribute](https://github.com/ObjectVision/GeoDMS/wiki/Attribute)s in this [unit](https://github.com/ObjectVision/GeoDMS/wiki/Unit):
     1.  *geometry*, with a rdc [ValuesUnit](https://github.com/ObjectVision/GeoDMS/wiki/ValuesUnit).
-    2.  *Inwoners_2*, with a [int32](https://github.com/ObjectVision/GeoDMS/wiki/int32) [Value Type](https://github.com/ObjectVision/GeoDMS/wiki/Value_Type) (the number of characters in a name field of a shapefile is limited and cut off., In this case, the last three characters, '019', were cut off).
-    3.  *Inhabitants_2019*, with an int32 Value Type (this is not extremely necessary, but translates it to English like the rest of the configuration. And adds the full year for clarification reasons).
+    2.  *Inwoners_2*, with an [int32](https://github.com/ObjectVision/GeoDMS/wiki/Int32) [Value Type](https://github.com/ObjectVision/GeoDMS/wiki/Value-type) (the number of characters in a name field of a shapefile is limited. In this case, the last three characters, '019', were cut off).
+    3.  *Inhabitants_2019*, with an int32 Value Type (this is not strictly necessary, but it translates the name to English like the rest of the configuration and adds the full year for clarity).
 2.  *Train_stations*, pointset in fss format, located at %ProjDir%/Data/IC_Stations_2019.fss 
     1.  *geometry*, with a rdc ValuesUnit.
     2.  *label*, with a [String](https://github.com/ObjectVision/GeoDMS/wiki/String) Value Type
 3.  *Car_network*, arc set in fss format, located at %ProjDir%/Data/car_network_20200117_NL.fss
     1.  *line*, which is an arc set, with a rdc ValuesUnit.
-    2.  *wegtype*, (Dutch for road type), with the ValuesUnit *classifications/OSM/roadtype* *.* 
-    3.  *maxspeed*, with the int32 ValuesUnit.
+    2.  *wegtype* (Dutch for road type), with the ValuesUnit *classifications/OSM/roadtype*.
+    3.  *maxspeed*, with an int32 Value Type.
 
 ## setting up the analysis
 
-Next, head to the analysis [container](container "wikilink"). Here, create three units named *org, dest,* and *network*. We create those to make the input for the analysis easier to change and more robust to changes. They are simply redirections to the origin and destination domains that you have configured in the SourceData. The Value Type should be equal to the one configured in the SourceData, in this case [uint32](https://github.com/ObjectVision/GeoDMS/wiki/uint32 "wikilink"). The expression is simply a redirection, so the path of the domain, i.e. *SourceData/Train_stations*.
+Next, head to the analysis [container](https://github.com/ObjectVision/GeoDMS/wiki/Container). Here, create three units named *org, dest,* and *network*. We create those to make the input for the analysis easier to change and more robust to changes. They are simply redirections to the origin and destination domains that you have configured in the SourceData. The Value Type should be equal to the one configured in the SourceData, in this case [uint32](https://github.com/ObjectVision/GeoDMS/wiki/Uint32). The expression is simply a redirection, so the path of the domain, i.e. *SourceData/Train_stations*.
 
 In this way, you can access sub-items from *SourceData/Train_stations* by simply referring to, for example, *org/geometry*. This is not necessary, but makes the code shorter and, more importantly, it makes the code more versatile and easier to change. When, for example, you change the origin point set to something else. Only the unit *org* has to change instead of all the references to items in *org*.
 
-Furthermore, we will create a parameter, *MaxTravelTime,* that will be used later to refer to the number of seconds we want the maximum travel time to be. Since we are going to express it in seconds, the ValuesUnit should also indicate seconds. Look in the container with units to see which ones are already configured. In this case, we want the maximum travel time to be 30 minutes, so 1800 seconds. Just typing 1800 as the expression will give an error. As you might have read before, that would result in the default Value Type uint32. To make it seconds, you could type *value(1800, s)*, or shorter version *1800\[s\]*. Both methods convert the uint32 number 1800 to a number with the ValuesUnit *s.*
+Furthermore, we will create a parameter, *MaxTravelTime*, that will be used later to refer to the number of seconds we want the maximum travel time to be. Since we are going to express it in seconds, the ValuesUnit should also indicate seconds. Look in the container with units to see which ones are already configured. In this case, we want the maximum travel time to be 30 minutes, so 1800 seconds. Just typing 1800 as the expression will give an error. As you might have read before, that would result in the default Value Type uint32. To make it seconds, you could type *value(1800, s)*, or the shorter version *1800\[s\]*. Both methods convert the uint32 number 1800 to a number with the ValuesUnit *s.*
 
 `parameter<s> MaxTravelTime := 1800[s]; // 1800 seconds is 30 minutes`
 
-Now, it is time to create the network. For this, we will make use of a template that is already present in your downloaded project folder. It is called *MakeNetwork* and is located in the folder *Templates*. This template is quite complex to go over at this stage. However, if you are interested to see how it works, look here: [[Annex I: How to make a network|Deepening I, How to make a network]].
+Now, it is time to create the network. For this, we will make use of a template that is already present in your downloaded project folder. It is called *MakeNetwork* and is located in the folder *Templates*. This template is quite complex to go over at this stage. However, if you are interested to see how it works, look here: [[Deepening I, How to make a network]].
 
-What we are going to do is simply use that [template](https://github.com/ObjectVision/GeoDMS/wiki/template). This is called *template instantiation*. 
-A template is a set of calculation rules with at least one [case parameter](https://github.com/ObjectVision/GeoDMS/wiki/case_parameter). In this case, the calculation rules create a usable network. This specific template needs seven arguments:
+What we are going to do is simply use that [template](https://github.com/ObjectVision/GeoDMS/wiki/Template). This is called *template instantiation*. 
+A template is a set of calculation rules with at least one [case parameter](https://github.com/ObjectVision/GeoDMS/wiki/Case-parameter). In this case, the calculation rules create a usable network. This specific template needs seven arguments:
 
 1.  The origin domain
 2.  The destination domain
@@ -86,11 +86,11 @@ template MakeNetwork
 
 So, this template interprets the first seven arguments as these units/attributes/parameters. Within this template, you can refer to these case parameters as you would refer to any other item.
 
-<big>**If you want to deep dive into how the network is created, go to the following page [[I: How to make a network|Deepening I, How to make a network]]. Otherwise, we skip that part for now and continue with the created network.**</big>
+<big>**If you want to deep dive into how the network is created, go to the following page: [[Deepening I, How to make a network]]. Otherwise, we skip that part for now and continue with the created network.**</big>
 
 ## using an impedance algorithm
 
-So, at this point, the network is created. We have roads, origin points, destination points, and roads connecting both pointsets to the road network. Furthermore, we have created a link set of each road segment and its corresponding impedance (or travel speed). With this done, we can actually begin the analysis. The first analysis we will do is calculate the number of people that can be reached from each train station within 30 minutes. For this case, we will use an [impedance algorithm](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-general) (we will not go into that at this point) and is specified with a couple of options. In this case, a string with several settings separated by a semi-colon additional settings for an option are specified using a colon. This string is followed by seven arguments separated by a comma:
+So, at this point, the network is created. We have roads, origin points, destination points, and roads connecting both pointsets to the road network. Furthermore, we have created a link set of each road segment and its corresponding impedance (or travel speed). With this done, we can actually begin the analysis. The first analysis we will do is calculate the number of people that can be reached from each train station within 30 minutes. For this case, we will use an [impedance algorithm](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-general) (we will not go into detail at this point), which is specified with a couple of options: a string with several settings separated by a semi-colon; additional settings for an option are specified using a colon. This string is followed by seven arguments separated by a comma:
 
 ```
 impedance_matrix_od64('bidirectional(link_flag);startPoint(Node_rel):max_imp;endPoint(Node_rel);cut(OrgZone_max_imp);od:OrgZone_rel,DstZone_rel'
@@ -120,7 +120,7 @@ impedance_matrix_od64('bidirectional(link_flag);startPoint(Node_rel);endPoint(No
 );
 ```
 
-This operator creates now two attributes: *OrgZone_rel* and *DstZone_rel as* already explained above. These two items provide a lot of information that is not that convenient. So first, we make a relation from the *DstZone_rel* to the real destination points in order to visualise them properly:
+This operator now creates two attributes: *OrgZone_rel* and *DstZone_rel*, as already explained above. These two items provide a lot of information that is not that convenient. So first, we make a relation from the *DstZone_rel* to the real destination points in order to visualise them properly:
 
 ```
 attribute<int32> Inhabitants := dest/Inhabitants_2019[DstZone_rel];
@@ -132,9 +132,9 @@ And then we sum the number of inhabitants reached from each origin point, by sum
 attribute<int32> Inhabitants_org (org) := sum(Inhabitants, OrgZone_rel);
 ```
 
-In the GeoDMS GUI, double-click on this last item (Inhabitants_org). It will probably be done calculating after about 10 to 30 seconds, and show for each train station the number of people that can be reached by car in 30 30-minute drive. If you are knowledgeable about Dutch topography/infrastructure, you can assess whether the outcome seems plausible.
+In the GeoDMS GUI, double-click on this last item (Inhabitants_org). It will probably be done calculating after about 10 to 30 seconds, and show for each train station the number of people that can be reached by car within a 30-minute drive. If you are knowledgeable about Dutch topography/infrastructure, you can assess whether the outcome seems plausible.
 
-## Calculating other Dijkstra applications
+## Calculating other impedance applications
 
 There are many other applications for the impedance algorithm available within GeoDMS. For a full overview, look at [Network functions](https://github.com/ObjectVision/GeoDMS/wiki/Network-functions). In this section, you will explore several variants.
 
@@ -146,13 +146,13 @@ The [impedance options](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-op
 
 By now, it should have created three attributes: *impedance, OrgZone_rel,* and *DstZone_rel.* As mentioned earlier, we now have over 3 million rows of information. This is not very convenient, and if you have experience with OD matrices, you are probably more interested in data in a *wide format* instead of the now-displayed *long format*. So, let's convert it to something more usable that can also be exported to other applications. To see how that can be achieved, look at [convert long to wide format](https://github.com/ObjectVision/GeoDMS/wiki/Convert-OD-long-to-wide-format).
 
-With the GeoDMS, many OD matrices have been calculated; a nice example is the [PC4 travel time matrix for Nederland van Boven](https://github.com/ObjectVision/GeoDMS/wiki/PC4_travel_time_matrix_for_Nederland_van_Boven) (VPRO).
+With the GeoDMS, many OD matrices have been calculated; a nice example is the PC4 travel time matrix for Nederland van Boven (VPRO).
 
 ### Travel time to reach a number of inhabitants
 
 We can also invert the first impedance variant we made. Instead of calculating how many inhabitants we can reach within a set amount of time, we can calculate how long it will take to reach a certain amount of people. We used the option *cut* to cut off the allowed travel time. Now we will use the option *limit* to limit the number of inhabitants that we can reach. Limit the number of inhabitants to, for example, 10,000.
 
-Try it yourself! Look through the impedance documentation in [dijkstra options#filters](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-options#filters) to find out which options you should be using.
+Try it yourself! Look through the impedance documentation in [impedance options, section filters](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-options#filters) to find out which options you should be using.
 
 ### Travel time to the nearest train station
 
@@ -170,6 +170,6 @@ What other network analyses would be interesting to you? Let me know via [email]
 
 ------------------------------------------------------------------------
 
-Go to **previous** module: [[Module 4, Basic analyses with grid data]]
+Go to **previous** module: [[Module 5, Basic analyses with grid data]]
 
-Go to **next** module: [[Module 5b, Working with networks in a public transport setting]]
+Go to **next** module: [[Module 6b, Working with networks in a public transport setting]]

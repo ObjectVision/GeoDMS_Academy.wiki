@@ -1,4 +1,4 @@
-[[images/academy.png]]
+![](images/academy.png)
 
 *learning objective: learning how to perform spatial selections, build geometric relations, measure geometry properties, construct and manipulate geometries, and convert coordinate systems*
 
@@ -25,7 +25,7 @@ A selection creates a new, smaller domain unit from an existing one, keeping onl
 `select_with_org_rel(condition)` is the standard selection function. It takes a boolean condition and returns a new domain unit containing only the rows where the condition is true. A derived attribute `org_rel` is automatically generated, providing a relation back to the original domain.
 
 ```
-// Select only COROP regions in Noord-Holland (COROP codes 14 through 23)
+// Select only COROP regions in the province of Noord-Holland (prov_code 27)
 unit<uint32> corop_NH := select_with_org_rel(CBS_COROP/prov_code == 27[uint32])
 {
    attribute<rdc>    geometry  (poly) := org_rel -> geometry;
@@ -43,7 +43,7 @@ Note that `select_with_org_rel` does not automatically copy any attributes to th
 
 ```
 // Select stations with more than 50000 passengers per day, copy all attributes
-unit<uint32> busy_stations := select_with_attr_by_cond(NS_Stations, NS_Stations/passengers > 50000[uint32])
+unit<uint32> busy_stations := select_with_attr_by_cond(NS_Stations, NS_Stations/passengers > 50000[uint32]);
 ```
 
 All subitems of `NS_Stations` that share its domain become subitems of `busy_stations` automatically. The tradeoff is that this function does **not** produce an `org_rel`, so you cannot easily look up additional attributes from the original domain afterwards.
@@ -56,7 +56,7 @@ All subitems of `NS_Stations` that share its domain become subitems of `busy_sta
 | Auto-copies attributes | No | Yes |
 | Best for | Small selections, need `org_rel` for further joins | Large selections, want all attributes immediately |
 
-*Reading tip: for a full comparison of all selection variants, see [selection operator comparison](https://geodms.nl/docs/selection-operator-comparison.html)*
+*Reading tip: for a full comparison of all selection variants, see [selection operator comparison](https://github.com/ObjectVision/GeoDMS/wiki/selection-operator-comparison)*
 
 ---
 
@@ -84,12 +84,12 @@ This pattern is the spatial equivalent of `rlookup` from Module 1c: where `rlook
 When points can overlap with multiple polygons (for example, when polygons overlap, or when you want to find all municipalities within a buffer zone rather than just the one containing the centroid), use `point_in_all_polygons`:
 
 ```
-// Find all COROP regions that each station is related to (e.g. within a 10km radius)
-// This produces a new domain with one row per (station, corop) combination
+// Find all (station, COROP region) combinations where the point lies within the polygon
+// This produces a new domain with one row per matching (station, corop) pair
 unit<uint32> station_corop_pairs := point_in_all_polygons(NS_Stations/geometry, CBS_COROP/geometry)
 {
-   attribute<NS_Stations> station_rel;
-   attribute<CBS_COROP>   corop_rel;
+   attribute<NS_Stations> station_rel := first_rel;
+   attribute<CBS_COROP>   corop_rel   := second_rel;
 }
 ```
 
@@ -107,7 +107,7 @@ attribute<m> dist_to_acs (NS_Stations) :=
     dist(NS_Stations/geometry, const(amsterdam_cs, NS_Stations));
 ```
 
-For distances from every point to every other point (a full distance matrix), the `distmatrix` functions are more appropriate, but those are covered in the network modules.
+For distances from every point to every other point (a full distance matrix), the impedance functions (such as `impedance_matrix`) are more appropriate, but those are covered in the network modules (Modules 6a and 6b).
 
 ---
 
@@ -288,8 +288,8 @@ For a full polygon overlay that creates a new domain with all unique polygon fra
 // Overlay COROP with province boundaries to get all unique fragments
 unit<uint32> corop_x_province := geos_overlay_polygon(CBS_COROP/geometry, province/geometry)
 {
-   attribute<CBS_COROP> corop_rel; //returned as first_rel
-   attribute<province>  province_rel; //returned as second_rel
+   attribute<CBS_COROP> corop_rel    := first_rel;
+   attribute<province>  province_rel := second_rel;
 }
 ```
 
@@ -330,7 +330,7 @@ unit<float64> degrees        := baseunit('deg', float64);
 unit<fpoint>  latlong        := fpoint;  // Y = lat, X = lon, in degrees
 ```
 
-For other conversions (RD to ED50, RD to Google Maps projection), see [rd2latlonged50](https://geodms.nl/docs/rd2latlonged50.html) and [rd2latlongge](https://geodms.nl/docs/rd2latlongge.html). Next to using these dedicated coordinate conversion operators, you can convert like you would value units with `[]`. For example:
+For other conversions (RD to ED50, RD to Google Maps projection), see [rd2latlonged50](https://github.com/ObjectVision/GeoDMS/wiki/RD2LatLongEd50) and [rd2latlongge](https://github.com/ObjectVision/GeoDMS/wiki/RD2LatLongGE). Next to using these dedicated coordinate conversion operators, you can convert like you would value units with `[]`. For example:
 
 ```
 // Convert WGS84 back to RD New
@@ -344,11 +344,11 @@ attribute<rdc> station_rd (NS_Stations) := station_wgs84[rdc];
 
 The following functions are related but not covered in detail here:
 
-* [point_in_ranked_polygon](https://geodms.nl/docs/point_in_ranked_polygon.html): like `point_in_polygon` but lets you specify a ranking attribute to control which polygon is returned when multiple overlap.
-* [join_near_values](https://geodms.nl/docs/join_near_values-function.html): creates a new domain unit pairing points with all nearby points within a given distance. Useful for proximity analyses between two point sets.
-* [sequence2points](https://geodms.nl/docs/sequence2points.html): extracts all vertices of each arc or polygon as individual points.
-* [points2sequence](https://geodms.nl/docs/points2sequence.html): constructs arc or polygon geometry from a sequence of points.
-* [bg_simplify_linestring](https://geodms.nl/docs/bg_simplify_linestring.html): simplifies arc geometries (the line equivalent of polygon simplification).
+* [point_in_ranked_polygon](https://github.com/ObjectVision/GeoDMS/wiki/Point_in_ranked_polygon): like `point_in_polygon` but lets you specify a ranking attribute to control which polygon is returned when multiple overlap.
+* [join_near_values](https://github.com/ObjectVision/GeoDMS/wiki/join_near_values): creates a new domain unit pairing points with all nearby points within a given distance. Useful for proximity analyses between two point sets.
+* [sequence2points](https://github.com/ObjectVision/GeoDMS/wiki/Sequence2points): extracts all vertices of each arc or polygon as individual points.
+* [points2sequence](https://github.com/ObjectVision/GeoDMS/wiki/Points2sequence): constructs arc or polygon geometry from a sequence of points.
+* [bg_simplify_linestring](https://github.com/ObjectVision/GeoDMS/wiki/Bg_simplify_linestring): simplifies arc geometries (the line equivalent of polygon simplification).
 
 ---
 
@@ -363,17 +363,17 @@ Work through the following exercises:
 2. **Spatial relation**: use `point_in_polygon` to find the COROP region for each train station. Then aggregate: count the number of stations per COROP region using `sum` and a constant attribute.
 3. **Constructing geometry**: the CSV file `addresses.csv` in the data folder has columns `x_rd` and `y_rd`. Use `point_xy` to add a geometry attribute, then map the addresses in the GUI.
 4. **Buffer and overlay**: create a 5 km buffer around each train station. Use `point_in_polygon` to find which COROP region each buffer centroid falls in (use `centroid_or_mid` on the buffer geometry). Compare this with the direct `point_in_polygon` result from exercise 2.
-5. **Dissolve**: merge all COROP regions that belong to the same province into a single province polygon using `bp_union_polygon`. Visualise the result alongside the original COROP boundaries.
+5. **Dissolve**: merge all COROP regions that belong to the same province into a single province polygon using `geos_union_polygon`. Visualise the result alongside the original COROP boundaries.
 
 The reference solution is in `result.dms` in the same `cfg` subfolder.
 
 ---
 
 For other examples, see:
-* [Spatial Overlap](https://github.com/ObjectVision/GeoDMS/wiki/Spatial-Overlap "wikilink")
-* [Buffer processing example](https://github.com/ObjectVision/GeoDMS/wiki/Buffer-processing-example "wikilink")
-* [Polygon processing example](https://github.com/ObjectVision/GeoDMS/wiki/Polygon-processing-example "wikilink")
-* [simplify points with convex hull](https://github.com/ObjectVision/GeoDMS/wiki/simplify-points-with-convex-hull "wikilink")
+* [Spatial Overlap](https://github.com/ObjectVision/GeoDMS/wiki/Spatial-Overlap)
+* [Buffer processing example](https://github.com/ObjectVision/GeoDMS/wiki/Buffer-processing-example)
+* [Polygon processing example](https://github.com/ObjectVision/GeoDMS/wiki/Polygon-processing-example)
+* [convex hull example script](https://github.com/ObjectVision/GeoDMS/wiki/convex-hull-example-script)
 
 ------------------------------------------------------------------------
 

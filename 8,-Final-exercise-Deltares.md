@@ -16,7 +16,7 @@ The Netherlands is divided into **dike ring areas** (*dijkringgebieden*): polder
 | 4 | Gevaarlijk | Dangerous |
 | 5 | Zeer_gevaarlijk | Very dangerous |
 
-Your task is to analyse how much of each dike ring area falls into each hazard class, identify the most at-risk areas, and use meta scripting to do it efficiently.
+Your task is to analyse how much of each dike ring area falls into each hazard class, identify the most at-risk areas, and use meta-scripting to do it efficiently.
 
 Download the configuration with data [here](https://github.com/ObjectVision/RS_Deltares_Cursus/archive/refs/heads/main.zip).
 

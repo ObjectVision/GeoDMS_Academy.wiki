@@ -1,4 +1,4 @@
-[[images/academy.png]][[images/unit.png]]
+![](images/academy.png)![](images/unit.png)
 
 *learning objective: understanding units and how to use them in the GeoDMS*
 

@@ -1,4 +1,4 @@
-![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/academy.png) ![](https://github.com/ObjectVision/GeoDMS_Academy/wiki/images/basics.png)
+![](images/academy.png) ![](images/basics.png)
 
 *learning objective: learning key concepts of the GeoDMS and working with expressions on attributes of the same domain*
 
@@ -48,7 +48,7 @@ Attributes that belong to the same domain unit are typically grouped together. T
 
 ```
 // Pattern 1: using a container as parent
-unit<uint32> province : nrofrows = 12
+unit<uint32> province : nrofrows = 12;
 
 container region
 {
@@ -111,9 +111,9 @@ In the second example, `const(100[nr_inh], province)` produces the value `100 nr
 The GeoDMS supports standard arithmetic operators and a conditional (`if-then-else`) expression using `?` and `:`:
 
 ```
-parameter<float32> area_km2         := surface_m2 / 1000000f;
-parameter<bool>    is_large_province := inhabitants > 1000000[nr_inh];
-parameter<nr_inh>  capped_pop        := inhabitants > 1000000[nr_inh] ? 1000000[nr_inh] : inhabitants;
+attribute<float32> area_km2          (province) := surface_m2 / 1000000f;
+attribute<bool>    is_large_province (province) := inhabitants > 1000000[nr_inh];
+attribute<nr_inh>  capped_pop        (province) := inhabitants > 1000000[nr_inh] ? 1000000[nr_inh] : inhabitants;
 ```
 
 In the conditional expression, the condition before `?` is evaluated. If true, the result is the value after `?`; otherwise the value after `:`.
@@ -141,6 +141,7 @@ In this exercise, you will make calculations on attributes of the same domain.
 First try to figure it out yourself. The reference solution is available in *result.dms* in the same `cfg` subfolder.
 
 * If you are familiar with Python, see also [GeoDMS through Python](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-through-Python).
+
 ---
 
 Go to **previous** module: [[Module 0, Install GeoDMS GUI and setup a configuration]]

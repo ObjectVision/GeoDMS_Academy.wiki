@@ -1,4 +1,4 @@
-[[images/academy.png]]
+![](images/academy.png)
 
 *learning objective: learning how to work with grid domains, convert between vector and grid representations, perform neighbourhood operations, and navigate grid coordinates*
 
@@ -23,7 +23,7 @@ All examples use a 100-metre land-use grid (`bbg2015_100m`) together with the CO
 
 ## the grid domain
 
-A grid domain is a two-dimensional domain unit. Its value type is a point type such as `spoint` (signed 16-bit integer coordinates), `ipoint` (signed 32-bit), `wpoint` (unsigned 16-bit) or `fpoint` (float32). The most common choice for Dutch national grids is `spoint` for grids up to roughly 32,000 x 32,000 cells, or `ipoint` for larger ones.
+A grid domain is a two-dimensional domain unit. Its value type is a point type such as `spoint` (signed 16-bit integer coordinates), `ipoint` (signed 32-bit), `wpoint` (unsigned 16-bit) or `upoint` (unsigned 32-bit). The most common choice for Dutch national grids is `spoint` for grids up to roughly 32,000 x 32,000 cells, or `ipoint` for larger ones.
 
 The spatial extent of the grid — which real-world area it covers and at what resolution — is defined by the `range` property and the projection stored in the source file (for GeoTiff) or configured explicitly.
 
@@ -47,11 +47,11 @@ You can also define a grid domain explicitly, which is useful when you want to c
 unit<spoint> grid_100m := range(spoint, point(-50s, 0s), point(625s, 300s))
 {
    // The projection: origin in RD New, cell size 100m
-   // (configured via the coordinate system unit, see geodms.nl/docs/grid-domain.html)
+   // (configured via the coordinate system unit, see the Grid-Domain page on the GeoDMS wiki)
 }
 ```
 
-*Reading tip: for a full explanation of how to configure grid domains and projections explicitly, see [grid domain](https://geodms.nl/docs/grid-domain.html)*
+*Reading tip: for a full explanation of how to configure grid domains and projections explicitly, see [grid domain](https://github.com/ObjectVision/GeoDMS/wiki/Grid-Domain)*
 
 ---
 
@@ -76,8 +76,8 @@ attribute<string> corop_name_grid (land_use) := CBS_COROP/statnaam[corop_grid];
 // Aggregate grid cell counts per COROP region
 attribute<uint32> n_cells_per_corop (CBS_COROP) := sum(const(1[uint32], land_use), corop_grid);
 
-// Aggregate land-use values: how many cells per land-use class per COROP?
-// (requires a classified land-use attribute)
+// Aggregate a grid value: the mean land-use code per COROP
+// (illustrative only; land-use codes are categorical)
 attribute<float32> mean_landuse_per_corop (CBS_COROP) :=
     mean(float32(land_use/GridData), corop_grid);
 ```
@@ -190,13 +190,15 @@ attribute<float32> station_within_2km (land_use) :=
 
 ### diversity: count of distinct values in neighbourhood
 
-`diversity(grid_attribute, kernel)` counts how many distinct values occur within the neighbourhood of each cell. This is useful for measuring land-use heterogeneity or habitat fragmentation:
+`diversity(grid_attribute, radius, is_circle)` counts how many distinct values occur within the neighbourhood of each cell. Unlike `potential` and `proximity`, it does not take a kernel: the neighbourhood is defined by a radius in cells (a `uint16` parameter) and a flag indicating a circular (`1w`) or square (`0w`) neighbourhood. This is useful for measuring land-use heterogeneity or habitat fragmentation:
 
 ```
-// How many different land-use classes occur within 500m of each cell?
-attribute<uint32> landuse_diversity (land_use) :=
-    diversity(land_use/GridData, kernel_500m/weight);
+// How many different land-use classes occur within 500m (5 cells) of each cell?
+attribute<uint8> landuse_diversity (land_use) :=
+    diversity(land_use/GridData, 5w, 1w);
 ```
+
+The result has the same values unit as the input grid.
 
 ---
 
@@ -276,8 +278,8 @@ Future topics:
 - element-by-element operations
 - defining and using a compacted domain and basegrid to do less work
 - use `combine(raster, kernel)` and `third_rel := first_rel + second_rel` to define focal operations.
-- Grid2Polygon: https://geodms.nl/docs/grid-2-polygon-example.html
-- grid2polygon scripting to simplify zoning data while maintaining topological relations: https://geodms.nl/docs/poly-to-grid-to-(simplified)-polygon.html
+- Grid2Polygon: https://github.com/ObjectVision/GeoDMS/wiki/Grid-2-polygon-example
+- grid2polygon scripting to simplify zoning data while maintaining topological relations: https://github.com/ObjectVision/GeoDMS/wiki/Poly-to-grid-to-(simplified)-polygon
 
 ------------------------------------------------------------------------
 

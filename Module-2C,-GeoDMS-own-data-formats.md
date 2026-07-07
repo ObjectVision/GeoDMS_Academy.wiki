@@ -1,4 +1,4 @@
-[[images/academy.png]] [[images/save.png]]
+![](images/academy.png) ![](images/save.png)
 
 *learning objective: understanding the GeoDMS native storage formats (MMD and FSS) and when to use them as intermediate storage in a GeoDMS project*
 
@@ -11,7 +11,7 @@ The GeoDMS currently supports two native formats:
 * **MMD** (Memory Mapped Data): the modern format, available from GeoDMS v18 onwards. Recommended for all new projects.
 * **FSS** (Fast Storage Structure): the older format, still widely used in existing projects.
 
-Both formats are GeoDMS-only. They are, currently, not intended for delivering data to external users. For that, use shapefiles, GeoTiff, CSV or GeoPackage.
+Both formats are GeoDMS-only. They are currently not intended for delivering data to external users. For that, use shapefiles, GeoTiff, CSV or GeoPackage.
 
 **When would you use a native format?** A typical use case is a preprocessing pipeline: a preparation script reads raw input files (large shapefiles, XML, CSV), performs complex transformations, and writes the results to MMD or FSS. The main model script then reads from the native format, which is significantly faster than re-reading and re-processing the original files on every model run.
 
@@ -46,11 +46,11 @@ unit<uint32> store_mmd := Result
 }
 ```
 
-Trigger the write by double-clicking the unit in the GeoDMS GUI, or via Tools > Update All.
+Trigger the write by double-clicking the unit in the GeoDMS GUI, or by right-clicking it in the TreeView and choosing Update Subtree (Ctrl+T).
 
 ### reading MMD
 
-Reading MMD has a unique feature: **you can leave the unit body empty**, and the GeoDMS will auto-declare all attributes stored in the file based on the metadata inside the `.mmd` file. Including its value types! 
+Reading MMD has a unique feature: **you can leave the unit body empty**, and the GeoDMS will auto-declare all attributes stored in the file based on the metadata inside the `.mmd` file. Including their value types!
 
 ```
 unit<uint32> read_mmd

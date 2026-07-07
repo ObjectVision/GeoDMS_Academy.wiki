@@ -1,10 +1,10 @@
-[[images/academy.png]]
+![](images/academy.png)
 
 *learning objective: land-use exercise*
 
 ## Modelling the future of the Netherlands
 
-Now that you are familiar with the model, it is time to bring this knowledge into practice. You are provided with a fully functional copy of the Land Use Scanner that already contains a basic reference to four socio-economic scenarios (see [[Appendix II|Appendix 7II, Description of the four scenarios]] for a description). Scenario-specific land-use claims have been added to the model, and all available spatial datasets are included in the suitability maps. No weights have been added to these maps, however. The land-use claims and suitability maps are combined in the allocation module, and results are available from the Simulations container.
+Now that you are familiar with the model, it is time to bring this knowledge into practice. You are provided with a fully functional copy of the Land Use Scanner that already contains a basic reference to four socio-economic scenarios (see [[Appendix 7II|Appendix 7II, Description of the four scenarios]] for a description). Scenario-specific land-use claims have been added to the model, and all available spatial datasets are included in the suitability maps. No weights have been added to these maps, however. The land-use claims and suitability maps are combined in the allocation module, and results are available from the Simulations container.
 
 ------------------------------------------------------------------------
 
@@ -17,11 +17,11 @@ To generate maps related to Dutch land use in 2040 in a specific scenario, we re
 3. Look at the resulting suitability maps per land-use function and discuss whether these are coherent with your initial thoughts on the scenario. Results can be analysed by comparing saved bitmaps and statistics of the situation before and after you change the script.
 4. Simulate future land use by running the appropriate simulation (e.g. Simulations > A1_GE). Check the resulting maps on consistency with the storylines of the scenario, e.g. by making maps that depict dominant land use and the changes from current land use. Discuss which adjustments are needed.
 5. Adjust the suitability maps and rerun the model until the results correspond with your views on the scenario.
-6. Summarize the results by making characteristic maps of future land use. Make use of the possibilities for creating evaluation maps that describe dominant land use, the changes compared to the current situation and impacts on natural areas and landscape values. You can export maps by right-clicking a layer to, for example, ArcGIS to create more elaborate impact assessments and/or more refined maps.
+6. Summarize the results by making characteristic maps of future land use. Make use of the possibilities for creating evaluation maps that describe dominant land use, the changes compared to the current situation and impacts on natural areas and landscape values. You can export maps by right-clicking a layer and use them in, for example, ArcGIS to create more elaborate impact assessments and/or more refined maps.
 
 ## Assignment 2. Adjusting claims
 
-Now that you understand the impact of suitability factors, it is time to look into the effect of regional demand (or claims) on the outcome. The claims are defined per claim region (Randstand, intermediate zone, and peripheral zone) per land-use type in a .csv-file (i.e. ...\lus_demo\data\Scenarioclaims\Residential_rstintper.csv) and looks like this:
+Now that you understand the impact of suitability factors, it is time to look into the effect of regional demand (or claims) on the outcome. The claims are defined per claim region (Randstad, intermediate zone, and peripheral zone) per land-use type in a .csv-file (e.g. ...\lus_demo\data\Scenarioclaims\Residential_rstintper.csv) that looks like this:
 
 
 |RstIntPer|Regio|A1|A2|B1|B2|
@@ -35,7 +35,7 @@ Now that you understand the impact of suitability factors, it is time to look in
 
 ## Assignment 3. Adding an additional suitability factor
 
-Now that you understand the interplay of suitability and regional demand, we can think more in terms of policy analysis. An increasingly important factor in residential development in the Netherlands is climate adaptation. So, to investigate the impact of a policy measure, such as not building on too wet, too weak, or too subsidence-prone soils. Or building in flood-prone areas. 
+Now that you understand the interplay of suitability and regional demand, we can think more in terms of policy analysis. An increasingly important factor in residential development in the Netherlands is climate adaptation. So, we want to investigate the impact of a policy measure, such as not building on too wet, too weak, or too subsidence-prone soils, or in flood-prone areas. 
 
 1. First, add a few new grid layers called TooWetSoil.tif, TooWeakSoil.tif, TooSubsidenceProneSoil.tif, and TooMuchFloodDanger.tif, which are located in ...\lus_demo\data\Current_situation\Thematic_maps\Water, and add them to /Current_Situation/Thematic_maps/Water. What value type are these layers? How can you discern that?
 2. Now how to use this data set? Of course, add it to the suitability factors (e.g. /Scenario_Components/Local_Suitability/A1_GE/residential). What value should you give this?

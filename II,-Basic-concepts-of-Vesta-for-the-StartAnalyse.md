@@ -1,21 +1,21 @@
 
-[[images/Aca_vesta.png]]
+![](images/Aca_vesta.png)
 
 ## introduction
 
 The ['Startanalyse'](https://www.pbl.nl/publicaties/startanalyse-aardgasvrije-buurten-2020) calculates and presents the national costs of five strategies to heat buildings without the use of natural gas. It is an important instrument in the energy transition in the Netherlands.
 
-The results are calculated with the [Vesta model](https://www.pbl.nl/modellen/vesta), implemented in the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS)
+The results are calculated with the [Vesta model](https://www.pbl.nl/modellen/vesta), implemented in the [GeoDMS](https://github.com/ObjectVision/GeoDMS/wiki).
 
-In this module, you will learn how to install the model, understand the basic components and how to make small adjustments to the model. We advise to first finish modules 0, 1 and 2 of the GeoDMS Academy before starting this module.
+In this module, you will learn how to install the model, understand the basic components and how to make small adjustments to the model. We advise you to first finish modules 0, 1 and 2 of the GeoDMS Academy before starting this module.
 
 ## install Vesta
 
 Perform the following steps to make the Vesta model run on your local machine:
 
-1.  Install a recent version of the GeoDMS software from the [Software Setup](https://github.com/ObjectVision/GeoDMS/wiki/GeoDms_Setups) page, we tested this module with version 7.311.
-2.  Download the model from [<https://github.com/RuudvandenWijngaart/VestaDV>](https://github.com/RuudvandenWijngaart/VestaDV). If you use GIT, you can make a GIT clone of the project. If not, you can also download the project as a zip file. Activate the green Code button and select the option: *Download ZIP*. Unzip the downloaded project on your local machine to a project folder, e.g. *D:\prj\Vesta*.
-3.  Download the SourceData. The whole dataset can be downloaded from: <https://dataportaal.pbl.nl/downloads/VESTA/>. For this module we make a small dataset available to get you acquainted with the model, the calculations are much faster than with the whole dataset. Download this dataset [here](https://www.geodms.nl/downloads/GeoDMS_Academy/VestaBasisCursusData_20210518.zip). *Disclaimer: outcomes based on this smaller version of the dataset may significantly differ from using the full dataset. In order to produce reliable results that include interactions at larger spatial scales use the whole dataset.* Unzip your SourceData zip in your [%SourceDataDir%](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders)/Vesta folder,  e.g. D:/SourceData/Vesta.
+1.  Install a recent version of the GeoDMS software from the [Installation Instructions](https://github.com/ObjectVision/GeoDMS/wiki/Installation-Instructions) page. This module was originally tested with GeoDMS version 7.311.
+2.  Download the model from <https://github.com/RuudvandenWijngaart/VestaDV>. If you use Git, you can make a Git clone of the project. If not, you can also download the project as a zip file. Activate the green Code button and select the option: *Download ZIP*. Unzip the downloaded project on your local machine to a project folder, e.g. *D:\prj\Vesta*.
+3.  Download the SourceData. The whole dataset can be downloaded from: <https://dataportaal.pbl.nl/downloads/VESTA/>. For this module we make a small dataset available to get you acquainted with the model, the calculations are much faster than with the whole dataset. Download this dataset [here](https://www.geodms.nl/downloads/GeoDMS_Academy/VestaBasisCursusData_20210518.zip). *Disclaimer: outcomes based on this smaller version of the dataset may significantly differ from using the full dataset. In order to produce reliable results that include interactions at larger spatial scales use the whole dataset.* Unzip your SourceData zip in your [%SourceDataDir%](https://github.com/ObjectVision/GeoDMS/wiki/Folders-and-Placeholders)/Vesta folder,  e.g. D:/SourceData/Vesta.
 
 More information on installing Vesta can be found at the Vesta [wiki](https://github.com/RuudvandenWijngaart/VestaDV/wiki/B.1-Installeren) (NL)
 
@@ -23,29 +23,29 @@ More information on installing Vesta can be found at the Vesta [wiki](https://gi
 
 After downloading and unzipping the model (step 2 of the install Vesta paragraph), your Vesta project folder looks as follows:
 
-[[images/VestaFolder.png]]
+![](images/VestaFolder.png)
 
 In the root folder, you can find the release notes, the license, a readme file and some files used for GIT. The subfolders contain:
 
--   *BagTools* \> a [toolset](https://github.com/ObjectVision/GeoDMS/wiki/BAG_Toolkit_1.1) used to process the [BAG](https://github.com/ObjectVision/GeoDMS/wiki/BAG) download from the [Kadaster](https://www.kadaster.nl) to a snapshot which can be used in Vesta. It is a preprocessing step, not part of the core of the Vesta model.
+-   *BagTools* \> a toolset used to process the BAG download from the [Kadaster](https://www.kadaster.nl) to a snapshot which can be used in Vesta. It is a preprocessing step, not part of the core of the Vesta model.
 -   *batch* \> a set of batch files used to calculate all relevant runs in batch mode
 -   *combineerRuns* \> two specific GeoDMS scripts to do sensitivity analyses and make a comparison between runs
 -   *data* \> project specific data, mainly energy prices, in .csv format
 -   *doc* \> relevant documents describing the model
--   *html* \> meta information which can be requested in the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS_GUI) with the MetaData DetailPage.
--   *model* \> the model logic implemented in GeoDMS [configuration files](https://github.com/ObjectVision/GeoDMS/wiki/Configuration_File "wikilink")
+-   *html* \> meta information which can be requested in the [GeoDMS GUI](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-GUI) with the MetaData DetailPage.
+-   *model* \> the model logic implemented in GeoDMS [configuration files](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-file)
 -   *Runs* \> a folder with a configuration file for each run, that configures the run-specific settings and calls the model logic in the model folder.
 
 Working with Vesta starts with activating the GeoDMS GUI and opening a run file from the Runs subfolder, for this module work with S2a_restwarmte.dms.
 
 ## check your SourceData folder
 
-In step 3 of the installing Vesta paragraph, your downloaded and unzipped the SourceData used for Vesta. To run the model, it is important the model can find the data on your local machine.
+In step 3 of the installing Vesta paragraph, you downloaded and unzipped the SourceData used for Vesta. To run the model, it is important the model can find the data on your local machine.
 
-For this purpose, two folders are relevant;
+For this purpose, two folders are relevant:
 
--   The *%SourceDataDir%*, a [placeholder](https://github.com/ObjectVision/GeoDMS/wiki/Folders_and_Placeholders) of a folder on your local machine in which SourceData can be found. If you unzipped your data in e.g. D:/SourceData/Vesta, The *%SourceDataDir%* placeholder should be configured to D:/SouceData. Change this if necessary in the GeoDMS GUI \> Tools \> Options \> Advanced Dialog, the SourceDataDir path. The GeoDMS GUI need to be restarted after changing this setting.
--   The *%SourceDataProjDir%*, a placeholder of a folder on your local machine in which the project data within the *%SourceDataDir%* can be found. If you unzipped your data in e.g. D:/SourceData/Vesta, The *%SourceDataProjDir%* placeholder should be configured to D:/SouceData/Vesta. Change this if necessary in the GeoDMS GUI \> Tools \> Options \> Configuration Dialog, the SourceDataProjDir path. The GeoDMS GUI need to be restarted after changing this setting.
+-   The *%SourceDataDir%*, a [placeholder](https://github.com/ObjectVision/GeoDMS/wiki/Folders-and-Placeholders) of a folder on your local machine in which SourceData can be found. If you unzipped your data in e.g. D:/SourceData/Vesta, the *%SourceDataDir%* placeholder should be configured to D:/SourceData. Change this if necessary in the GeoDMS GUI \> Settings \> [Local machine Options](https://github.com/ObjectVision/GeoDMS/wiki/Local-machine-Options-dialog) dialog, the SourceDataDir path. The GeoDMS GUI needs to be restarted after changing this setting.
+-   The *%SourceDataProjDir%*, a placeholder of a folder on your local machine in which the project data within the *%SourceDataDir%* can be found. If you unzipped your data in e.g. D:/SourceData/Vesta, the *%SourceDataProjDir%* placeholder should be configured to D:/SourceData/Vesta. Change this if necessary in the GeoDMS GUI \> Settings \> [Config Options](https://github.com/ObjectVision/GeoDMS/wiki/Config-Options-dialog) dialog, the SourceDataProjDir path. The GeoDMS GUI needs to be restarted after changing this setting.
 
 It is easy to check if these settings are correct by requesting source data in a table. Activate for example *Invoer/RuimtelijkeData/WarmteBronnen/Gas/Leiding* in a table. If the data is shown, the paths are fine, otherwise, you can adjust the paths.
 
@@ -55,18 +55,18 @@ It is easy to check if these settings are correct by requesting source data in a
 
 After opening a run file with the GeoDMS GUI, you see the following hierarchical structure:
 
-[[images/VestaGUI.png]]
+![](images/VestaGUI.png)
 
 In this module, we will look briefly at the model structure. For more information on specific parts, we refer to the [Vesta wiki](https://github.com/RuudvandenWijngaart/VestaDV/wiki).
 
 The main components of the model:
 
--   *Units*: the units used in the model, see [[Module 1b, Learning the basic concepts of GeoDMS, understanding units]],  for how to use and configure units
+-   *Units*: the units used in the model, see [[Module 1b, Learning the basic concepts of GeoDMS, understanding units]] for how to use and configure units
 -   *Geography*: the configuration of the coordinate system, some grid domains and some administrative regions used in the model.
--   *Classifications*: the class and code units used in the model, see [[Module 1d, Learning the basic concepts of GeoDMS, classifying and visualising data]], for how to use and configure class and code units.
--   *Rekenstap*: the years used for this instance of the model. For the StartAnalyse only the start year and the year 2030 are modelled, in other Vesta projects also other years,
+-   *Classifications*: the class and code units used in the model, see [[Module 1d, Learning the basic concepts of GeoDMS, classifying and visualising data]] for how to use and configure class and code units.
+-   *Rekenstap*: the years used for this instance of the model. For the StartAnalyse only the start year and the year 2030 are modelled, in other Vesta projects also other years.
 -   *Invoer*: the configuration of the SourceData used as input for the model. Thematically organised, the data is configured in subfolders. In this section of the model you can update the BAG, the Energy labels etc.
--   *Model*: the model logic implements in a set of [templates](https://github.com/ObjectVision/GeoDMS/wiki/Template "wikilink") (functions).
+-   *Model*: the model logic implemented in a set of [templates](https://github.com/ObjectVision/GeoDMS/wiki/Template) (functions).
 -   *BeginSituatie*: the configuration of the Starting State of the model
 -   *TussenResultaten*: the configuration of interim results, useful to trace back how results are calculated, but usually not considered very relevant for end-users only interested in final results
 -   *Resultaten*: the configuration of the general results of the Vesta model
@@ -80,7 +80,7 @@ For these exercises, we assume you use the small dataset as referred to in step 
 ### ***Exercises:***
 
 1.  First, calculate the results of the indicators for the start year by requesting the item: *LeidraadResultaten/StartJaar/PlanregioResults/Hoofdindicatoren/Table* in a table.
-2.  In the small dataset an update file is available for the energy labels (20200101_inputlabels_rvo). Configure this update (*tip look in the Vesta \> vraag \> wonen folder*). In the new file an attribute name is different, edit your configuration (not the file) and test if all *LeidraadResultaten/StartJaar/PlanregioResults/Hoofdindicatoren/Table* can be requested again.
-3.  Configure a new indicator: H0 at a logical place, with the percentage of the current houses (*bestaande Woningen)* with label B relative to all *bestaande woningen*. *Tip: aggregate the item: BeginSituatie/Bebouwing/BestaandeWoning/energielabel/DataValue over  the [relation](https://github.com/ObjectVision/GeoDMS/wiki/relation) BeginSituatie/Bebouwing/BestaandeWoning/PlanRegio_rel* with an
-    [aggregation function](https://github.com/ObjectVision/GeoDMS/wiki/Aggregation_functions). The [iif](https://github.com/ObjectVision/GeoDMS/wiki/iif) function may also come in handy.
-4.  Export the *LeidraadResultaten/StartJaar/PlanregioResults/Hoofdindicatoren/Table* at the neighborhood level to an [ESRI Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI_Shapefile). Tip: see module: [[Module 2B, Storing different data sources]].
+2.  In the small dataset an update file is available for the energy labels (20200101_inputlabels_rvo). Configure this update (*tip: look in the Vesta \> vraag \> wonen folder*). In the new file an attribute name is different, edit your configuration (not the file) and test if all *LeidraadResultaten/StartJaar/PlanregioResults/Hoofdindicatoren/Table* can be requested again.
+3.  Configure a new indicator: H0 at a logical place, with the percentage of the current houses (*bestaande Woningen)* with label B relative to all *bestaande woningen*. *Tip: aggregate the item: BeginSituatie/Bebouwing/BestaandeWoning/energielabel/DataValue over the [relation](https://github.com/ObjectVision/GeoDMS/wiki/relation) BeginSituatie/Bebouwing/BestaandeWoning/PlanRegio_rel* with an
+    [aggregation function](https://github.com/ObjectVision/GeoDMS/wiki/Aggregation-functions). The [iif](https://github.com/ObjectVision/GeoDMS/wiki/iif) function may also come in handy.
+4.  Export the *LeidraadResultaten/StartJaar/PlanregioResults/Hoofdindicatoren/Table* at the neighborhood level to an [ESRI Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile). Tip: see module: [[Module 2B, Storing different data sources]].

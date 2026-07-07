@@ -1,28 +1,31 @@
-[[images/academy.png]]
+![](images/academy.png)
 
 # Description of the four scenarios
 The assignment refers to four scenarios for future spatial developments, taken from the 'Welfare, prosperity and quality of the living environment' (WLO) scenario study (CPB et al., 2006). They provide a coherent framework for studying the distinguished developments and are ordered following two opposing trends:
--	global (1) vs. regional (2); and
--	market economy (A) vs. cooperation (B).
+- global (1) vs. regional (2); and
+- market economy (A) vs. cooperation (B).
 
 The four resulting scenarios are depicted below:
 
-[[images/4_scenarios_for_the_Netherlands.png]]
+![](images/4_scenarios_for_the_Netherlands.png)
 
 Global Economy combines globalisation with individualism, whereas Regional Communities connect regionalism with cooperation. In the A-type scenarios, people tend to focus more on material values, whereas, in the B-type scenarios, they focus on immaterial values. Likewise, in a 1-type world cultural and economic globalisation is an important trend whereas in a 2-type world, the opposite is the case. Each combination of trends (i.e. scenario) has specific characteristics, which are summarised below. 
 
-A1: The ‘Global Economy scenario assumes continuing globalisation and liberalisation, resulting in high economic growth and a fast introduction of new technologies. In this capitalized, market-oriented and individualistic world civilians are strongly focussed on the material aspects of life. The welfare state crumbles off.
-A2: In the ‘Transatlantic Market’ scenario the traditional bands between Western Europe and the United States are re-enforced and a strong cultural and trade block emerges. The differences between the Western world and other (less wealthy) regions increase. Traditions are important in this world, which shows itself in a society oriented towards self-sufficiency, an industry aimed at ‘improving the existing’ instead of radical changes and civilians aimed at family values, status and comfort. 
+A1: The ‘Global Economy’ scenario assumes continuing globalisation and liberalisation, resulting in high economic growth and a fast introduction of new technologies. In this capitalized, market-oriented and individualistic world civilians are strongly focussed on the material aspects of life. The welfare state crumbles away.
+
+A2: In the ‘Transatlantic Market’ scenario the traditional bonds between Western Europe and the United States are reinforced and a strong cultural and trade block emerges. The differences between the Western world and other (less wealthy) regions increase. Traditions are important in this world, which shows itself in a society oriented towards self-sufficiency, an industry aimed at ‘improving the existing’ instead of radical changes and civilians aimed at family values, status and comfort.
+
 B1: In the ‘Strong Europe’ scenario globalisation continues, not only aimed at removing trade barriers but also at the exchange of knowledge and technologies between industrialised and developing countries. There is a general concern for the division of wealth and raw materials between people and for the management of nature and the environment. Solidarity shows itself in the form of a strong welfare state.
-B2: The ‘Regional Communities scenario assumes an emphasis on the own identity and self-sufficiency within a region. Global developments are not a general concern and receive less attention. People are less materialistic and more focussed on the quality of their living environment. Solidarity is important and the national government plays an important role in the division of wealth and the protection of collective interests. This appendix also contains the basic assumptions and related spatial implications for the four scenarios. 
+
+B2: The ‘Regional Communities’ scenario assumes an emphasis on the own identity and self-sufficiency within a region. Global developments are not a general concern and receive less attention. People are less materialistic and more focussed on the quality of their living environment. Solidarity is important and the national government plays an important role in the division of wealth and the protection of collective interests.
 
 The scenarios are included in the land-use model in two ways:
-1.	They set regional or national land-use claims, by predicting a future surface area for every land-use type; and
-2.	They influence the relative importance of the factors that describe suitability.
+1. They set regional or national land-use claims, by predicting a future surface area for every land-use type; and
+2. They influence the relative importance of the factors that describe suitability.
 
 The table below contains the expected total surface area of each land-use type for the four scenarios. These are included in the model version that will be used for the assignment. The figures in this table are derived from different sector-specific models and are based on the trends and assumptions for each scenario. As can be seen from the claim table, three of the four scenarios have a total land-use demand that is greater than the current land use, indicating over-demand. We solve this problem in our model by taking additional land from agriculture assuming that this function will be the weakest (least spending power) in the competition for space. 
 
-A more extensive description of the related basic assumptions and spatial implications is listed in the large table on the following page.
+A more extensive description of the related basic assumptions and spatial implications is listed in the large table further below.
 
 <table>
 <tbody>
@@ -117,8 +120,9 @@ A more extensive description of the related basic assumptions and spatial implic
 </tbody>
 </table>
 <p>Expected land use (hectares) in 2040 following the four scenarios, compared to the current situation (2010), source: WLO (2006), adapted by SPINlab - Vrije Universiteit Amsterdam</p>
+**Basic assumptions and related spatial implications for the scenarios**
+
 <table>
-<B>Basic assumptions and related spatial implications for the scenarios</B>
 <tbody>
 <tr class="odd">
 <td></td>

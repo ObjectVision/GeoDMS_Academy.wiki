@@ -1,4 +1,4 @@
-[[images/academy.png]]
+![](images/academy.png)
 
 *learning objective: How to use the GeoDMS to allocate land use*
 
@@ -8,7 +8,7 @@ The Land Use Scanner Student Edition provides an example model configuration and
 
 *This exercise is created by the SPINlab of the Vrije Universiteit Amsterdam (Eric Koomen) and is adapted for this Academy.*
 
-[[DOWNLOAD PROJECT HERE|https://github.com/ObjectVision/LandUseModelling/archive/refs/heads/main.zip]]
+[DOWNLOAD PROJECT HERE](https://github.com/ObjectVision/LandUseModelling/archive/refs/heads/main.zip)
 
 ### Introduction: What is Land Use Modelling?
 
@@ -22,23 +22,23 @@ In short, the focus and purposes of land use modelling are:
 
 - check for the geographic feasibility of sectoral claims for land, taking into account geographic and planning restrictions and interactions. What needs can be combined?
 - project different types of land use on land units, given sectoral claims and needs and the geographic characteristics and restrictions of these land units.
-- assess the effects of projected land-use change on critical indicators, such as food production, housing supply, energy transition, carbon and nitrogen-emissions, natural habitats, and other spatial quality indicators.
+- assess the effects of projected land-use change on critical indicators, such as food production, housing supply, energy transition, carbon and nitrogen emissions, natural habitats, and other spatial quality indicators.
 
 ### Introducing the Land Use Scanner
 
-[[images/LU_m100_m500.png]]<BR>
+![](images/LU_m100_m500.png)<BR>
 _Current dominant land use per cell at the 100m (left) and 500m raster resolution._
 
 In this assignment, we will use the *Land Use Scanner*, an integrated land-use model that has been used for various policy-related research projects. Early applications include, among others, the simulation of future land use following different scenarios (e.g. Borsboom-van Beurden et al., 2007) and the evaluation of alternatives for a new national airport (Scholten et al., 1999). The model has been used in many outlooks on the future relating to a range of planning themes, such as water management (Dekkers and Koomen, 2007; De Moel et al., 2011); climate change (Koomen et al., 2008); the prospects of agricultural land use in the Netherlands (Koomen et al., 2005); and the development and evaluation of regional spatial strategies (Koomen et al., 2011). Apart from these Dutch applications, the model has also been applied in several European countries (Hoymann, 2010; Te Linde et al., 2011; Schotten et al., 2001). The GeoDMS framework underlying *Land Use Scanner* is also used in a modelling framework developed for the European Commission and that now covers the 27 member states of the European Union at a 100-meter resolution (Lavalle et al., 2011). A complete account of the original model is provided by Hilferink and Rietveld (1999), whereas recent applications are documented in a book by Koomen and Borsboom-van Beurden (2011). For an extensive overview of all publications related to *Land Use Scanner*, visit https://spinlab.vu.nl.
 
 *Land Use Scanner* is a GIS-based model that simulates future land use. Unlike many other land-use models, its objective is not to forecast the dimension of land-use change but to integrate and allocate future land-use claims from different sector-specific models. The model offers an integrated view of all types of land use. It deals with urban, natural and agricultural functions, distinguishing ten or more different land-use categories. The model is grid-based, and the Student Edition comes in two versions: the version recommended for slower computers uses 351,000 cells of 500 by 500 meters to cover the Netherlands. The second version of the model covers the country at a 100 by 100-meter resolution (8,775,000 cells). Because this version has much more spatial detail, calculation times are longer. However, most contemporary computers will calculate the result in seconds or a minute or two.
 
-[[images/composition_m500.png]]<BR>
+![](images/composition_m500.png)<BR>
 _Example composition of a 500m cell_
 
-In the provided model version, each cell describes the relative proportion of all land-use types present at a location. So, a cell can contain more than one land use type, presenting a highly disaggregated description of the whole country. For example, an individual cell with a 500m resolution can have the composition on the right.
+In the provided model version, each cell describes the relative proportion of all land-use types present at a location. So, a cell can contain more than one land use type, presenting a highly disaggregated description of the whole country. For example, an individual cell with a 500m resolution can have the composition shown above.
 
-To provide a simple, single visualisation of this disaggregated description of land use, maps of predominant land use are created. However, remember that this representation may be a bit misleading. In the example cell introduced on the right, residential land use is dominant, with only 11 hectares (less than half) of the total surface area of the cell (25 hectares). With nine land-use classes, the predominant land use may cover as little as 3 hectares in a cell.
+To provide a simple, single visualisation of this disaggregated description of land use, maps of predominant land use are created. However, remember that this representation may be a bit misleading. In the example cell introduced above, residential land use is dominant, with only 11 hectares (less than half) of the total surface area of the cell (25 hectares). With nine land-use classes, the predominant land use may cover as little as 3 hectares in a cell.
 
 In addition to land-use data, the model contains many different spatial data sets that are organised in three main folders:
 
@@ -69,7 +69,7 @@ These aspects are further introduced below.
 
 ##### Local suitability
 
-Suitability is a crucial component in the allocation of future land use. This suitability of a location (grid cell) can be interpreted as the net benefits that a land-use function derives from that specific location and are expressed in Euros per square meter. A high suitability for a specific land-use type in a particular area leads to a high probability that this land-use type gets allocated there. The value of a grid cell in a suitability map can also be harmful, indicating that the cell is highly unsuitable for a particular land use. For every location, the suitability or attractiveness of the different land-use types is described based on several site-specific characteristics. The factors influencing this suitability are divided into the aforementioned four groups:
+Suitability is a crucial component in the allocation of future land use. This suitability of a location (grid cell) can be interpreted as the net benefits that a land-use function derives from that specific location and is expressed in Euros per square meter. A high suitability for a specific land-use type in a particular area leads to a high probability that this land-use type gets allocated there. The value of a grid cell in a suitability map can also be negative, indicating that the cell is highly unsuitable for a particular land use. For every location, the suitability or attractiveness of the different land-use types is described based on several site-specific characteristics. The factors influencing this suitability are divided into the aforementioned four groups:
 
 -   Current land use;
 -   Policy maps;
@@ -93,7 +93,7 @@ The demand for land is matched with the supply of suitable land, resulting in si
 -  a *continuous* description using heterogeneous cells to indicate the amount of land for each land-use type present at a specific location (as was explained previously).
 -  a *discrete* description using homogenous cells to indicate the single dominant land use at a particular location.
 
-[[images/LUS_model.png]]<BR>
+![](images/LUS_model.png)<BR>
 _Basic layout Land Use Scanner model_
 
 Each description of land use has its own allocation procedure. The continuous allocation uses a logit function to calculate the most probable land use at that location, whereas the discrete allocation uses a spatial optimisation procedure solved through linear programming. 

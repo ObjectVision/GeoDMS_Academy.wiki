@@ -1,14 +1,14 @@
-[[images/academy.png]]
+![](images/academy.png)
 
-*learning objective: How to setup a network with the GeoDMS*
+*learning objective: How to set up a network with the GeoDMS*
 
-In this section, we will do a deep dive into how to create a connected work and all the consequential items we need to create before using Dijkstra algorithms.
+In this section, we will do a deep dive into how to create a connected network and all the consequential items we need to create before using the impedance functions (based on Dijkstra's algorithm).
 
-This module is a continuation/deepening of [[Module 5a, Working with networks over a road network]].
+This module is a continuation/deepening of [[Module 6a, Working with networks over a road network]].
 
 ### template instantiation to create the network
 
-In the configuration file, you'll find the [container](https://github.com/ObjectVision/GeoDMS/wiki/container "wikilink") *NetwerkSpec* here, the actual network is created, amended and thus prepared for the analysis.
+In the configuration file, you'll find the [container](https://github.com/ObjectVision/GeoDMS/wiki/Container) *NetwerkSpec*; here, the actual network is created, amended and thus prepared for the analysis.
 
 ```
 container NetworkSpec :=
@@ -23,7 +23,7 @@ container NetworkSpec :=
 );
 ```
 
-This is called a [template](https://github.com/ObjectVision/GeoDMS/wiki/template "wikilink") instantiation. A container is configured, which calls the template *MakeNetwork*, and passes along a set of case parameters. This particular template needs 7 case parameters; what case parameters are needed is configured in the template itself:
+This is called a [template](https://github.com/ObjectVision/GeoDMS/wiki/Template) instantiation. A container is configured, which calls the template *MakeNetwork*, and passes along a set of case parameters. This particular template needs 7 case parameters; what case parameters are needed is configured in the template itself:
 
 ```
 template MakeNetwork  
@@ -48,14 +48,14 @@ So, this template interprets the first seven arguments as these units/attributes
 
 ### select a fully connected network
 
-The next container in the template is called *MakeConnectedRoads*. This piece of the script makes sure that only roads that are actually connected to the main network are considered. Since we cannot travel to and from a road that has no connection to the main network. First, we make two attributes which contain the start and endpoints of each arc in the road network, using the [first \_node](https://github.com/ObjectVision/GeoDMS/wiki/first_node) and [last_node](https://github.com/ObjectVision/GeoDMS/wiki/last_node) functions.
+The next container in the template is called *MakeConnectedRoads*. This piece of the script makes sure that only roads that are actually connected to the main network are considered, since we cannot travel to and from a road that has no connection to the main network. First, we make two attributes which contain the start and endpoints of each arc in the road network, using the [first_point](https://github.com/ObjectVision/GeoDMS/wiki/first_point) and [last_point](https://github.com/ObjectVision/GeoDMS/wiki/last_point) functions.
 
 ```
-attribute<rdc> first_point (roadDomain) := first_node(roads);  
-attribute<rdc> last_point  (roadDomain) := last_node(roads);
+attribute<rdc> first_point (roadDomain) := first_point(roads);  
+attribute<rdc> last_point  (roadDomain) := last_point(roads);
 ```
 
-Using the function [union_unit](https://github.com/ObjectVision/GeoDMS/wiki/union_unit), the domain [unit](https://github.com/ObjectVision/GeoDMS/wiki/unit "wikilink") roadDomain is duplicated and appended. In combination with the attribute function [union_data](https://github.com/ObjectVision/GeoDMS/wiki/union_data), the point set first_point and last_point from the roadDomain are combined into a single point set. To assign the Sequence_rel, or relation to the original arcs, to each point, you will take the id number ([id](https://github.com/ObjectVision/GeoDMS/wiki/id)) modulo the number of rows ([nrofrows](https://github.com/ObjectVision/GeoDMS/wiki/nrofrows)) from the roadDomain. To tell GeoDMS that this is an index number to another domain, set the value type to that domain (roadDomain) and cast the expression to that value type using the [value](https://github.com/ObjectVision/GeoDMS/wiki/value) function. By right-clicking on the item in the GeoDMS GUI or pressing CTRL + D while selecting this item, you can view the data in a table form.
+Using the function [union_unit](https://github.com/ObjectVision/GeoDMS/wiki/union_unit), the domain [unit](https://github.com/ObjectVision/GeoDMS/wiki/Unit) roadDomain is duplicated and appended. In combination with the attribute function [union_data](https://github.com/ObjectVision/GeoDMS/wiki/union_data), the point set first_point and last_point from the roadDomain are combined into a single point set. To assign the Sequence_rel, or relation to the original arcs, to each point, you will take the id number ([id](https://github.com/ObjectVision/GeoDMS/wiki/id)) modulo the number of rows ([nrofrows](https://github.com/ObjectVision/GeoDMS/wiki/nrofrows)) from the roadDomain. To tell GeoDMS that this is an index number to another domain, set the value type to that domain (roadDomain) and cast the expression to that value type using the [value](https://github.com/ObjectVision/GeoDMS/wiki/value) function. By right-clicking on the item in the GeoDMS GUI or pressing CTRL + D while selecting this item, you can view the data in a table form.
 
 ```
 attribute<roadDomain> Sequence_rel := value(id(.) % nrofrows(roadDomain), roadDomain);
@@ -107,14 +107,14 @@ unit<uint32> Result := select_with_attr_by_cond(roadDomain, IsConnected);
 
 ### connect origin and destinations to network
 
-In the previous section, we have selected a fully connected network. Now, we will connect our origin and destination points to that network. Points could seemingly lie on a road, but might not exactly do so, or points could be far away from a road. In either case, we need to connect them (for an illustration (in Dutch); look [here](Hoe_worden_afstanden_berekend_over_een_wegennetwerk)). Therefore, we first combine all points into a single unit using union_unit and [union_data](https://github.com/ObjectVision/GeoDMS/wiki/union_data), as you have seen before. Since there could be duplicates, we identify and omit those using the unique function:
+In the previous section, we have selected a fully connected network. Now, we will connect our origin and destination points to that network. Points could seemingly lie on a road, but might not exactly do so, or points could be far away from a road. In either case, we need to connect them (for an illustration, see [Impedance general](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-general)). Therefore, we first combine all points into a single unit using union_unit and [union_data](https://github.com/ObjectVision/GeoDMS/wiki/union_data), as you have seen before. Since there could be duplicates, we identify and omit those using the unique function:
 
 ```
 unit<uint32> locations := union_unit(orgDomain, destDomain)  
 {  
-   attribute<rdc> Values := union_data(., orgLocations, destLocations)   
+   attribute<rdc> Values := union_data(., orgLocations, destLocations);   
 }
-unit&lt<uint32> UniqueLocation := unique(locations/values);
+unit<uint32> UniqueLocation := unique(locations/values);
 ```
 
 And finally, we use the [connect](https://github.com/ObjectVision/GeoDMS/wiki/connect) function to connect the points to the road network. Obviously, these new connections do not have an assigned road type. We, therefore, manually assign a road type called 'connecting link' to those. The index number of that road type is 99.
@@ -128,7 +128,7 @@ unit<uint32> RoadsWithLocations := connect(MakeConnectedRoads/result/line, OrgTo
 
 ### create a link set and calculate impedances
 
-Now, we have a fully connected network, to which our origin and destination points are connected, but we do not have a complete set of impedances. Impedance is the resistance of a segment of the road. It is displayed as the time needed to travel over that segment. It, therefore, depends on the type of transport used. In this example, we are using the car. In the OSM classifications, the maximum speed per road type is pre-configured. Since we know the road type for each segment, we can look this up. But first, we will need to split the arc set into segments using [arc2segm](https://github.com/ObjectVision/GeoDMS/wiki/arc2segm); we then have individual straight segments. We calculate then the impedance per segment by first measuring the length of that segment using [arc_length](https://github.com/ObjectVision/GeoDMS/wiki/arc_length) and dividing that by the looked-up speed from the classifications.
+Now, we have a fully connected network, to which our origin and destination points are connected, but we do not have a complete set of impedances. Impedance is the resistance of a segment of the road. It is displayed as the time needed to travel over that segment. It, therefore, depends on the type of transport used. In this example, we are using the car. In the OSM classifications, the maximum speed per road type is pre-configured. Since we know the road type for each segment, we can look this up. But first, we will need to split the arc set into segments using [arc2segm](https://github.com/ObjectVision/GeoDMS/wiki/arc2segm); we then have individual straight segments. We then calculate the impedance per segment by first measuring the length of that segment using [arc_length](https://github.com/ObjectVision/GeoDMS/wiki/arc_length) and dividing that by the looked-up speed from the classifications.
 
 ```
 unit<uint32> LinkSet := arc2segm(RoadsWithLocations/UnionData)  
@@ -148,7 +148,7 @@ unit<uint32> LinkSet := arc2segm(RoadsWithLocations/UnionData)
 }
 ```
 
-The impedance matrix algorithm we will use to do the actual network analysis needs several attributes to run. First, it needs a unit that contains all the nodes in the network, the NodeSet. In order to create this, we will. As we have done before, create a point set with all points using union_unit and union_data. The second and third arguments are F1 and F2, which are the starting and end points of each link (segment). The fourth item we need is the previously created impedance; here, we only link to that item. The fifth and sixth items are the index numbers of origin and destination nodes in the NodeSet.
+The impedance matrix algorithm we will use to do the actual network analysis needs several attributes to run. First, it needs a unit that contains all the nodes in the network, the NodeSet. In order to create this, we will, as we have done before, create a point set with all points using union_unit and union_data. The second and third arguments are F1 and F2, which are the starting and end points of each link (segment). The fourth item we need is the previously created impedance; here, we only link to that item. The fifth and sixth items are the index numbers of origin and destination nodes in the NodeSet.
 
 ```
 unit<uint32> NodeSet  := unique(LinkSet/PointSet/Point);  

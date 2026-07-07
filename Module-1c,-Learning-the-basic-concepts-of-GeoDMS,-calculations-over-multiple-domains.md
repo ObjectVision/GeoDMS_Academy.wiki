@@ -1,4 +1,4 @@
-[[images/academy.png]][[images/join.png]]
+![](images/academy.png)![](images/join.png)
 
 *learning objective: learning how to make calculations across multiple domain units*
 
@@ -89,7 +89,7 @@ You also see this pattern when working with selections. Selection functions crea
 unit<uint32> large_province := select_with_org_rel(province/inhabitants > 1000000[nr_inh]);
 
 // bring attributes from the original domain to the selection:
-attribute<string> name (large_province) := province/name[org_rel];
+attribute<string> name (large_province) := province/name[large_province/org_rel];
 ```
 
 **Aggregation: computing group statistics**

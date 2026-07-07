@@ -1,4 +1,4 @@
-[[images/academy.png]]
+![](images/academy.png)
 
 *learning objective: How to use the Land Use Scanner model*
 
@@ -8,10 +8,10 @@ To familiarize yourself with the Land Use Scanner model, we ask you to go throug
 
 Start the Land Use Scanner model. The model should now display a blank starting page entitled _demo.dms (aka LUS_demo)_. Beneath this title bar, you find: 
 - The menu bar with several pull-down menus; 
-- A dark grey toolbar that can contain window-specific tools;
+- A toolbar that can contain window-specific tools;
 - On the left-hand side, a TreeView that allows you to navigate through the spatial data collection; 
-- In the middle, a currently empty grey data view area (for displaying tables and maps);
-- On the right-hand side, a light-brownish panel titled _Generic properties_ will later show all kinds of detailed information.
+- In the middle, a currently empty data view area (for displaying tables and maps);
+- On the right-hand side, the _Detail Pages_ panel that will later show all kinds of detailed information (its _General_ page is shown by default).
 - At the bottom is a status bar presenting hints and status information.
 
 We will concentrate on the TreeView since that provides the easiest access to the model.
@@ -21,7 +21,7 @@ We will concentrate on the TreeView since that provides the easiest access to th
 The Land Use Scanner contains a number of spatial data sets. These can be viewed by browsing through the TreeView.
 
 1. Start by clicking on the arrow in front of the container (directory) called _Current_situation_ and again on the arrow in front of the subsequent _Current_landuse_ container. This container includes nine data layers describing the land use in 2017. The small globe indicates that a map of the data layers can now be drawn in the data-view area.
-2. View several land-use maps by trying out all two possible ways to draw a map view: 
+2. View several land-use maps by trying out the two possible ways to draw a map view: 
    1. double-clicking on any data layer names. This option allows multiple data layers to be drawn in the same map view window, and 
    2. by activating (clicking on) the data layer and then simultaneously pressing the Ctrl-M key combination or giving a right-mouse-click on the data layer and selecting the Map View option from the appearing menu. This option will open a new map view window for every data layer;
 Note that when you view a current land use layer, a legend appears on the right-hand side, which indicates the number of hectares (ha) and that values range from 0 to 1, the maximum value for the 100x100-meter grid cells. The last column in this legend contains each class's count (i.e., the number of cells). Right mouse-click on the legend area. This allows you to select the statistics function in the appearing menu, providing you with some basic statistics on the selected land-use function.
@@ -36,7 +36,7 @@ Take 10 minutes to browse the containers containing policy, thematic, and distan
 We will now explore the way suitability is included in the model.
 
 1. Start by opening the A1_GE scenario in the Scenario_Components > Local_Suitability container. Now open the Residential land-use suitability map and write down the minimum and maximum value in the statistics. Zoom in at a city and save an image of that particular situation.
-Inspect the definition of the suitability map that you opened by right-clicking on the appropriate data layer and selecting the edit config source option. You may also hit the Crtl+E keys after selecting the data layer. This will open a text editor at the line of the script that defines the data layer you just opened. Note that this option will only work when you properly refer to the text editor of your choice [[see this page for instructions|https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration#2-setup-a-configuration-file-editor]]. 
+Inspect the definition of the suitability map that you opened by right-clicking on the appropriate data layer and selecting the edit config source option. You may also hit the Ctrl+E keys after selecting the data layer. This will open a text editor at the line of the script that defines the data layer you just opened. Note that this option will only work when you properly refer to the text editor of your choice, [see this page for instructions](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration#2-setup-a-configuration-file-editor). 
 2. All suitability maps of a scenario are defined in a single compact text file that holds the scenario name. It contains a header and a series of text lines relating to the suitability of the various land-use functions. See, for example, the suitability script of the residential land-use function.
 
 A function’s suitability is clearly distinguished in values related to:
@@ -68,7 +68,7 @@ Compare the current minimum and maximum values with the original ones that you w
 
 Apart from suitability, scenarios are defined through their exogenous land-use developments and land-use claims.
 
-1. The container Scenarios > Exogenous_Landuse > A1_GE contains the expected exogenous developments, i.e. the expected future land use for the functions that are not simulated. Most of these functions are not expected to change at all. We will not pay any further attention to this issue.
+1. The container Scenario_Components > Exogenous_Landuse > A1_GE contains the expected exogenous developments, i.e. the expected future land use for the functions that are not simulated. Most of these functions are not expected to change at all. We will not pay any further attention to this issue.
 2. Each land-use function demands a certain surface area. For each scenario, the demand per land-use type may vary. For example, in a scenario with higher population growth, it is presumable that more space will be needed for residential areas, thus, the land-use claim (in hectares) for residential will be higher. The container Scenario_Components > Regional_Demand > A1_GE > Additional_Claims lists for each land-use type the area expected to be added between 2017 and 2040 based on the scenario assumptions.
 
 Right-click on the residential map and select Table View (shortcut: press Ctrl-D). A table will be displayed in the DataView listing the land-use claims for 3 regions. Close (exit) the table in DataView and then double-click on the item in TreeView to view the map of the claims. It is not necessary for all land-use claims to balance out (add up to exactly 0). The model is able to cope with over-demand or over-supply of land.
@@ -92,6 +92,6 @@ This may take several minutes. After the results have been calculated, they are 
 
 ------------------------------------------------------------------------
 
-Go to **previous** module: [[Module 6, Allocating land-use]]
+Go to **previous** module: [[Module 7, Allocating land-use]]
 
-Go to **next** module: [[6b: Land‐use allocation exercise]]
+Go to **next** module: [[7b, Land‐use allocation exercise]]
