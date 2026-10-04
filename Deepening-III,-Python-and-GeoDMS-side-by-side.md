@@ -112,9 +112,136 @@ Note how much of this code has nothing to do with the question itself: finding t
 
 In the GeoDMS the counts are made in the output step itself, from the final result of each departure moment. That result is in memory anyway, because the CSV file is written from it. The code has three levels: per departure moment, per block, and over all blocks.
 
+Together, the code blocks of this section form one complete configuration. Put the two classifications and the three `Tellingen` containers in the skeleton below, at the places marked *see above* and *see below*, and it runs as it is, on small test data instead of the model's results (see [try it yourself!](#try-it-yourself)).
+
+### the classifications and the model around the counts
+
+The kinds and the groups are two small classifications. The code uses their order and element names; the files show their labels:
+
+```
+unit<uint8> OD_Tellingen_Soort : nrofrows = 5
+{
+	attribute<string> name  : ['alle', 'OV_keten', 'WW', 'CC', 'AA'];
+	attribute<string> label : ['alle', 'OV-keten', 'WW', 'CC', 'AA'];
+}
+unit<uint8> OD_Tellingen_Groep : nrofrows = 7
+{
+	attribute<string> name  : ['alle', 'OV_keten', 'WW', 'CC', 'AA', 'zonder_auto', 'zonder_auto_en_fiets'];
+	attribute<string> label : ['alle', 'OV-keten', 'WW', 'CC', 'AA', 'zonder auto', 'zonder auto en fiets'];
+}
+```
+
+The counts sit in the container structure of the model. The skeleton below has that structure, and declares the items the counts use, with test data where the model has its own calculations:
+
+```
+container Tellingen_Example
+{
+	container Classifications
+	{
+		// unit<uint8> OD_Tellingen_Soort and unit<uint8> OD_Tellingen_Groep: see above
+	}
+	container ModelParameters
+	{
+		container Advanced
+		{
+			// in the model: the departure moments chosen from the sample day
+			unit<uint32> MeasureMoments : nrofrows = 2
+			{
+				attribute<string> Name                : ['At_07h00m00s', 'At_07h15m00s'];
+				attribute<string> TemplatableTextShrt : ['07h00m', '07h15m'];
+			}
+			parameter<string> OutputDir := '%LocalDataProjDir%/Output';
+		}
+	}
+	container NetworkSetup : using = "Classifications;ModelParameters"
+	{
+		container impl
+		{
+			// in the model: 450 blocks of origins
+			unit<uint32> OrgBlockDomain : nrofrows = 2
+			{
+				attribute<string> name : ['Block_1of2', 'Block_2of2'];
+			}
+		}
+		container ConfigurationPerBlock := for_each_ne(impl/OrgBlockDomain/name, 'ConfigurationPerOrgBlock_T(' + string(id(impl/OrgBlockDomain)) + ')')
+		{
+			container Generate_Output
+			{
+				parameter<string> OUTPUT_Generate_PublicTransport_fullOD_long_CSVFiles := =asList(NetworkSetup/Impl/OrgBlockDomain/name+'/PublicTransport/Generate_Output/Traveltime_ForEachDepTime_Fence/Generate',' + ') + ' + OD_Tellingen/Generate';
+
+				// container OD_Tellingen: over all blocks, see below
+			}
+		}
+		Template ConfigurationPerOrgBlock_T
+		{
+			parameter<NetworkSetup/impl/OrgBlockDomain> BlockDomain_id;
+			///
+			container PublicTransport
+			{
+				// in the model: all stops, origins and destinations, and the modes of the feed plus walking, cycling and car
+				unit<uint32> Places : nrofrows = 50;
+				unit<uint8>  Modes  : nrofrows = 3
+				{
+					attribute<string> name : ['Walking', 'Cycling', 'Car'];
+					container V := for_each_nedv(name, String(ID(.))+'[..]', void, .);
+				}
+				container Generate_Output
+				{
+					container Traveltime_ForEachDepTime
+					{
+						parameter<string> Generate := ='add('+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Generate',',')+')';
+
+						// container Tellingen: per block, see below
+					}
+					container Traveltime_ForEachDepTime_Fence := PhaseContainer(Traveltime_ForEachDepTime, 'Results for all departure times in '+NetworkSetup/Impl/OrgBlockDomain/name[BlockDomain_id]+' are finished calculating');
+				}
+				container PerVertrekmoment := for_each_ne(Advanced/MeasureMoments/Name, 'PerDepartureMoment_T(' + string(id(Advanced/MeasureMoments)) + ')');
+				Template PerDepartureMoment_T
+				{
+					parameter<Advanced/MeasureMoments> m;
+					///
+					// in the model: the Pareto-optimal options of this block and departure moment; here test data
+					unit<uint64> Result_AfterSecondCondensation := range(uint64, uint64(0), uint64(1000 + 100 * m))
+					{
+						attribute<uint32> i              := uint32(id(.));
+						attribute<Places> From_Place_rel := value(uint32(BlockDomain_id) * 25 + (i / 7) % 25, Places);
+						attribute<Places> To_Place_rel   := value((i * i + 3 * uint32(m)) % 50, Places);
+						attribute<bool>   IsDirectTravel := i % 3 == 0;
+						attribute<Modes>  V_mode_rel     := value(uint8((i / 3) % 3), Modes);
+						attribute<bool>   NeedsCar       := i % 5 == 0;
+						attribute<bool>   NeedsBike      := i % 7 == 0;
+					}
+					container CreateExports
+					{
+						container LongFormat
+						{
+							container Results_Traveltime
+							{
+								// in the model: writes the CSV file of this block and departure moment
+								parameter<string> Generate := 'ok';
+
+								// container Tellingen: per departure moment, see below
+							}
+							container Results_Traveltime_Fence := PhaseContainer(Results_Traveltime, 'Results in '+NetworkSetup/Impl/OrgBlockDomain/name[BlockDomain_id]+' are finished calculating');
+						}
+					}
+				}
+			}
+		}
+	}
+}
+```
+
+* `MeasureMoments` are the departure moments. In the model they are chosen from a sample day. Their `Name` names the container of each moment; their `TemplatableTextShrt` names the columns of the files.
+* `ConfigurationPerBlock` makes a container per block of origins with the template `ConfigurationPerOrgBlock_T`, and in each block `PerVertrekmoment` makes a container per departure moment with `PerDepartureMoment_T` (Module 3).
+* `Result_AfterSecondCondensation` is the final result of one block and one departure moment: one element per option, with the relations `From_Place_rel` and `To_Place_rel` to `Places`, `IsDirectTravel`, the mode of a direct trip `V_mode_rel`, `NeedsCar` and `NeedsBike`. Here they are computed from the element number `i`, so that the counts are easy to check. Each block has its own 25 origins, as in the model.
+* `Modes/V` holds one parameter per mode (`Modes/V/Walking` and so on), made with `for_each_nedv`, to compare `V_mode_rel` with.
+* In the model, `Results_Traveltime/Generate` writes the CSV file of a block and departure moment; here it only returns `'ok'`.
+* The two `PhaseContainer`s are the fences discussed [below](#one-request-behind-a-fence).
+
 ### per departure moment
 
-`R` is the final result of one block and one departure moment: one element per option. Its attributes include the relations `From_Place_rel` and `To_Place_rel` to the domain unit `Places`, `IsDirectTravel`, the mode of the direct trip `V_mode_rel`, `NeedsCar` and `NeedsBike`. The kinds and groups are two small classifications, `OD_Tellingen_Soort` (5 elements, `alle` first) and `OD_Tellingen_Groep` (7 elements).
+This `Tellingen` container belongs in `Results_Traveltime`. `R` is the final result of the block and departure moment:
 
 ```
 container Tellingen
@@ -142,16 +269,14 @@ container Tellingen
 		attribute<bool> zonder_auto_en_fiets := any(../IsZonderAutoEnFiets, ../Paren_rel);
 	}
 	attribute<Paren>  Paren_rel       (R) := rlookup(OD_key, Paren/values);
-	attribute<uint8>  Groep_nr (Classifications/OD_Tellingen_Groep) := uint8(id(Classifications/OD_Tellingen_Groep));
-	attribute<uint64> Paren_Telling (Classifications/OD_Tellingen_Groep) := switch(
-		  case(Groep_nr == 0b, uint64(#Paren))
-		, case(Groep_nr == 1b, sum(uint64(Paren/OV_keten)))
-		, case(Groep_nr == 2b, sum(uint64(Paren/WW)))
-		, case(Groep_nr == 3b, sum(uint64(Paren/CC)))
-		, case(Groep_nr == 4b, sum(uint64(Paren/AA)))
-		, case(Groep_nr == 5b, sum(uint64(Paren/zonder_auto)))
-		, case(Groep_nr == 6b, sum(uint64(Paren/zonder_auto_en_fiets)))
-		, uint64(0));
+	attribute<uint64> Paren_Telling (Classifications/OD_Tellingen_Groep) := union_data(Classifications/OD_Tellingen_Groep
+		, uint64(#Paren)
+		, sum(uint64(Paren/OV_keten))
+		, sum(uint64(Paren/WW))
+		, sum(uint64(Paren/CC))
+		, sum(uint64(Paren/AA))
+		, sum(uint64(Paren/zonder_auto))
+		, sum(uint64(Paren/zonder_auto_en_fiets)));
 }
 ```
 
@@ -160,11 +285,11 @@ Things to notice:
 * The conditions are `bool` attributes on `R`, computed for all rows at once.
 * `Soort_rel` relates every row to its kind; `pcount(Soort_rel)` counts the rows per kind (Module 1c). No row has kind 0 (`alle`), so that element gets `#R` instead.
 * An OD pair becomes **one `uint64` key** computed from two relations: origin times the number of places, plus destination. [unique](https://github.com/ObjectVision/GeoDMS/wiki/Unique) makes a new domain unit with one element per distinct key; its attribute `values` holds the key. [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/Rlookup) relates each row to its pair, and [any](https://github.com/ObjectVision/GeoDMS/wiki/Any)`(condition, relation)` tells per pair whether at least one of its rows meets the condition: the counterpart of adding a pair to a set under a condition.
-* `Paren_Telling` fills the 7-element group table with `switch` and `case`.
+* [union_data](https://github.com/ObjectVision/GeoDMS/wiki/Union_data)`(Classifications/OD_Tellingen_Groep, ...)` fills the seven-element group table with seven values, one per group in the order of the classification: the counterpart of a Python list. Each value is a parameter, and a parameter fills one element.
 
 ### per block: the union over the moments
 
-The block takes the pairs of its four moments together. [union_unit_uint64](https://github.com/ObjectVision/GeoDMS/wiki/Union_unit_uint8_16_32_64) stacks the four pair domains into one, [union_data](https://github.com/ObjectVision/GeoDMS/wiki/Union_data) stacks their attributes, and `unique` and `any` do the rest, as before. The lists of the four moments are generated with indirect expressions (`='...'`) and `asList` over the parameter `MeasureMoments`, so the number of departure moments stays a model parameter (Module 3):
+This `Tellingen` container belongs in `Traveltime_ForEachDepTime`. The block takes the pairs of its departure moments together. [union_unit_uint64](https://github.com/ObjectVision/GeoDMS/wiki/Union_unit_uint8_16_32_64) stacks the pair domains of the moments into one, `union_data` stacks their attributes, and `unique` and `any` do the rest, as before. The lists of the moments are generated with indirect expressions (`='...'`) and `asList` over `MeasureMoments`, so the number of departure moments stays a model parameter (Module 3). `Paren_Samen` fills the group table with `union_data` again:
 
 ```
 container Tellingen
@@ -180,26 +305,36 @@ container Tellingen
 	{
 		attribute<uint64> OD_key               := ='union_data(., '+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren/values', ',')+')';
 		attribute<bool>   OV_keten             := ='union_data(., '+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren/OV_keten', ',')+')';
-		// ... and so on for WW, CC, AA, zonder_auto and zonder_auto_en_fiets
+		attribute<bool>   WW                   := ='union_data(., '+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren/WW', ',')+')';
+		attribute<bool>   CC                   := ='union_data(., '+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren/CC', ',')+')';
+		attribute<bool>   AA                   := ='union_data(., '+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren/AA', ',')+')';
+		attribute<bool>   zonder_auto          := ='union_data(., '+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren/zonder_auto', ',')+')';
+		attribute<bool>   zonder_auto_en_fiets := ='union_data(., '+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren/zonder_auto_en_fiets', ',')+')';
 		attribute<UniekeParen> Uniek_rel       := rlookup(OD_key, UniekeParen/values);
 	}
 	unit<uint64> UniekeParen := unique(AlleParen/OD_key)
 	{
 		attribute<bool> OV_keten             := any(AlleParen/OV_keten, AlleParen/Uniek_rel);
-		// ... and so on for the other five groups
+		attribute<bool> WW                   := any(AlleParen/WW, AlleParen/Uniek_rel);
+		attribute<bool> CC                   := any(AlleParen/CC, AlleParen/Uniek_rel);
+		attribute<bool> AA                   := any(AlleParen/AA, AlleParen/Uniek_rel);
+		attribute<bool> zonder_auto          := any(AlleParen/zonder_auto, AlleParen/Uniek_rel);
+		attribute<bool> zonder_auto_en_fiets := any(AlleParen/zonder_auto_en_fiets, AlleParen/Uniek_rel);
 	}
-	attribute<uint8>  Groep_nr (Classifications/OD_Tellingen_Groep) := uint8(id(Classifications/OD_Tellingen_Groep));
-	attribute<uint64> Paren_Samen (Classifications/OD_Tellingen_Groep) := switch(
-		  case(Groep_nr == 0b, uint64(#UniekeParen))
-		, case(Groep_nr == 1b, sum(uint64(UniekeParen/OV_keten)))
-		// ... and so on
-		, uint64(0));
+	attribute<uint64> Paren_Samen (Classifications/OD_Tellingen_Groep) := union_data(Classifications/OD_Tellingen_Groep
+		, uint64(#UniekeParen)
+		, sum(uint64(UniekeParen/OV_keten))
+		, sum(uint64(UniekeParen/WW))
+		, sum(uint64(UniekeParen/CC))
+		, sum(uint64(UniekeParen/AA))
+		, sum(uint64(UniekeParen/zonder_auto))
+		, sum(uint64(UniekeParen/zonder_auto_en_fiets)));
 }
 ```
 
 ### over all blocks: add up and write
 
-The blocks are added up with an indirect expression that writes out the sum over all 450 blocks (`Block_1of450/... + Block_2of450/... + ...`). The two files are plain `parameter<string>` items with `StorageType = "str"`, which writes the string as a text file:
+This container belongs in `ConfigurationPerBlock/Generate_Output`. The blocks are added up with an indirect expression that writes out the sum over all blocks (`Block_1of450/... + Block_2of450/... + ...`). The two files are plain `parameter<string>` items with `StorageType = "str"`, which writes the string as a text file:
 
 ```
 container OD_Tellingen
@@ -234,7 +369,7 @@ container OD_Tellingen
 
 The output step computes 450 blocks with four departure moments each; the full results of all of them would never fit in memory together. The model therefore puts the results of each departure moment and of each block behind a *fence*, a [PhaseContainer](https://github.com/ObjectVision/GeoDMS/wiki/PhaseContainer): once a phase is finished, its large intermediate results can be freed, and only what the request still needs is kept. Here that is small: per moment the five row counts and the pairs (about 32 thousand per block) with six flags, per block twelve numbers per moment.
 
-The intermediate results behind the fences exist only while the blocks are being computed. So the counts are requested **together with** the CSV files, in one item:
+The intermediate results behind the fences exist only while the blocks are being computed. So the counts are requested **together with** the CSV files, in one item (it is in the skeleton above):
 
 ```
 parameter<string> OUTPUT_Generate_PublicTransport_fullOD_long_CSVFiles :=
@@ -257,6 +392,7 @@ This is also the price of the GeoDMS implementation: it cannot count output that
 | `samen[g] \|= s` over the moments | `union_unit_uint64` and `union_data`, then `unique` and `any` |
 | `Pool(8).imap_unordered(blok, ...)` over the blocks | the GeoDMS's own multithreading, blocks generated with `for_each` |
 | `R.update(r)` over the blocks | an indirect expression `asList(..., ' + ')` |
+| the list `GROEPEN` and a count per group, in that order | the classification `OD_Tellingen_Groep` and `union_data(Classifications/OD_Tellingen_Groep, ...)` |
 | `f.write(...)` | a `parameter<string>` with `StorageType = "str"` |
 
 ## performance
@@ -272,7 +408,7 @@ All measurements were made on 4 October 2026 on one workstation: AMD Ryzen 9 795
   2026-10-04 13:33:48[17][.][performance]oper unique [[/NetworkSetup/ConfigurationPerBlock/Block_1of450/.../Tellingen/Paren]]: 3.8ms
   ```
 
-  The cost of the counts is the sum over the operations on items under `.../Tellingen/`, plus the unnamed intermediate results inside their expressions, such as the `pcount` in `Rijen` and the `sum`s in `Paren_Telling`. Block 1 of the morning of 6 October was computed this way three times: once for the counts alone, twice together with its four CSV files. Block 1 has 393,886 rows over the four moments, close to the average of 384,445 rows per block. The Python measurements of block 1 were repeated eight times.
+  The cost of the counts is the sum over the operations on items under `.../Tellingen/`, plus the unnamed intermediate results inside their expressions, such as the `pcount` in `Rijen` and the `sum`s in `Paren_Telling`. Block 1 of the morning of 6 October was computed this way three times: once for the counts alone, twice together with its four CSV files. These runs used the first version of the code, which filled the two group tables with `switch` and `case` on the element number instead of `union_data`; the operations that do the counting are the same. Block 1 has 393,886 rows over the four moments, close to the average of 384,445 rows per block. The Python measurements of block 1 were repeated eight times.
 
 ### one block
 
@@ -317,12 +453,30 @@ All 450 blocks, 1,800 files, 23.3 GB, 173,000,050 rows:
 
 ## try it yourself!
 
-You do not need the model output for these exercises: make a large table yourself.
+1. Assemble the example of this page in one file: the skeleton, with the two classifications in `Classifications` and the three `Tellingen` containers at the places marked *see above* and *see below*. Open it in the GeoDMS GUI and update `/NetworkSetup/ConfigurationPerBlock/Generate_Output/OUTPUT_Generate_PublicTransport_fullOD_long_CSVFiles`, or run that item with `GeoDmsRun`. The folder `%LocalDataProjDir%/Output` then has `od_tellingen.csv` and `unieke_od_tellingen.csv`, together:
 
-1. In Python, write a CSV file with 10 million rows and two columns, `org` and `dest`, filled with names such as `org123` and `dest4567` (draw the numbers at random below 10,000). Count the unique `(org, dest)` pairs with a set of tuples of strings, and time it with `time.perf_counter`. Then turn the names into integers first (a `dict` per column) and count the unique keys `org * 10000 + dest`. How much of the time went into the tuples of strings, and how much into reading the file?
-2. In the GeoDMS, read the same file (Module 2A). Make domain units of the unique origins and destinations with `unique`, relate the rows to them with `rlookup`, build the `uint64` key from the two relations, and count the elements of `unique` on the key. Compare the count with your Python result, and look up the time of each step in *View > Calculation times* (Deepening II).
-3. Add a condition, for example *the destination number is even*, as a `bool` attribute, and count with `any(condition, relation)` the pairs that meet it at least once. Write both counts to a text file with a `parameter<string>` and `StorageType = "str"`.
-4. Think about a summary in your own model: is the data it needs in memory during a run anyway? Then which would you choose, a few lines in the model or a script afterwards?
+    ```
+    soort;07h00m;07h15m;totaal
+    alle;2000;2200;4200
+    OV-keten;1332;1466;2798
+    WW;224;246;470
+    CC;222;244;466
+    AA;222;244;466
+    groep;07h00m;07h15m;samen
+    alle;584;584;1060
+    OV-keten;584;584;1060
+    WW;212;230;416
+    CC;208;226;420
+    AA;204;224;408
+    zonder auto;484;484;860
+    zonder auto en fiets;424;424;768
+    ```
+
+    Then change the test data, for example `NeedsCar := i % 2 == 0`, predict which numbers change, and run it again.
+2. Make a large table yourself. In Python, write a CSV file with 10 million rows and two columns, `org` and `dest`, filled with names such as `org123` and `dest4567` (draw the numbers at random below 10,000). Count the unique `(org, dest)` pairs with a set of tuples of strings, and time it with `time.perf_counter`. Then turn the names into integers first (a `dict` per column) and count the unique keys `org * 10000 + dest`. How much of the time went into the tuples of strings, and how much into reading the file?
+3. In the GeoDMS, read the same file (Module 2A). Make domain units of the unique origins and destinations with `unique`, relate the rows to them with `rlookup`, build the `uint64` key from the two relations, and count the elements of `unique` on the key. Compare the count with your Python result, and look up the time of each step in *View > Calculation times* (Deepening II).
+4. Add a condition, for example *the destination number is even*, as a `bool` attribute, and count with `any(condition, relation)` the pairs that meet it at least once. Write both counts to a text file with a `parameter<string>` and `StorageType = "str"`.
+5. Think about a summary in your own model: is the data it needs in memory during a run anyway? Then which would you choose, a few lines in the model or a script afterwards?
 
 ---
 
