@@ -254,9 +254,12 @@ container Tellingen
 	attribute<bool>   IsZonderAuto    (R) := NOT(R/NeedsCar);
 	attribute<bool>   IsZonderAutoEnFiets (R) := NOT(R/NeedsCar) && NOT(R/NeedsBike);
 
-	attribute<uint8>  Soort_nr        (R) := switch(case(IsKeten, 1b), case(IsWW, 2b), case(IsCC, 3b), case(IsAA, 4b), 255b);
-	attribute<Classifications/OD_Tellingen_Soort> Soort_rel (R) := value(Soort_nr, Classifications/OD_Tellingen_Soort);
-	attribute<uint64> Rijen (Classifications/OD_Tellingen_Soort) := uint64(pcount(Soort_rel)) + (uint8(id(Classifications/OD_Tellingen_Soort)) == 0b ? uint64(#R) : uint64(0));
+	attribute<uint64> Rijen (Classifications/OD_Tellingen_Soort) := union_data(Classifications/OD_Tellingen_Soort
+		, #R
+		, sum_uint64(IsKeten)
+		, sum_uint64(IsWW)
+		, sum_uint64(IsCC)
+		, sum_uint64(IsAA));
 
 	attribute<uint64> OD_key          (R) := uint64(R/From_Place_rel) * uint64(#Places) + uint64(R/To_Place_rel);
 	unit<uint64> Paren := unique(OD_key)
@@ -270,22 +273,22 @@ container Tellingen
 	}
 	attribute<Paren>  Paren_rel       (R) := rlookup(OD_key, Paren/values);
 	attribute<uint64> Paren_Telling (Classifications/OD_Tellingen_Groep) := union_data(Classifications/OD_Tellingen_Groep
-		, uint64(#Paren)
-		, sum(uint64(Paren/OV_keten))
-		, sum(uint64(Paren/WW))
-		, sum(uint64(Paren/CC))
-		, sum(uint64(Paren/AA))
-		, sum(uint64(Paren/zonder_auto))
-		, sum(uint64(Paren/zonder_auto_en_fiets)));
+		, #Paren
+		, sum_uint64(Paren/OV_keten)
+		, sum_uint64(Paren/WW)
+		, sum_uint64(Paren/CC)
+		, sum_uint64(Paren/AA)
+		, sum_uint64(Paren/zonder_auto)
+		, sum_uint64(Paren/zonder_auto_en_fiets));
 }
 ```
 
 Things to notice:
 
 * The conditions are `bool` attributes on `R`, computed for all rows at once.
-* `Soort_rel` relates every row to its kind; `pcount(Soort_rel)` counts the rows per kind (Module 1c). No row has kind 0 (`alle`), so that element gets `#R` instead.
+* [union_data](https://github.com/ObjectVision/GeoDMS/wiki/Union_data)`(classification, ...)` fills the table of the kinds (`Rijen`) and the table of the groups (`Paren_Telling`) with one value per element, in the order of the classification: the counterpart of a Python list. Each value is a parameter, and a parameter fills one element.
+* The first value is the total, `#R` or `#Paren`: the number of elements of a `uint64` domain unit, so already a `uint64`. The others count the `true` values of a condition with `sum_uint64`, which sums a `bool` attribute straight into a `uint64`. A conversion is only needed where the types really differ, as in `OD_key`: there `#Places` is a `uint32`, and the two relations to `Places` become `uint64` numbers.
 * An OD pair becomes **one `uint64` key** computed from two relations: origin times the number of places, plus destination. [unique](https://github.com/ObjectVision/GeoDMS/wiki/Unique) makes a new domain unit with one element per distinct key; its attribute `values` holds the key. [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/Rlookup) relates each row to its pair, and [any](https://github.com/ObjectVision/GeoDMS/wiki/Any)`(condition, relation)` tells per pair whether at least one of its rows meets the condition: the counterpart of adding a pair to a set under a condition.
-* [union_data](https://github.com/ObjectVision/GeoDMS/wiki/Union_data)`(Classifications/OD_Tellingen_Groep, ...)` fills the seven-element group table with seven values, one per group in the order of the classification: the counterpart of a Python list. Each value is a parameter, and a parameter fills one element.
 
 ### per block: the union over the moments
 
@@ -322,13 +325,13 @@ container Tellingen
 		attribute<bool> zonder_auto_en_fiets := any(AlleParen/zonder_auto_en_fiets, AlleParen/Uniek_rel);
 	}
 	attribute<uint64> Paren_Samen (Classifications/OD_Tellingen_Groep) := union_data(Classifications/OD_Tellingen_Groep
-		, uint64(#UniekeParen)
-		, sum(uint64(UniekeParen/OV_keten))
-		, sum(uint64(UniekeParen/WW))
-		, sum(uint64(UniekeParen/CC))
-		, sum(uint64(UniekeParen/AA))
-		, sum(uint64(UniekeParen/zonder_auto))
-		, sum(uint64(UniekeParen/zonder_auto_en_fiets)));
+		, #UniekeParen
+		, sum_uint64(UniekeParen/OV_keten)
+		, sum_uint64(UniekeParen/WW)
+		, sum_uint64(UniekeParen/CC)
+		, sum_uint64(UniekeParen/AA)
+		, sum_uint64(UniekeParen/zonder_auto)
+		, sum_uint64(UniekeParen/zonder_auto_en_fiets));
 }
 ```
 
@@ -348,11 +351,11 @@ container OD_Tellingen
 	{
 		parameter<string> Moment;
 		///
-		attribute<uint64> Rijen (Soort) := ='' + asList(/NetworkSetup/impl/OrgBlockDomain/name + '/PublicTransport/Generate_Output/Traveltime_ForEachDepTime_Fence/Tellingen/Rijen/' + Moment, ' + ');
-		attribute<uint64> Paren (Groep) := ='' + asList(/NetworkSetup/impl/OrgBlockDomain/name + '/PublicTransport/Generate_Output/Traveltime_ForEachDepTime_Fence/Tellingen/Paren/' + Moment, ' + ');
+		attribute<uint64> Rijen (Soort) := =asList(/NetworkSetup/impl/OrgBlockDomain/name + '/PublicTransport/Generate_Output/Traveltime_ForEachDepTime_Fence/Tellingen/Rijen/' + Moment, ' + ');
+		attribute<uint64> Paren (Groep) := =asList(/NetworkSetup/impl/OrgBlockDomain/name + '/PublicTransport/Generate_Output/Traveltime_ForEachDepTime_Fence/Tellingen/Paren/' + Moment, ' + ');
 	}
-	attribute<uint64> Rijen_Totaal (Soort) := ='' + asList('PerMoment/' + Moments/Name + '/Rijen', ' + ');
-	attribute<uint64> Paren_Samen  (Groep) := ='' + asList(/NetworkSetup/impl/OrgBlockDomain/name + '/PublicTransport/Generate_Output/Traveltime_ForEachDepTime_Fence/Tellingen/Paren_Samen', ' + ');
+	attribute<uint64> Rijen_Totaal (Soort) := =asList('PerMoment/' + Moments/Name + '/Rijen', ' + ');
+	attribute<uint64> Paren_Samen  (Groep) := =asList(/NetworkSetup/impl/OrgBlockDomain/name + '/PublicTransport/Generate_Output/Traveltime_ForEachDepTime_Fence/Tellingen/Paren_Samen', ' + ');
 
 	parameter<string> MomentKop := asList(Moments/TemplatableTextShrt, ';');
 	attribute<string> RijenRegel (Soort) := ='Soort/label + ' + asList(''';'' + string(PerMoment/' + Moments/Name + '/Rijen)', ' + ') + ' + '';'' + string(Rijen_Totaal)';
@@ -384,15 +387,15 @@ This is also the price of the GeoDMS implementation: it cannot count output that
 | Python (`OdTellingen.py`) | GeoDMS |
 |---|---|
 | a row of a CSV file | an element of the domain unit `R` |
-| `soort = 'OV-keten' if '_' in mode else mode` | `Soort_rel`, a relation to the classification `OD_Tellingen_Soort` |
-| a `Counter` of the kinds | `pcount(Soort_rel)` |
+| `soort = 'OV-keten' if '_' in mode else mode` | the conditions `IsKeten`, `IsWW`, `IsCC` and `IsAA` |
+| a `Counter` of the kinds | `sum_uint64(IsKeten)` and so on, one per kind |
 | `od = (row[0], row[1])`, a tuple of two strings | `OD_key`, one `uint64` from two relations |
 | a `set` of pairs | `unique(OD_key)`, a new domain unit |
 | `per['zonder auto'].add(od)` under a condition | `any(IsZonderAuto, Paren_rel)` |
 | `samen[g] \|= s` over the moments | `union_unit_uint64` and `union_data`, then `unique` and `any` |
 | `Pool(8).imap_unordered(blok, ...)` over the blocks | the GeoDMS's own multithreading, blocks generated with `for_each` |
 | `R.update(r)` over the blocks | an indirect expression `asList(..., ' + ')` |
-| the list `GROEPEN` and a count per group, in that order | the classification `OD_Tellingen_Groep` and `union_data(Classifications/OD_Tellingen_Groep, ...)` |
+| the lists `SOORTEN` and `GROEPEN`, and a count per element in that order | the classifications and `union_data(classification, ...)` |
 | `f.write(...)` | a `parameter<string>` with `StorageType = "str"` |
 
 ## performance
@@ -408,7 +411,7 @@ All measurements were made on 4 October 2026 on one workstation: AMD Ryzen 9 795
   2026-10-04 13:33:48[17][.][performance]oper unique [[/NetworkSetup/ConfigurationPerBlock/Block_1of450/.../Tellingen/Paren]]: 3.8ms
   ```
 
-  The cost of the counts is the sum over the operations on items under `.../Tellingen/`, plus the unnamed intermediate results inside their expressions, such as the `pcount` in `Rijen` and the `sum`s in `Paren_Telling`. Block 1 of the morning of 6 October was computed this way three times: once for the counts alone, twice together with its four CSV files. These runs used the first version of the code, which filled the two group tables with `switch` and `case` on the element number instead of `union_data`; the operations that do the counting are the same. Block 1 has 393,886 rows over the four moments, close to the average of 384,445 rows per block. The Python measurements of block 1 were repeated eight times.
+  The cost of the counts is the sum over the operations on items under `.../Tellingen/`, plus the unnamed intermediate results inside their expressions, such as the `pcount` in `Rijen` and the `sum`s in `Paren_Telling`. Block 1 of the morning of 6 October was computed this way three times: once for the counts alone, twice together with its four CSV files. These runs used the first version of the code, which counted the rows per kind with `pcount` over a relation from the rows to the kinds, and picked the count per group with `switch` and `case` on the element number; the code on this page gathers the same counts with `union_data` and `sum_uint64`. Block 1 has 393,886 rows over the four moments, close to the average of 384,445 rows per block. The Python measurements of block 1 were repeated eight times.
 
 ### one block
 
