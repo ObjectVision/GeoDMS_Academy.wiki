@@ -180,6 +180,8 @@ container Tellingen_Example
 			{
 				// in the model: all stops, origins and destinations, and the modes of the feed plus walking, cycling and car
 				unit<uint32> Places : nrofrows = 50;
+				// one element per (origin, destination) pair
+				unit<uint64> OD_code := combine_unit_uint64(Places, Places);
 				unit<uint8>  Modes  : nrofrows = 3
 				{
 					attribute<string> name : ['Walking', 'Cycling', 'Car'];
@@ -236,6 +238,7 @@ container Tellingen_Example
 * `ConfigurationPerBlock` makes a container per block of origins with the template `ConfigurationPerOrgBlock_T`, and in each block `PerVertrekmoment` makes a container per departure moment with `PerDepartureMoment_T` (Module 3).
 * `Result_AfterSecondCondensation` is the final result of one block and one departure moment: one element per option, with the relations `From_Place_rel` and `To_Place_rel` to `Places`, `IsDirectTravel`, the mode of a direct trip `V_mode_rel`, `NeedsCar` and `NeedsBike`. Here they are computed from the element number `i`, so that the counts are easy to check. Each block has its own 25 origins, as in the model.
 * `Modes/V` holds one parameter per mode (`Modes/V/Walking` and so on), made with `for_each_nedv`, to compare `V_mode_rel` with.
+* `OD_code` has one element per pair of places, (origin, destination); the counts use it for their pair keys. In the model it sits next to `Places`, so that all departure moments of a block share it.
 * In the model, `Results_Traveltime/Generate` writes the CSV file of a block and departure moment; here it only returns `'ok'`.
 * The two `PhaseContainer`s are the fences discussed [below](#one-request-behind-a-fence).
 
@@ -261,7 +264,7 @@ container Tellingen
 		, sum_uint64(IsCC)
 		, sum_uint64(IsAA));
 
-	attribute<uint64> OD_key          (R) := uint64(R/From_Place_rel) * uint64(#Places) + uint64(R/To_Place_rel);
+	attribute<OD_code> OD_key         (R) := combine_data(OD_code, R/From_Place_rel, R/To_Place_rel);
 	unit<uint64> Paren := unique(OD_key)
 	{
 		attribute<bool> OV_keten             := any(../IsKeten, ../Paren_rel);
@@ -287,8 +290,8 @@ Things to notice:
 
 * The conditions are `bool` attributes on `R`, computed for all rows at once.
 * [union_data](https://github.com/ObjectVision/GeoDMS/wiki/Union_data)`(classification, ...)` fills the table of the kinds (`Rijen`) and the table of the groups (`Paren_Telling`) with one value per element, in the order of the classification: the counterpart of a Python list. Each value is a parameter, and a parameter fills one element.
-* The first value is the total, `#R` or `#Paren`: the number of elements of a `uint64` domain unit, so already a `uint64`. The others count the `true` values of a condition with `sum_uint64`, which sums a `bool` attribute straight into a `uint64`. A conversion is only needed where the types really differ, as in `OD_key`: there `#Places` is a `uint32`, and the two relations to `Places` become `uint64` numbers.
-* An OD pair becomes **one `uint64` key** computed from two relations: origin times the number of places, plus destination. [unique](https://github.com/ObjectVision/GeoDMS/wiki/Unique) makes a new domain unit with one element per distinct key; its attribute `values` holds the key. [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/Rlookup) relates each row to its pair, and [any](https://github.com/ObjectVision/GeoDMS/wiki/Any)`(condition, relation)` tells per pair whether at least one of its rows meets the condition: the counterpart of adding a pair to a set under a condition.
+* The first value is the total, `#R` or `#Paren`: the number of elements of a `uint64` domain unit, so already a `uint64`. The others count the `true` values of a condition with `sum_uint64`, which sums a `bool` attribute straight into a `uint64`.
+* An OD pair becomes **one element of `OD_code`**, the combined domain of origins and destinations made with [combine_unit_uint64](https://github.com/ObjectVision/GeoDMS/wiki/combine_unit_uint8_16_32_64)`(Places, Places)`. [combine_data](https://github.com/ObjectVision/GeoDMS/wiki/Combine_data) relates every row to the element of its pair, so `OD_key` is a relation, not a number computed by hand from two indices, and no conversion is needed. [unique](https://github.com/ObjectVision/GeoDMS/wiki/Unique) makes a new domain unit with one element per distinct pair; its attribute `values` holds the pair as an `OD_code`. [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/Rlookup) relates each row to its pair, and [any](https://github.com/ObjectVision/GeoDMS/wiki/Any)`(condition, relation)` tells per pair whether at least one of its rows meets the condition: the counterpart of adding a pair to a set under a condition.
 
 ### per block: the union over the moments
 
@@ -306,7 +309,7 @@ container Tellingen
 
 	unit<uint64> AlleParen := ='union_unit_uint64('+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren', ',')+')'
 	{
-		attribute<uint64> OD_key               := ='union_data(., '+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren/values', ',')+')';
+		attribute<OD_code> OD_key              := ='union_data(., '+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren/values', ',')+')';
 		attribute<bool>   OV_keten             := ='union_data(., '+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren/OV_keten', ',')+')';
 		attribute<bool>   WW                   := ='union_data(., '+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren/WW', ',')+')';
 		attribute<bool>   CC                   := ='union_data(., '+asList('PerVertrekmoment/'+Advanced/MeasureMoments/Name+'/CreateExports/LongFormat/Results_Traveltime_Fence/Tellingen/Paren/CC', ',')+')';
@@ -389,7 +392,7 @@ This is also the price of the GeoDMS implementation: it cannot count output that
 | a row of a CSV file | an element of the domain unit `R` |
 | `soort = 'OV-keten' if '_' in mode else mode` | the conditions `IsKeten`, `IsWW`, `IsCC` and `IsAA` |
 | a `Counter` of the kinds | `sum_uint64(IsKeten)` and so on, one per kind |
-| `od = (row[0], row[1])`, a tuple of two strings | `OD_key`, one `uint64` from two relations |
+| `od = (row[0], row[1])`, a tuple of two strings | `OD_key := combine_data(OD_code, From_Place_rel, To_Place_rel)`, a relation to the combined domain `OD_code` |
 | a `set` of pairs | `unique(OD_key)`, a new domain unit |
 | `per['zonder auto'].add(od)` under a condition | `any(IsZonderAuto, Paren_rel)` |
 | `samen[g] \|= s` over the moments | `union_unit_uint64` and `union_data`, then `unique` and `any` |
@@ -411,7 +414,7 @@ All measurements were made on 4 October 2026 on one workstation: AMD Ryzen 9 795
   2026-10-04 13:33:48[17][.][performance]oper unique [[/NetworkSetup/ConfigurationPerBlock/Block_1of450/.../Tellingen/Paren]]: 3.8ms
   ```
 
-  The cost of the counts is the sum over the operations on items under `.../Tellingen/`, plus the unnamed intermediate results inside their expressions, such as the `pcount` in `Rijen` and the `sum`s in `Paren_Telling`. Block 1 of the morning of 6 October was computed this way three times: once for the counts alone, twice together with its four CSV files. These runs used the first version of the code, which counted the rows per kind with `pcount` over a relation from the rows to the kinds, and picked the count per group with `switch` and `case` on the element number; the code on this page gathers the same counts with `union_data` and `sum_uint64`. Block 1 has 393,886 rows over the four moments, close to the average of 384,445 rows per block. The Python measurements of block 1 were repeated eight times.
+  The cost of the counts is the sum over the operations on items under `.../Tellingen/`, plus the unnamed intermediate results inside their expressions, such as the `pcount` in `Rijen` and the `sum`s in `Paren_Telling`. Block 1 of the morning of 6 October was computed this way three times: once for the counts alone, twice together with its four CSV files. These runs used the first version of the code, which counted the rows per kind with `pcount` over a relation from the rows to the kinds, picked the count per group with `switch` and `case` on the element number, and computed the pair key by hand as origin times `#Places` plus destination; the code on this page gathers the same counts with `union_data` and `sum_uint64`, and makes the pair key with `combine_data`. Block 1 has 393,886 rows over the four moments, close to the average of 384,445 rows per block. The Python measurements of block 1 were repeated eight times.
 
 ### one block
 
@@ -444,7 +447,7 @@ All 450 blocks, 1,800 files, 23.3 GB, 173,000,050 rows:
 ### where the difference comes from
 
 1. **Reading and parsing.** Of each 31-column row, Python makes new string objects for every field and uses five. That was about 35 to 55% of its time. The GeoDMS reads nothing: the counts use arrays the output step already holds.
-2. **Types.** Python identifies an OD pair by a tuple of two strings, which it allocates, hashes and stores per row in up to four sets. In the GeoDMS a pair is one 8-byte integer derived from two relations, and `unique` over 98 thousand integers takes a few milliseconds.
+2. **Types.** Python identifies an OD pair by a tuple of two strings, which it allocates, hashes and stores per row in up to four sets. In the GeoDMS a pair is one element of the combined domain `OD_code`, stored as one 8-byte integer, and `unique` over 98 thousand integers takes a few milliseconds.
 3. **Interpretation.** The Python loop executes a dozen interpreted operations per row; a GeoDMS operator is one compiled loop over a typed array. For the counting itself, the GeoDMS was 6 to 9 times faster on the same rows; including the parsing that it does not need, 14 to 19 times.
 4. **Parallelism at a different grain.** Python runs independent blocks in separate processes; the GeoDMS runs operations, and segments of large operations, in threads. The output step keeps all cores busy anyway, so the counts add no wall time worth mentioning.
 
@@ -477,7 +480,7 @@ All 450 blocks, 1,800 files, 23.3 GB, 173,000,050 rows:
 
     Then change the test data, for example `NeedsCar := i % 2 == 0`, predict which numbers change, and run it again.
 2. Make a large table yourself. In Python, write a CSV file with 10 million rows and two columns, `org` and `dest`, filled with names such as `org123` and `dest4567` (draw the numbers at random below 10,000). Count the unique `(org, dest)` pairs with a set of tuples of strings, and time it with `time.perf_counter`. Then turn the names into integers first (a `dict` per column) and count the unique keys `org * 10000 + dest`. How much of the time went into the tuples of strings, and how much into reading the file?
-3. In the GeoDMS, read the same file (Module 2A). Make domain units of the unique origins and destinations with `unique`, relate the rows to them with `rlookup`, build the `uint64` key from the two relations, and count the elements of `unique` on the key. Compare the count with your Python result, and look up the time of each step in *View > Calculation times* (Deepening II).
+3. In the GeoDMS, read the same file (Module 2A). Make domain units of the unique origins and destinations with `unique`, relate the rows to them with `rlookup`, combine the two relations into one with `combine_unit_uint64` and `combine_data`, and count the elements of `unique` on it. Compare the count with your Python result, and look up the time of each step in *View > Calculation times* (Deepening II).
 4. Add a condition, for example *the destination number is even*, as a `bool` attribute, and count with `any(condition, relation)` the pairs that meet it at least once. Write both counts to a text file with a `parameter<string>` and `StorageType = "str"`.
 5. Think about a summary in your own model: is the data it needs in memory during a run anyway? Then which would you choose, a few lines in the model or a script afterwards?
 
