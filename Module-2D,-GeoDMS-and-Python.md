@@ -125,6 +125,8 @@ Now build a full roundtrip:
 
 As a bonus, think about which parts of this roundtrip you would automate with `exec_ec` if the Python step were a permanent part of your model, and read the worked example on the [exec_ec](https://github.com/ObjectVision/GeoDMS/wiki/Exec_ec) page.
 
+Want to see the same calculation written in both languages, with measured run times on 173 million rows? Read [[Deepening III, Python and GeoDMS side by side]].
+
 ---
 
 

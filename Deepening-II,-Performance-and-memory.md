@@ -145,3 +145,5 @@ No new data is needed for this deepening; use the configurations from the earlie
 
 
 Go to **previous** deepening: [[Deepening I, How to make a network]]
+
+Go to **next** deepening: [[Deepening III, Python and GeoDMS side by side]]

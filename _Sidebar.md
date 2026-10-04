@@ -32,4 +32,5 @@
 
 -   [[I: How to make a network|Deepening I, How to make a network]]
 -   [[II: Performance and memory|Deepening II, Performance and memory]]
+-   [[III: Python and GeoDMS side by side|Deepening III, Python and GeoDMS side by side]]
 
