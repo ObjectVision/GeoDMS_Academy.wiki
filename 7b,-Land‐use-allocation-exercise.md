@@ -10,7 +10,7 @@ Now that you are familiar with the model, it is time to bring this knowledge int
 
 ## Assignment 1. Exploring suitability factors
 
-To generate maps related to Dutch land use in 2040 in a specific scenario, we request you do the following:
+To generate maps related to Dutch land use in 2050 in a specific scenario, we request you do the following:
 
 1. Discuss within your group what suitability factors are important to you. How should the country look in the future? What factors could play a role? Does it have a positive or negative effect on the suitability?
 2. The next step is adjusting the suitability maps for all land-use types in your scenario. You can do this by changing the appropriate values in the scenario script (e.g. A1.dms) in the text editor. As a start, you can use the values you agreed upon in the previous step. Keep in mind that the total suitability value of a land-use type reflects the net benefits of a certain location for that specific land-use type. This should provide a rationale (as well as limits) for your range of suitability values. Keep the range between -20 and +40. Finally, save the script and re-start *Land Use Scanner*.
@@ -21,17 +21,27 @@ To generate maps related to Dutch land use in 2040 in a specific scenario, we re
 
 ## Assignment 2. Adjusting claims
 
-Now that you understand the impact of suitability factors, it is time to look into the effect of regional demand (or claims) on the outcome. The claims are defined per claim region (Randstad, intermediate zone, and peripheral zone) per land-use type in a .csv-file (e.g. ...\lus_demo\data\Scenarioclaims\Residential_rstintper.csv) that looks like this:
+Now that you understand the impact of suitability factors, it is time to look into the effect of regional demand (or claims) on the outcome. The claims are in the Excel file ...\lus_demo\data\Scenarioclaims\LUS_demo_additionalclaims.xlsx, with a sheet per land-use type. The sheet Years gives the base year of the claims (2022, the year of the land-use map) and the claim years (2030, 2040 and 2050). Each land-use sheet gives per province the additional hectares since the base year for each scenario and claim year, cumulative, in columns named &lt;scenario&gt;_&lt;year&gt;. The model takes the claim in the simulation year (2050) minus the claim in the start year (2022) and adds up the provinces to the three claim regions (Randstad, intermediate zone and peripheral zone) in which it allocates. The sheet Residential starts like this (hectares, rounded; not all columns shown):
 
+|prvnr|Province|A1_2030|A1_2040|A1_2050|A2_2050|B1_2050|B2_2050|
+|-|-|-|-|-|-|-|-|
+|1|Groningen|569|1280|1686|510|938|384|
+|2|Friesland|665|1497|2281|995|1269|751|
+|3|Drenthe|597|1343|1957|686|1089|518|
+|4|Overijssel|1134|2552|4130|1136|2298|856|
+|5|Gelderland|2136|4806|9098|1272|5062|959|
+|6|Utrecht|1483|3336|6898|839|3838|632|
+|7|Noord-Holland|2172|4887|7880|1393|4384|1050|
+|8|Zuid-Holland|3102|6979|13443|2283|7479|1722|
+|9|Zeeland|260|586|866|393|482|297|
+|10|Noord-Brabant|3210|7222|11541|1673|6421|1262|
+|11|Limburg|597|1343|1713|429|953|324|
+|12|Flevoland|1435|3228|5257|1007|2925|760|
 
-|RstIntPer|Regio|A1|A2|B1|B2|
-|-|-|-|-|-|-|
-|0|Exterior|0|0|0|0|
-|1|Randstad|39481.46516|26902.14096|20722.64149|5381.116004|
-|2|Intermediate zone|25409.43429|17430.2063|11185.06832|5048.757996|
-|3|Peripheral zone|16016.07455|11109.5091|7134.264191|0|
+The sheet Agriculture is not filled in by hand: it takes the rest, so that the claims of each province add up to 0. If you change a claim in another sheet, agriculture adjusts itself. The sheet Explanation describes how the claims were derived.
 
-1. Save the predominant land-use map to, for example, a Word document. Then, change the claim for a region for a scenario and run again. What are the impacts?
+1. Save the predominant land-use map to, for example, a Word document. Then change a claim for a province in a scenario, save the Excel file, reopen the configuration (ALT+R) and run again. What are the impacts?
+2. Optional: set ModelYear in demo.dms (ModelParameters/Advanced) to 2030 or 2040, or set RegioUnit_str to 'Provincie' to allocate per province, and compare the results.
 
 ## Assignment 3. Using restriction layers as suitability factors
 
@@ -39,7 +49,7 @@ Now that you understand the interplay of suitability and regional demand, we can
 
 The model already contains the grid layers we need for this:
 
-- The soil layers (read from TooWetSoil.tif, TooWeakSoil.tif and TooSubsidenceProneSoil.tif in ...\lus_demo\data\Current_situation\Thematic_maps\NatureLandscape) are configured as the attributes *IsWetSoil*, *IsWeakSoil* and *IsSubsidenceProne* in /Current_Situation/Thematic_maps/NatureLandscape.
+- The soil layers (read from TooWetSoil.tif, TooWeakSoil.tif and TooSubsidenceProneSoil.tif in ...\lus_demo\data\Current_situation\Thematic_maps\NatureLandscape) are configured as the attributes *IsWetSoil*, *IsWeakSoil* and *IsSubsidenceProne* in /Current_Situation/Thematic_maps/NatureLandscape. They come from the maps of the Deltares essay Op Waterbasis (2021). *IsWetSoil* shows where the mean highest groundwater level is less than 30 cm below the surface in the climate of 2085 (Deltascenario Stoom), so it is a projection rather than the current situation. *IsWeakSoil* shows peaty, weak soils and *IsSubsidenceProne* soils prone to subsidence of 10 cm or more in the coming decades.
 - The flood danger layers (read from WaterDepth_cm.tif and FloodHazardZones.tif in ...\lus_demo\data\Current_situation\Thematic_maps\Safety) are configured as *floodWaterdepth*, *FloodHazardZones* and *HasFloodHazard* in /Current_Situation/Thematic_maps/Safety.
 
 1. First, inspect these layers in the TreeView and view them on the map. What value type do these layers have? How can you discern that? Hint: look at the detail pages in the GeoDMS GUI, or find the attribute declarations in ...\lus_demo\cfg\demo\Current_situation\thematic_maps.dms.

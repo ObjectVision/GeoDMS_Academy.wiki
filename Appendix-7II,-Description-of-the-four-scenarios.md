@@ -20,106 +20,34 @@ B1: In the ‘Strong Europe’ scenario globalisation continues, not only aimed 
 B2: The ‘Regional Communities’ scenario assumes an emphasis on the own identity and self-sufficiency within a region. Global developments are not a general concern and receive less attention. People are less materialistic and more focussed on the quality of their living environment. Solidarity is important and the national government plays an important role in the division of wealth and the protection of collective interests.
 
 The scenarios are included in the land-use model in two ways:
-1. They set regional or national land-use claims, by predicting a future surface area for every land-use type; and
+1. They set land-use claims per province: the additional area of every land-use type in 2030, 2040 and 2050; and
 2. They influence the relative importance of the factors that describe suitability.
 
-The table below contains the expected total surface area of each land-use type for the four scenarios. These are included in the model version that will be used for the assignment. The figures in this table are derived from different sector-specific models and are based on the trends and assumptions for each scenario. As can be seen from the claim table, three of the four scenarios have a total land-use demand that is greater than the current land use, indicating over-demand. We solve this problem in our model by taking additional land from agriculture assuming that this function will be the weakest (least spending power) in the competition for space. 
+The storylines come from the WLO study of 2006; the claims are derived from its successor, WLO 2025 (PBL, 2025). That study has two growth scenarios (Hoog and Laag) and, for the spatial pattern, two uncertainty explorations: Verdichting (densification) and Uitleg (urban expansion). The claims count from 2022, the year of the land-use map.
+- Growth: A1 and B1, the global scenarios with the highest population growth in the 2006 study, follow Hoog; A2 and B2 follow Laag.
+- Spatial pattern: the A scenarios (market, less restrictive policies) follow Uitleg, the B scenarios (cooperation, concentration near existing urban areas) follow Verdichting.
+- Residential and industrial: the growth of the built-up area per COROP region in WLO 2025, adjusted and split with the factors of the exploration.
+- Recreation: holiday parks as a share of the growth of the built-up area, plus day recreation that grows with the population.
+- Nature: A1 and A2 the minimum of the Nature Network Netherlands (NNN), B1 its maximum, B2 the new nature of the Nature Outlook used in WLO 2025, realised before 2030.
+- Building lot: stays at its current area.
+- Agriculture: takes the rest, per province, assuming it is the weakest function (least spending power) in the competition for space.
 
-A more extensive description of the related basic assumptions and spatial implications is listed in the large table further below.
+The table below gives the expected land use in 2050. The sheet Explanation of the claims file describes the derivation in more detail. A more extensive description of the basic assumptions and spatial implications of the storylines is listed in the large table further below.
 
-<table>
-<tbody>
-<tr class="odd">
-<td><h3 id="land_use_type">Land-use type</h3></td>
-<td><p><strong>A1 (GE)</strong></p></td>
-<td><p><strong>A2 (TM)</strong></p></td>
-<td><p><strong>B1 (SE)</strong></p></td>
-<td><p><strong>B2 (RC)</strong></p></td>
-<td><p><strong>Current land use (2010)</strong></p></td>
-</tr>
-<tr class="even">
-<td><p>Residential</p></td>
-<td><p>362963</p></td>
-<td><p>318748</p></td>
-<td><p>321098</p></td>
-<td><p>278558</p></td>
-<td><p>273110</p></td>
-</tr>
-<tr class="odd">
-<td><p>Industrial</p></td>
-<td><p>116087</p></td>
-<td><p>96556</p></td>
-<td><p>93161</p></td>
-<td><p>73778</p></td>
-<td><p>87470</p></td>
-</tr>
-<tr class="even">
-<td><p>Recreation</p></td>
-<td><p>142504</p></td>
-<td><p>115438</p></td>
-<td><p>124934</p></td>
-<td><p>106245</p></td>
-<td><p>98829</p></td>
-</tr>
-<tr class="odd">
-<td><p>Agriculture</p></td>
-<td><p>2026500</p></td>
-<td><p>2134310</p></td>
-<td><p>2081980</p></td>
-<td><p>2136390</p></td>
-<td><p>2264360</p></td>
-</tr>
-<tr class="even">
-<td><p>Nature</p></td>
-<td><p>599113</p></td>
-<td><p>582113</p></td>
-<td><p>624112</p></td>
-<td><p>607113</p></td>
-<td><p>486551</p></td>
-</tr>
-<tr class="odd">
-<td><p>Building lot</p></td>
-<td><p>39</p></td>
-<td><p>39</p></td>
-<td><p>1919</p></td>
-<td><p>40977</p></td>
-<td><p>36882</p></td>
-</tr>
-<tr class="even">
-<td><p>Infrastructure</p></td>
-<td><p>121461</p></td>
-<td><p>121461</p></td>
-<td><p>121461</p></td>
-<td><p>121461</p></td>
-<td><p>121461</p></td>
-</tr>
-<tr class="odd">
-<td><p>Water</p></td>
-<td><p>785629</p></td>
-<td><p>785629</p></td>
-<td><p>785629</p></td>
-<td><p>785629</p></td>
-<td><p>785629</p></td>
-</tr>
-<tr class="even">
-<td><p>Exterior</p></td>
-<td><p>-</p></td>
-<td><p>-</p></td>
-<td><p>-</p></td>
-<td><p>-</p></td>
-<td><p>-</p></td>
-</tr>
-<tr class="odd">
-<td><p><strong>Total demand</strong></p></td>
-<td><p><strong>4154296</strong></p></td>
-<td><p><strong>4154294</strong></p></td>
-<td><p><strong>4154294</strong></p></td>
-<td><p><strong>4150151</strong></p></td>
-<td><p><strong>4154292</strong></p></td>
-</tr>
-</tbody>
-</table>
-<p>Expected land use (hectares) in 2040 following the four scenarios, compared to the current situation (2010), source: WLO (2006), adapted by SPINlab - Vrije Universiteit Amsterdam</p>
+| Land-use type | A1 (GE) | A2 (TM) | B1 (SE) | B2 (RC) | Current land use (2022) |
+|-|-|-|-|-|-|
+| Residential | 364,393 | 310,262 | 334,781 | 307,159 | 297,644 |
+| Industrial | 123,569 | 120,304 | 116,287 | 114,099 | 101,481 |
+| Recreation | 150,972 | 136,010 | 154,856 | 139,319 | 125,994 |
+| Nature | 583,587 | 583,587 | 619,587 | 643,467 | 548,587 |
+| Building lot | 19,900 | 19,900 | 19,900 | 19,900 | 19,900 |
+| Agriculture | 2,009,824 | 2,082,183 | 2,006,834 | 2,028,301 | 2,158,638 |
+| Infrastructure | 108,537 | 108,537 | 108,537 | 108,537 | 108,537 |
+| Water | 791,764 | 791,764 | 791,764 | 791,764 | 791,764 |
+| Total | 4,152,546 | 4,152,546 | 4,152,546 | 4,152,546 | 4,152,546 |
+
+Expected land use (hectares) in 2050 following the four scenarios, compared to the current situation (2022). Claims derived from WLO 2025 (PBL, 2025, cahier Regionale ontwikkelingen en ruimtegebruik) by Object Vision; current land use from CBS (Bestand Bodemgebruik NBBG2022).
+
 **Basic assumptions and related spatial implications for the scenarios**
 
 <table>
@@ -137,13 +65,9 @@ A more extensive description of the related basic assumptions and spatial implic
 <td><p>Medium</p></td>
 <td><p>Low</p></td>
 </tr>
-<tr class="even">
-<td><p><em>Population (2040)</em></p></td>
-<td><p>20 million</p></td>
-<td><p>17 million</p></td>
-<td><p>19 million</p></td>
-<td><p>16 million</p></td>
-</tr>
+<tr class="odd"><td><p><em>WLO 2025 growth scenario</em></p></td><td><p>Hoog</p></td><td><p>Laag</p></td><td><p>Hoog</p></td><td><p>Laag</p></td></tr>
+<tr class="even"><td><p><em>WLO 2025 spatial exploration</em></p></td><td><p>Uitleg (expansion)</p></td><td><p>Uitleg (expansion)</p></td><td><p>Verdichting (densification)</p></td><td><p>Verdichting (densification)</p></td></tr>
+<tr class="odd"><td><p><em>Population (2050, WLO 2025)</em></p></td><td><p>21.0 million</p></td><td><p>18.6 million</p></td><td><p>21.0 million</p></td><td><p>18.6 million</p></td></tr>
 <tr class="odd">
 <td><p><em>Societal focus</em></p></td>
 <td><p>Individual freedom</p></td>

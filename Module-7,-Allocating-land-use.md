@@ -31,7 +31,7 @@ _Current dominant land use per cell at the 100m (left) and 500m raster resolutio
 
 In this assignment, we will use the *Land Use Scanner*, an integrated land-use model that has been used for various policy-related research projects. Early applications include, among others, the simulation of future land use following different scenarios (e.g. Borsboom-van Beurden et al., 2007) and the evaluation of alternatives for a new national airport (Scholten et al., 1999). The model has been used in many outlooks on the future relating to a range of planning themes, such as water management (Dekkers and Koomen, 2007; De Moel et al., 2011); climate change (Koomen et al., 2008); the prospects of agricultural land use in the Netherlands (Koomen et al., 2005); and the development and evaluation of regional spatial strategies (Koomen et al., 2011). Apart from these Dutch applications, the model has also been applied in several European countries (Hoymann, 2010; Te Linde et al., 2011; Schotten et al., 2001). The GeoDMS framework underlying *Land Use Scanner* is also used in a modelling framework developed for the European Commission and that now covers the 27 member states of the European Union at a 100-meter resolution (Lavalle et al., 2011). A complete account of the original model is provided by Hilferink and Rietveld (1999), whereas recent applications are documented in a book by Koomen and Borsboom-van Beurden (2011). For an extensive overview of all publications related to *Land Use Scanner*, visit https://spinlab.vu.nl.
 
-*Land Use Scanner* is a GIS-based model that simulates future land use. Unlike many other land-use models, its objective is not to forecast the dimension of land-use change but to integrate and allocate future land-use claims from different sector-specific models. The model offers an integrated view of all types of land use. It deals with urban, natural and agricultural functions, distinguishing ten or more different land-use categories. The model is grid-based, and the Student Edition comes in two versions: the version recommended for slower computers uses 351,000 cells of 500 by 500 meters to cover the Netherlands. The second version of the model covers the country at a 100 by 100-meter resolution (8,775,000 cells). Because this version has much more spatial detail, calculation times are longer. However, most contemporary computers will calculate the result in seconds or a minute or two.
+*Land Use Scanner* is a GIS-based model that simulates future land use. Unlike many other land-use models, its objective is not to forecast the dimension of land-use change but to integrate and allocate future land-use claims from different sector-specific models. The model offers an integrated view of all types of land use. It deals with urban, natural and agricultural functions, distinguishing ten or more different land-use categories. The model is grid-based, and the Student Edition comes in two versions: the version recommended for slower computers uses a grid of 364,000 cells of 500 by 500 meters around the Netherlands. The second version covers the same area at a 100 by 100-meter resolution (9,100,000 cells). You choose the version with ModelResolution ('100m' or '500m') at the top of demo.dms. Because this version has much more spatial detail, calculation times are longer. However, most contemporary computers will calculate the result in seconds or a minute or two.
 
 ![](images/composition_m500.png)<BR>
 _Example composition of a 500m cell_
@@ -52,9 +52,9 @@ The following sections describe the content and relevance of these elements.
 
 In *Land Use Scanner*, the current situation refers to current land use, and other data sets describe the current situation of essential drivers of land-use change. These data sources can be used to define local suitability. They are grouped into the following subfolders:
 
--   *Current land use* describing nine aggregate land-use classes for 2017;
+-   *Current land use* describing nine aggregate land-use classes for 2022, derived from the land-use statistics of Statistics Netherlands (CBS, Bestand Bodemgebruik NBBG2022, reference date 1 January 2022);
 -   *Policy maps* showing operative (government) policies based on restrictions (yes or no);
--   *Thematic maps* showing location characteristics of the grid cells in terms of, for example, the attractiveness of the urban environment, physical characteristics (e.g. landscape quality or altitude), accessibility or safety issues;
+-   *Thematic maps* showing location characteristics of the grid cells in terms of, for example, the attractiveness of the urban environment, physical characteristics (e.g. landscape quality, altitude or soil), accessibility, noise or safety issues;
 -   *Distance decay maps* that describe the presence of specific land-use types and two nature policy areas within different distance ranges.
 
 #### Scenario components
@@ -80,11 +80,11 @@ Reference to current land use is added because the allocation process does not a
 
 ##### Regional demand
 
-Sector-specific models of specialised institutes, such as housing and employment models, provide the regional projections of land-use change used as input for the *Land Use Scanner* model. These are called regional demand or claim sets in the model.
+Sector-specific models of specialised institutes, such as housing and employment models, provide the regional projections of land-use change used as input for the *Land Use Scanner* model. These are called regional demand or claim sets in the model. In this demo, the claims are derived from the Dutch scenario study WLO 2025 (PBL, 2025) and given per province for 2030, 2040 and 2050; see [[Appendix 7II|Appendix 7II, Description of the four scenarios]].
 
 ##### Exogenous land use
 
-The spatial developments of several specific land-use types (infrastructure, water and exterior) are *not* simulated through the allocation module because they are either absent or have a very confined, local appearance. These usually only constitute planned additions to the infrastructure network directly (*exogenously*) inserted in the simulation outcomes. The remaining land-use types are simulated within the model and are referred to as *endogenous* land-use types.
+The spatial developments of several specific land-use types (infrastructure, water and exterior) are *not* simulated through the allocation module because they are either absent or have a very confined, local appearance. These usually only constitute planned additions to the infrastructure network directly (*exogenously*) inserted in the simulation outcomes. The remaining land-use types are simulated within the model and are referred to as *endogenous* land-use types. In this demo, the exogenous land-use types keep their current area.
 
 #### Simulations of future land use
 
@@ -98,7 +98,7 @@ _Basic layout Land Use Scanner model_
 
 Each description of land use has its own allocation procedure. The continuous allocation uses a logit function to calculate the most probable land use at that location, whereas the discrete allocation uses a spatial optimisation procedure solved through linear programming. 
 
-This assignment uses the continuous allocation procedure, but the discrete allocation procedure is also included in the provided model version to offer the opportunity to compare the different approaches. The outcomes of the continuous model version can be interpreted as the expected proportions of land to be used for the various types of land use. The predominant land-use maps depicting a single dominant land use per cell from these calculation results are visually similar to the outcomes of the discrete allocation process that - by definition - results in one land use type per grid cell.
+This assignment uses the continuous allocation procedure, but the discrete allocation procedure is also included in the provided model version to offer the opportunity to compare the different approaches. The discrete results are in the hidden container Simulations > A1_GE > Results > Discrete. The outcomes of the continuous model version can be interpreted as the expected proportions of land to be used for the various types of land use. The predominant land-use maps depicting a single dominant land use per cell from these calculation results are visually similar to the outcomes of the discrete allocation process that - by definition - results in one land use type per grid cell.
 
 ------------------------------------------------------------------------
 
