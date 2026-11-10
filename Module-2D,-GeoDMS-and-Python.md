@@ -22,7 +22,7 @@ The hands-on part of this module covers the data exchange that architectures 1 a
 
 The GeoDMS reads and writes parquet through the GDAL library, with the same `gdal.vect` and `gdalwrite.vect` StorageManagers you used for CSV and shapefiles in Modules 2A and 2B. The `.parquet` file extension is enough for the GeoDMS to select the GDAL Parquet driver automatically. See the main wiki page [Parquet](https://github.com/ObjectVision/GeoDMS/wiki/Parquet) for the full reference.
 
-One limitation to keep in mind: attributes of all value types are written, except the point group. So parquet exchange is for tables; keep the geometry on the GeoDMS side and relate the Python results back to the spatial domain, as we do below.
+The GeoDMS also writes a `geometry` attribute to parquet, as a GeoParquet file, but for pandas a table is enough: keep the geometry on the GeoDMS side and relate the Python results back to the spatial domain, as we do below.
 
 On the Python side you need pandas with a parquet engine, usually `pyarrow`:
 
@@ -87,7 +87,7 @@ unit<uint32> gemeente_python := SourceData/gemeente
 ,  StorageReadOnly = "True";
 ```
 
-Note that the unit body can stay empty: all columns in the parquet file become available as attributes automatically, with their value types taken from the file.
+Note that the unit body can stay empty: all columns in the parquet file become available as attributes automatically, with their value types taken from the file. The GeoDMS reads it, but warns that `gemeente_python` has both a calculation rule and a data source, and advises to relate the rows on a key instead.
 
 Relying on row order is fragile, though. The moment your Python script filters rows or sorts the DataFrame, the one-to-one correspondence silently breaks. The safe route is to relate both domains on an external key, here the municipality code, with [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/Rlookup) and the `->` shorthand of [lookup](https://github.com/ObjectVision/GeoDMS/wiki/Lookup):
 
@@ -110,18 +110,20 @@ In this module you ran the Python script by hand between the write and the read.
 
 **Python drives: GeoDmsRun.** When Python orchestrates the whole workflow (for example a calibration loop, or a batch of scenario runs), it can start the command line tool [GeoDMSRun](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMSRun) (`GeoDmsRun.exe`) with `subprocess` to update one or more items of a configuration. The GeoDMS writes its results to the storages configured in the model, for example the parquet exports you built above, and Python reads them back. This requires no GeoDMS-specific Python code and keeps both processes fully isolated. See architecture 1 on [GeoDMS through Python](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-through-Python) for a code example.
 
-**In-process: the geodms module.** The GeoDMS also ships a `geodms` Python module (`PyDms.pyd`) that embeds the engine inside the Python process. Python can then load a configuration, navigate the item tree, change expressions, update items and read values back, without starting a separate process and without exchanging files. The bindings are a work in progress and tied to specific Python versions; see [Python bindings](https://github.com/ObjectVision/GeoDMS/wiki/Python-bindings) for the version notes and the full API reference.
+**In-process: the geodms module.** The GeoDMS also ships a `geodms` Python module (`geodms.cp314-win_amd64.pyd` in the GeoDMS program folder, with variants for Python 3.12 and 3.13) that embeds the engine inside the Python process. Python can then load a configuration, navigate the item tree, change expressions, update items and read values back, without starting a separate process and without exchanging files. The bindings are a work in progress and tied to specific Python versions; see [Python bindings](https://github.com/ObjectVision/GeoDMS/wiki/Python-bindings) for the version notes and the full API reference.
 
 ## try it yourself!
 
-* Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) if you have not done so already, and unzip it to `C:/prj/GeoDMSAcademy`.
-* Open `exercise.dms` (in the `GeoDMS_Academy/data_sources/cfg` subfolder) in your text editor, with your `SourceData` configuration from Module 2A in place (or start from `result.dms` in the same folder).
+* Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) if you have not done so already, and unzip it to a folder such as `C:/prj`. It unpacks as `GeoDMS_Academy-main`.
+* Open `exercise.dms` (in the `GeoDMS_Academy-main/data_sources/cfg` subfolder) in your text editor, with your `SourceData` configuration from Module 2A in place (or start from `result.dms` in the same folder).
 
 Now build a full roundtrip:
 
-1. Add an `Export` container that writes `GM_CODE`, `GM_NAAM` and `AANT_INW` (converted to `int32`) of the `gemeente` domain to a parquet file, as shown above. Trigger the export in the GeoDMS GUI and verify the file appears in your LocalData folder.
+1. In the `Export` container, configure writing `GM_CODE`, `GM_NAAM` and `AANT_INW` (converted to `int32`) of the `gemeente` domain to a parquet file, as shown above. Trigger the export in the GeoDMS GUI and verify the file appears in your LocalData folder.
 2. Write a small Python script that reads the parquet file with pandas, removes the rows with missing data (in this dataset missing values are coded as `-99999999`), computes for each remaining municipality its share of the total number of inhabitants, and writes `GM_CODE` plus the new share column to a new parquet file.
-3. Read the result back into the GeoDMS. Because your script filtered rows, the one-to-one route is not safe anymore: use the `rlookup` route on `GM_CODE` to bring the share onto the `gemeente` domain. Open the attribute as a table and check that the filtered-out municipalities show null values.
+3. Read the result back into the GeoDMS. Because your script filtered rows, the one-to-one route is not safe anymore: use the `rlookup` route on `GM_CODE` to bring the share onto the `gemeente` domain. Open the attribute as a table, next to `GM_NAAM` and `H2O`, and look at the rows your script filtered out. `Buitenland` (abroad), whose code is not in your file, shows a null value. The water parts of the municipalities (`H2O` is `JA`) were filtered out as well, but they share their `GM_CODE` with the land part of the same municipality. `rlookup` relates rows on the value of the key, so it gives them the share of that municipality.
+
+The reference solution is in `result.dms` in the same `cfg` subfolder: `gemeente_export` in the `Export` container, the script `python/gemeente_share.py` in the `data_sources` folder, and the `FromPython` container. Run the script with the folder of the parquet files as argument if it is not `C:/LocalData/data_sources/python`. The `FromPython` container can only be read after the script has written its file.
 
 As a bonus, think about which parts of this roundtrip you would automate with `exec_ec` if the Python step were a permanent part of your model, and read the worked example on the [exec_ec](https://github.com/ObjectVision/GeoDMS/wiki/Exec_ec) page.
 

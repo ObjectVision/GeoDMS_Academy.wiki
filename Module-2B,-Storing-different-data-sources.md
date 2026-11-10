@@ -83,16 +83,16 @@ New formats are added with new GeoDMS releases. For example, the Apache Arrow fo
 For tabular results, [Apache Parquet](https://github.com/ObjectVision/GeoDMS/wiki/Parquet) is an efficient alternative to CSV: the data is compressed and the value type of each column is stored in the file itself, so a reading process gets correctly typed columns without extra metadata files. The write configuration is the same as for a shapefile, with a `.parquet` extension in the StorageName:
 
 ```
-unit<uint32> MunicipalityExport := SourceData/municipality
+unit<uint32> MunicipalityExport := SourceData/gemeente
 ,   StorageName = "%LocalDataProjDir%/municipality.parquet"
 ,   StorageType = "gdalwrite.vect"
 {
-   attribute<string> name           := SourceData/municipality/municipalityname;
-   attribute<nr_inh> nr_inhabitants := SourceData/municipality/nr_inhabitants;
+   attribute<string> name           := SourceData/gemeente/GM_NAAM;
+   attribute<int32>  nr_inhabitants := SourceData/gemeente/AANT_INW[int32];
 }
 ```
 
-Attributes of all value types are written, except value types of the point group: a `geometry` attribute cannot be written to a Parquet file. Use Parquet for tabular data and a spatial format such as GeoPackage for geometries.
+The CSV column `AANT_INW` is read as `string` (Module 2A), so it is converted to `int32` here; that value type is then stored in the Parquet file. A `geometry` attribute is written as well: the GeoDMS writes a GeoParquet file, with the geometry and its coordinate system in the file.
 
 Parquet is also the recommended format for handing tabular data over to Python (`pandas`, `pyarrow`); see [[Module 2D, GeoDMS and Python]] for the full exchange story.
 
@@ -112,16 +112,16 @@ Configured StorageManagers are the right tool for reproducible data deliveries, 
 
 ## try it yourself!
 
-Use the project from Module 2A (`GeoDMS_Academy/data_sources/cfg/exercise.dms`).
+Use the project from Module 2A (`GeoDMS_Academy-main/data_sources/cfg/exercise.dms`).
 
 1. Configure reading the `NS_stations_2019_RD` point shapefile (already done in Module 2A if you completed that exercise).
-2. Add an `Export` container to the configuration.
+2. Find the `Export` container in the configuration; the exercise has it already, still empty.
 3. Inside `Export`, configure writing the station data to a new shapefile in `%LocalDataProjDir%`. Include at least the geometry and the station name attribute.
 4. Trigger the export in the GeoDMS GUI by double-clicking the export unit. Verify the output file appears in your LocalData folder.
 5. Optional: add a second export unit that writes the station name attribute (without the geometry) to a `.parquet` file. Trigger it and verify the file appears.
 6. Optional: open a map view of the stations and copy it to the clipboard with the copy tool, then paste it into a document. Do the same for the table with the table copy tool and paste the result into a spreadsheet.
 
-The reference solution is in `result.dms` in the same `cfg` subfolder. See the `Export` container. The optional steps are not part of the reference solution.
+The reference solution is in `result.dms` in the same `cfg` subfolder. See `NS_stations` in the `Export` container. The optional steps are not part of the reference solution.
 
 ---
 

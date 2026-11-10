@@ -39,7 +39,7 @@ template MyTemplate_T
   attribute<float32> input_attribute (domain);
   // end case parameters
 
-  attribute<float32> result (domain) := input_attribute * 2.0;
+  attribute<float32> result (domain) := input_attribute * 2f;
 }
 ```
 
@@ -59,10 +59,10 @@ A case parameter can optionally be given a default value via an expression or pr
 template MyTemplate_T
 {
   // begin case parameters
-  attribute<float32> input_attribute (domain) := const(0.0, domain);
+  attribute<float32> input_attribute (domain) := const(0f, domain);
   // end case parameters
 
-  attribute<float32> result (domain) := input_attribute * 2.0;
+  attribute<float32> result (domain) := input_attribute * 2f;
 }
 ```
 
@@ -73,13 +73,13 @@ If a default is set, the template can be instantiated without specifying a value
 To use a template, you create a **case instantiation**: a container whose expression calls the template name and provides values for each case parameter.
 
 ```
-container Result_Scenario_A := MyTemplate_T('Scenario_A');
-container Result_Scenario_B := MyTemplate_T('Scenario_B');
-container Result_Scenario_C := MyTemplate_T('Scenario_C');
+container Result_Scenario_A := MyTemplate_T(Scenario_A/values);
+container Result_Scenario_B := MyTemplate_T(Scenario_B/values);
+container Result_Scenario_C := MyTemplate_T(Scenario_C/values);
 
 ```
 
-Each instantiation creates a separate subtree with all the items defined in the template, but calculated using the supplied case parameter values. This makes it straightforward to compare results across scenarios in the GeoDMS GUI.
+Here `Scenario_A/values` and the other two arguments are `float32` attributes of `domain`, one for each scenario: they become the value of the case parameter `input_attribute`. Each instantiation creates a separate subtree with all the items defined in the template, but calculated using the supplied case parameter values. This makes it straightforward to compare results across scenarios in the GeoDMS GUI.
 
 *Reading tip: for more information, see the page: [case instantiation](https://github.com/ObjectVision/GeoDMS/wiki/Case-instantiation)*
 
@@ -187,7 +187,7 @@ The helper function `asItemList` joins the values of an attribute into a comma-s
 or(residential, commercial, industrial)
 ```
 
-Adding a new land-use type to the `LandUseTypes` unit automatically includes it in the calculation — without touching the expression itself.
+Adding a new land-use type to the `LandUseTypes` unit automatically includes it in the calculation, without touching the expression itself.
 
 ### indirect expressions in for_each
 
@@ -223,7 +223,7 @@ attribute<float32> result (domain) :=
       : 'ScenarioB/values';
 ```
 
-In a normal (direct) `iif`, **both** the then- and else-branches are fully calculated. With an indirect expression, only the selected branch ends up in the resulting direct expression — the other is never calculated at all. This is useful for performance and for avoiding errors when one branch refers to items that may not exist in all configurations.
+In a normal (direct) `iif`, **both** the then- and else-branches are fully calculated. With an indirect expression, only the selected branch ends up in the resulting direct expression; the other is never calculated at all. This is useful for performance and for avoiding errors when one branch refers to items that may not exist in all configurations.
 
 ### be aware: debugging
 
@@ -239,7 +239,7 @@ attribute<woning> result (AllocRegio) := = condition ? 'OtherItem' : const(0[won
 attribute<woning> result (AllocRegio) := = condition ? 'OtherItem' : 'const(0[woning], AllocRegio)';
 ```
 
-When debugging, always check **General > CalculationRule** in the Detail Page first — it shows you the direct expression that was generated and evaluated.
+When debugging, always check **General > CalculationRule** in the Detail Page first: it shows you the direct expression that was generated and evaluated.
 
 *Reading tip: for more information, see the page: [error tracking in indirect expressions](https://github.com/ObjectVision/GeoDMS/wiki/Error-tracking-in-indirect-expressions); for the general debugging workflow (reading errors, FailReason, testing intermediate items), see [[Module 1e, Learning the basic concepts of GeoDMS, reading errors and debugging]]*
 
@@ -283,13 +283,16 @@ The `options` string controls which arguments the function expects. The possible
 | --- | --- |
 | **n** | name for each new item (always required, and always first) |
 | **e** | expression for each new item (an indirect expression string) |
+| **i** | IntegrityCheck for each new item |
 | **t** | template to be instantiated for each new item |
 | **d**[n] | domain unit; optional **n** if units come from a named container |
 | **v**[n] | values unit; optional **n** if units come from a named container |
-| **x** | value type for the generated items: creates **units** instead of attributes |
+| **vcs** | composition sequence (arcs) for attributes created with **d**[n]**v**[n] |
+| **vcp** | composition polygon for attributes created with **d**[n]**v**[n] |
+| **x**[n] | unit spec: creates **units** instead of attributes |
 | **l** | label property |
 | **d** | description property |
-| **a**[t] | storagename; optional **t** for storage type |
+| **a**[t][r] | storagename; optional **t** for storage type and **r** for StorageReadOnly |
 | **s** | sqlstring property |
 | **c** | cdf property |
 | **u** | url property |
@@ -386,7 +389,7 @@ Here `x` makes `for_each_ind` generate **units** of the given value type (here `
 
 ### be aware: performance
 
-The evaluation of `for_each` is triggered when the GeoDMS GUI generates the meta/scheme information for the tree — i.e. when you expand items in the tree view. If the `name` argument or any other argument depends on reading large primary data files or performing complex calculations, expanding items can become slow.
+The evaluation of `for_each` is triggered when the GeoDMS GUI generates the meta/scheme information for the tree, i.e. when you expand items in the tree view. If the `name` argument or any other argument depends on reading large primary data files or performing complex calculations, expanding items can become slow.
 
 **Advice**: keep the arguments to `for_each` as lightweight as possible. Use small metadata tables (e.g. a simple list of names stored as a parameter or in a small FSS file) rather than deriving names from large datasets.
 
@@ -434,7 +437,7 @@ container Scenarios := for_each_ne(
 );
 ```
 
-Adding a new scenario requires only adding a row to `ScenarioList` — no changes to the analysis logic.
+Adding a new scenario requires only adding a row to `ScenarioList`: no changes to the analysis logic.
 
 A further level of flexibility is possible by using an indirect expression in the template body to select between alternative calculation rules based on a case parameter:
 
@@ -466,9 +469,9 @@ Note that the indirect expression lives inside the double-quoted property value;
 
 In this exercise, you will apply templates, indirect expressions and `for_each` to refactor a configuration that repeats the same analysis logic for multiple land-use types.
 
-- Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip to a folder like *C:/prj/GeoDMSAcademy*.
-- Open the file *main.dms* in the `GeoDMS_Academy\meta_scripting\cfg` subfolder with the GeoDMS GUI.
-- The configuration currently contains three separate containers — `residential`, `nature` and `agriculture` — each with an identical set of calculations applied to different input data. The code works correctly, but is highly repetitive.
+- Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip it to a folder such as `C:/prj`. It unpacks as `GeoDMS_Academy-main`.
+- Open the file *main.dms* in the `GeoDMS_Academy-main/meta_scripting/cfg` subfolder with the GeoDMS GUI.
+- The configuration currently contains three separate containers, `residential`, `nature` and `agriculture`, each with an identical set of calculations applied to different input data. The code works correctly, but is highly repetitive.
 
 We ask you to refactor the configuration in three steps:
 
@@ -476,11 +479,11 @@ We ask you to refactor the configuration in three steps:
 2. Replace the three containers with three case instantiations of your new template.
 3. **(Advanced)** Add a classifications table `LandUseTypes` with the names of each land-use type, use an **indirect expression** inside the template to build the source data path dynamically from a case parameter, and use `for_each` to generate the three cases automatically.
 
-Check your result against the *result.dms* file in the same subfolder.
+Check your result against the *result.dms* file in the same subfolder. It answers all three steps. For steps 1 and 2 it has the template `LandUse_T`, with the land-use fraction `lu_fraction` as case parameter, and its three case instantiations `residential`, `nature` and `agriculture`. For step 3 it has the container `per_LandUseType`, made with `for_each` and the template `per_LandUseType_T`. Both templates carry the `using` property themselves, so that the items of each case find `rdc_100m`, `Regions` and the other items they refer to; a `using` on the container of a case instantiation does not reach them.
 
 ---
 
-Go to **previous** module: [[Module 2, Loading and storing data sources]]
+Go to **previous** module: [[Module 2D, GeoDMS and Python]]
 
 Go to **next** module: [[Module 4, Basic analyses with vector data]]
 

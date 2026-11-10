@@ -13,8 +13,8 @@ A widely used convention in GeoDMS projects is to place all data-reading configu
 ```
 container SourceData
 {
-   unit<uint32> municipality 
-   : StorageName = "%ProjDir%/Data/municipality.csv"
+   unit<uint32> gemeente 
+   : StorageName = "%ProjDir%/Data/gemeente.csv"
    , StorageType = "gdal.vect"
    , StorageReadOnly = "True"
    { 
@@ -39,24 +39,24 @@ The placeholder `%ProjDir%` refers to the project directory configured in Module
 
 CSV files are the most common non-spatial source in GeoDMS projects. They are read using the `gdal.vect` StorageManager.
 
-Suppose you have a file `municipality.csv` with columns `municipalityname`, `municipalitycode` and `nrinhabitants`. The configuration looks like this:
+The file `gemeente.csv` in the `data` folder of this module has a row per municipality (*gemeente* in Dutch), with among others the columns `GM_NAAM` (name), `GM_CODE` (code) and `AANT_INW` (number of inhabitants). The configuration looks like this:
 
 ```
-unit<uint32> municipality
-:   StorageName     = "%ProjDir%/Data/municipality.csv"
+unit<uint32> gemeente
+:   StorageName     = "%ProjDir%/Data/gemeente.csv"
 ,   StorageType     = "gdal.vect"
 ,   StorageReadOnly = "True"
 {
-   attribute<string>  municipalityname;
-   attribute<string>  municipalitycode;
-   attribute<nr_inh>  nr_inhabitants   := nrinhabitants[nr_inh];
+   attribute<string>  GM_NAAM;
+   attribute<string>  GM_CODE;
+   attribute<nr_inh>  nr_inhabitants   := AANT_INW[nr_inh];
 }
 ```
 
 A few things to note:
 
-* By default, all columns in the CSV file are read as `string`. For `municipalityname` and `municipalitycode` that is fine.
-* For `nrinhabitants` we want a numeric values unit with a metric. We configure `nr_inhabitants` explicitly and convert using `[nr_inh]` (the unit conversion shorthand introduced in Module 1b). The source column name `nrinhabitants` is used in the expression; the resulting attribute is given the cleaner name `nr_inhabitants`.
+* By default, all columns in the CSV file are read as `string`. For `GM_NAAM` and `GM_CODE` that is fine.
+* For `AANT_INW` we want a numeric values unit with a metric. We configure `nr_inhabitants` explicitly and convert using `[nr_inh]` (the unit conversion shorthand introduced in Module 1b). The source column name `AANT_INW` is used in the expression; the resulting attribute is given the cleaner name `nr_inhabitants`.
 * If you do not declare an attribute explicitly, the GeoDMS still reads all columns from the file as `string` attributes, accessible under their column names. Explicit declarations let you rename, reinterpret, or convert specific columns.
 
 Other non-spatial formats (`.dbf`, `.xml`, `.txt`) are read in the same way with `gdal.vect`. For databases such as PostGIS, different StorageManagers apply; see the links at the end of this page.
@@ -113,7 +113,7 @@ attribute<rdc> geometry (arc);  // lines / polylines
 attribute<rdc> geometry (poly); // polygons
 ```
 
-All other attributes in a shapefile (the `.dbf` columns) are also read automatically as `string`. Declare them explicitly if you want to rename or convert them:
+All other attributes in a shapefile (the `.dbf` columns) are also read automatically. Unlike CSV columns, they get the value type of their column in the `.dbf` file: `string` for a text column, and for example `int64` or `float64` for a numeric column. Declare them explicitly if you want to rename or convert them:
 
 ```
 unit<uint32> CBS_COROP
@@ -123,7 +123,7 @@ unit<uint32> CBS_COROP
 {
    attribute<rdc>    geometry  (poly);
    attribute<string> statnaam;
-   attribute<uint32> aant_inw  := aant_inwoners[uint32];
+   attribute<string> code      := statcode;
 }
 ```
 
@@ -140,11 +140,11 @@ In grid data, the domain unit is two-dimensional: each element represents a cell
 Most grid data in GeoDMS projects is read from [GeoTiff](https://geodms.nl/docs/geotiff.html) files:
 
 ```
-unit<ipoint> land_use_2015
+unit<spoint> land_use_2015
 :   StorageName     = "%ProjDir%/Data/bbg2015_100m_10k.tif"
 ,   StorageType     = "gdal.grid"
 ,   StorageReadOnly = "True"
-,   DialogData      = "rdc_base"
+,   DialogData      = "/Geography/rdc"
 {
    attribute<uint8> GridData;
 }
@@ -152,17 +152,17 @@ unit<ipoint> land_use_2015
 
 Some differences from vector data:
 
-* The domain unit value type is, for example, `ipoint` (a two-dimensional integer point), not `uint32`. The number of cells (rows and columns) is derived from the file itself.
+* The domain unit value type is, for example, `spoint` (a two-dimensional point of 16-bit integers), not `uint32`. The number of cells (rows and columns) is derived from the file itself.
 * `StorageType` is `gdal.grid` instead of `gdal.vect`.
-* `DialogData = "rdc_base"` tells the GeoDMS which coordinate system unit to use when interpreting the projection information. `rdc_base` is the standard RD New base unit. This line is required for the map view to work correctly.
+* `DialogData = "/Geography/rdc"` tells the GeoDMS which coordinate system unit to use when interpreting the projection information. `rdc` in the `Geography` container of the exercise is the RD New coordinate system. This line is required for the map view to work correctly.
 * The `GridData` attribute refers to the actual cell values in the tiff file. If no domain unit is specified for it, the parent unit (`land_use_2015`) is used as the domain unit automatically.
 
 If you need to combine multiple grid attributes from different files on the same grid domain, you can define the grid domain explicitly and reuse it for each file. See [Grid Domain](https://geodms.nl/docs/grid-domain.html) for details.
 
 ## try it yourself!
 
-* Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) if you have not done so already, and unzip it to `C:/prj/GeoDMSAcademy`.
-* Open `exercise.dms` (in the `GeoDMS_Academy/data_sources/cfg` subfolder) in your text editor.
+* Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) if you have not done so already, and unzip it to a folder such as `C:/prj`. It unpacks as `GeoDMS_Academy-main`.
+* Open `exercise.dms` (in the `GeoDMS_Academy-main/data_sources/cfg` subfolder) in your text editor.
 
 In the `data` subfolder you will find:
 
@@ -178,7 +178,7 @@ Configure all five files in the `SourceData` container in `exercise.dms`. Then o
 * Make map views of the three shapefiles (double-click the geometry attribute).
 * Make a map view of the grid data (double-click `GridData`).
 
-Use `%ProjDir%` in all StorageName paths to keep them portable.
+Use `%ProjDir%` in all StorageName paths to keep them portable. The coordinate system unit `rdc` is in the `Geography` container of the exercise, so use `Geography/rdc` as values unit of the geometry attributes.
 
 The reference solution is in `result.dms` in the same `cfg` subfolder. See the `SourceData` container there.
 

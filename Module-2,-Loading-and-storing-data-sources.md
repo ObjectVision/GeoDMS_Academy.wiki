@@ -21,22 +21,23 @@ A StorageManager is a software component that handles reading from or writing to
 * `StorageName`: the path to the file.
 * `StorageType`: which StorageManager to use (i.e. which file format).
 
-For example, `gdal.vect` is the StorageManager for reading vector formats such as shapefiles and CSV files via [GDAL](https://gdal.org/). `gdal.grid` handles raster formats such as GeoTiff. `gdalwrite.vect` and `gdalwrite.grid` are their write counterparts. `fss` is the GeoDMS native binary format.
+For example, `gdal.vect` is the StorageManager for reading vector formats such as shapefiles and CSV files via [GDAL](https://gdal.org/). `gdal.grid` handles raster formats such as GeoTiff. `gdalwrite.vect` and `gdalwrite.grid` are their write counterparts. MMD and the older `fss` are the GeoDMS native binary formats.
 
 A third property, `StorageReadOnly`, tells the GeoDMS whether the file connection is for reading only. Setting it to `"True"` protects source files from being accidentally overwritten.
 
 The key insight is that **no data is read or written until you actually request a result**. The GeoDMS is lazy: it only loads a file when an item connected to it is calculated, inspected in a table view, or shown in a map. Storing works the same way: the export only happens when you trigger the result item in the GUI (by double-clicking it, or using Update Subtree, shortcut Ctrl+T).
 
-## three submodules
+## four submodules
 
-This module is split into three parts:
+This module is split into four parts:
 
 * [Module 2A](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2A,-Loading-different-data-sources): reading different data formats (CSV, shapefiles, GeoTiff).
 * [Module 2B](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2B,-Storing-different-data-sources): writing results to files.
-* [Module 2C](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2C,-GeoDMS-own-data-formats): the FSS format, the GeoDMS native binary format used as a fast intermediate storage between models.
+* [Module 2C](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2C,-GeoDMS-own-data-formats): the MMD and FSS formats, the GeoDMS native binary formats used as a fast intermediate storage between models.
+* [Module 2D](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2D,-GeoDMS-and-Python): exchanging tables with Python through parquet files.
 
 ---
 
-Go to **previous** module: [[Module 1d, Learning the basic concepts of GeoDMS, classifying and visualising data]]
+Go to **previous** module: [[Module 1e, Learning the basic concepts of GeoDMS, reading errors and debugging]]
 
 Go to **next** module: [[Module 2A, Loading different data sources]]

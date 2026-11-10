@@ -63,26 +63,17 @@ unit<uint32> read_mmd
 
 All attributes written to the file become available as subitems of `read_mmd` automatically. This is especially useful for large files with many attributes, where writing out all declarations by hand would be tedious and fragile.
 
-You can also declare attributes explicitly if you only need a subset, but then use the `SyncMode` property:
-
-```
-unit<uint32> read_mmd
-:   StorageName     = "%LocalDataProjDir%/result.mmd"
-,   StorageReadOnly = "True"
-,   SyncMode        = "None"
-{
-   attribute<string> OrgName;
-   attribute<s>      Traveltime;
-}
-```
+You cannot declare the attributes yourself, not even a subset: the GeoDMS refuses sub-items configured under a read-only MMD storage, because the file already defines them and a second declaration could disagree with it. You do not need to either: an attribute you do not use is not read.
 
 ## FSS
 
-FSS (Fast Storage Structure) is the older GeoDMS native format, still widely used in existing projects. It stores each attribute as a separate binary file inside a folder named after the unit. Sub-containers map to subfolders within that folder.
+FSS (Fast Storage Structure) is the older GeoDMS native format, still widely used in existing projects. It stores each attribute as a separate binary file inside the folder given by the StorageName, for example `stations.fss/geometry.dmsdata`. Sub-containers map to subfolders within that folder.
 
 FSS does not need an explicit `StorageType`: the `.fss` extension is enough for the GeoDMS to select the right StorageManager automatically.
 
 ### reading FSS
+
+The example reads a file `IC_Stations_2019.fss` written earlier by another configuration; that file is not part of the Academy project.
 
 ```
 unit<uint32> FSS_stations
@@ -159,17 +150,17 @@ For the reasoning behind this design and how production models organise their wr
 
 ## try it yourself!
 
-* Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) if you have not done so already, and unzip it to `C:/prj/GeoDMSAcademy`.
-* Open `exercise.dms` (in the `GeoDMS_Academy/data_sources/cfg` subfolder) in your text editor.
+* Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) if you have not done so already, and unzip it to a folder such as `C:/prj`. It unpacks as `GeoDMS_Academy-main`.
+* Open `exercise.dms` (in the `GeoDMS_Academy-main/data_sources/cfg` subfolder) in your text editor, with your `SourceData` configuration from Module 2A in place (or start from `result.dms` in the same folder).
 
-The exercise file already contains the source data configurations from Module 2A. Now do the following:
+Now do the following:
 
-1. Add a `Preprocessing` container that writes key attributes from the municipality CSV and the COROP shapefile to MMD (or FSS if you are on GeoDMS v17 or earlier). Include at least the geometry and one numeric attribute for each dataset.
+1. Add a `Preprocessing` container that writes key attributes from the municipality CSV and the COROP shapefile to MMD (or FSS if you are on GeoDMS v17 or earlier). The CSV has no geometry: write the code `GM_CODE` and the number of inhabitants `AANT_INW`, converted to `int32`. The shapefile has no numeric attribute: write the geometry, the name `statnaam` and the area of each region, calculated with [area](https://geodms.nl/docs/area.html).
 2. Trigger the export in the GeoDMS GUI. Verify the output files appear in your LocalData folder.
 3. Add a `Model` container that reads back the same data from the MMD/FSS files instead of from the original source files. Verify the data is identical.
 4. Strategic decoupling in action: add an extra attribute to the `Preprocessing` container, but do not trigger the export yet. Notice that the `Model` container keeps reading the old file contents; nothing recalculates automatically. Only after you re-trigger the write (as in step 2) does the new attribute reach the read side. This deliberate refresh is exactly the point of the strategic decoupling section above.
 
-The reference solution is in `result.dms` in the same `cfg` subfolder.
+The reference solution is in `result.dms` in the same `cfg` subfolder: see the `Preprocessing` and `Model` containers. `Model/gemeente_identical` and `Model/Corop_identical` compare the data read back with the source data. The `Model` container can only be read after the export of step 2: until then the GeoDMS reports that the MMD files do not exist.
 
 ---
 

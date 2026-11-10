@@ -8,7 +8,9 @@
 
 The case comes from [NetworkModel_PBL](https://github.com/ObjectVision/NetworkModel_PBL), an accessibility model made for the Netherlands Environmental Assessment Agency (PBL). For every origin-destination pair (OD pair) it calculates the Pareto-optimal travel options: options for which no alternative is better on all criteria, such as travel time and price. An option is a public transport chain with pre- and post-transport, or a direct trip on foot, by bike or by car. The output step writes one CSV file per block of origins (450 blocks) and per departure moment (07:00, 07:15, 07:30 and 07:45), with one row per option. For the morning of 6 October 2026 that is 1,800 files, 23.3 GB, and 173,000,050 rows.
 
-Both implementations are in use. The GeoDMS code is part of the output step and makes the counts in every run; the Python script makes the same counts for output that was written before the GeoDMS code existed.
+This page describes the model as it was on 4 October 2026, at commit [6de63ec](https://github.com/ObjectVision/NetworkModel_PBL/tree/6de63ec7a2f8cfe0c667b3ddbb614a48bdc5bf09): the Python and GeoDMS code below is the code of that commit, shortened. The model has changed since: it writes parquet files with other file names, its names are in English, and the Python script has been removed. The comparison on this page is about that commit.
+
+At that commit both implementations were in use. The GeoDMS code is part of the output step and makes the counts in every run; the Python script made the same counts for output that was written before the GeoDMS code existed.
 
 This page assumes you know relations and aggregations ([[Module 1c, Learning the basic concepts of GeoDMS, calculations over multiple domains]]), `for_each` and indirect expressions ([[Module 3, Meta scripting ‐ templates and for_each]]), and the performance concepts of [[Deepening II, Performance and memory]].
 
@@ -50,7 +52,7 @@ For the morning of 6 October 2026:
 
 So 173 million options connect 14.4 million OD pairs, and 2.5 million of those pairs can be travelled without a car at one of the four moments.
 
-The code below keeps the Dutch names of the model. A small glossary: *tellingen* = counts, *rijen* = rows, *paren* = pairs, *soort* = kind, *groep* = group, *keten* = chain, *OV* = public transport, *blok* = block, *moment* = departure moment, *uitvoermap* = output folder.
+The code below keeps the Dutch names the model had at that commit. A small glossary: *tellingen* = counts, *rijen* = rows, *paren* = pairs, *soort* = kind, *groep* = group, *keten* = chain, *OV* = public transport, *blok* = block, *moment* = departure moment, *uitvoermap* = output folder.
 
 One property of the data makes both implementations simple: **every origin belongs to exactly one block**, so every OD pair occurs in one block only. The counts of the blocks can just be added up. Only the union over the four departure moments needs care, and that union stays within a block.
 
@@ -104,7 +106,7 @@ with Pool(8) as pool:
 # ... and write R, P and S as od_tellingen.csv and unieke_od_tellingen.csv
 ```
 
-The full script, which also refuses to count when a block or a moment is missing, is [batch/OdTellingen.py](https://github.com/ObjectVision/NetworkModel_PBL/blob/main/batch/OdTellingen.py).
+The full script, which also refuses to count when a block or a moment is missing, is [batch/OdTellingen.py](https://github.com/ObjectVision/NetworkModel_PBL/blob/6de63ec7a2f8cfe0c667b3ddbb614a48bdc5bf09/batch/OdTellingen.py) at that commit.
 
 Note how much of this code has nothing to do with the question itself: finding the files by name, finding the columns by header, parsing 31 text columns per row to use 5 of them, and identifying an OD pair by two strings.
 
@@ -383,7 +385,7 @@ parameter<string> OUTPUT_Generate_PublicTransport_fullOD_long_CSVFiles :=
 	+ ' + OD_Tellingen/Generate';
 ```
 
-This is also the price of the GeoDMS implementation: it cannot count output that already exists. For that it needs the results in memory, so the whole output step (2.5 hours) would have to run again. That is why the Python script exists next to it.
+This is also the price of the GeoDMS implementation: it cannot count output that already exists. For that it needs the results in memory, so the whole output step (2.5 hours) would have to run again. That is why the Python script existed next to it.
 
 ## translating the idioms
 
