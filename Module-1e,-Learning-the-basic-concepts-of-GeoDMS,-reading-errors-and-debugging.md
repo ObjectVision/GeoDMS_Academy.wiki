@@ -1,6 +1,6 @@
 ![](images/academy.png)
 
-*learning objective: learning how to read GeoDMS error messages and how to debug a configuration systematically*
+*learning objective: learning how to read GeoDMS error messages, how to debug a configuration systematically, and how to check a result that gives no error*
 
 ## introduction
 
@@ -189,6 +189,24 @@ When the error is not obvious from the message alone, work systematically instea
 ## debugging indirect expressions
 
 Once you start using templates and indirect expressions ([[Module 3, Meta scripting ‐ templates and for_each]]), debugging gets one extra layer: an error message refers to the *generated* direct expression, not to the indirect expression as written in your file. The first thing to check is then General > CalculationRule in the Detail Page, which shows the generated expression. Module 3 has a dedicated *be aware: debugging* box on this, and the main wiki page [error tracking in indirect expressions](https://github.com/ObjectVision/GeoDMS/wiki/Error-tracking-in-indirect-expressions) works out a real-world example.
+
+## when there is no error: checking a result
+
+A configuration that calculates without a single error can still give a wrong answer. GeoDMS checks whether names, value types, units and domains fit together, but it cannot know whether a number means what you intended. Each of the following mistakes was in a configuration of this Academy, and none of them gave an error or a warning:
+
+- A limit that lost its unit. A model calculated travel times in seconds and had its time limits in minutes, 30 minutes each. On their way into an indirect expression the limits were turned into text, and the text `30` no longer says minutes, so every search stopped after 30 seconds. Units protect you only as long as the value keeps them ([[Module 1b, Learning the basic concepts of GeoDMS, understanding units]]); convert explicitly before a value leaves them, here with `convert(MaxTime, s)`.
+- A neighbourhood one cell off. A game of life counted the neighbours of each cell with a kernel from 0 to 2 instead of from -1 to 1, so it counted the neighbours of the cell next to it. The maps looked like a game of life, but the patterns did not behave as they should.
+- A threshold for another resolution. An evaluation counted a cell as built-up above 15 ha, a value meant for cells of 500 m (25 ha), on a grid of 100 m (1 ha). No cell reached it, so the evaluation was empty.
+- A connection to the wrong road. A network connected each station to its nearest road. For one station that was a motorway, so it reached nobody (see [[Module 6a, Working with networks over a road network]]).
+
+These were found by looking at the result with a question in mind. Some habits that help:
+
+1. Look at the map, not only at totals. A line of cells, a ring, an empty region or a sudden edge often shows a mistake that a total hides.
+2. Be suspicious of zeros and of identical values. A count of 0, a share of exactly 1, or the same value for every region usually means that a selection, a threshold or a relation does not do what you think.
+3. Compare with a number you know: the number of inhabitants of the Netherlands, the area of a province, the travel time between two cities you know.
+4. Look at the extremes. Sort a table on the result and look at the highest and lowest values: is there a reason why that station, cell or region is at the top or bottom?
+5. Calculate a small case by hand, or with another tool, and compare it with GeoDMS. [[Deepening III, Python and GeoDMS side by side]] does this for a large calculation.
+6. Make a check permanent. A check you did once by hand can become part of the configuration with an [IntegrityCheck](https://github.com/ObjectVision/GeoDMS/wiki/IntegrityCheck): the item then fails as soon as the condition is false, for example `attribute<Ha> FreeLand (domain) := ..., IntegrityCheck = "FreeLand >= 0[Ha]";`.
 
 ## try it yourself!
 
