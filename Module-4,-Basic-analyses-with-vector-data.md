@@ -373,6 +373,15 @@ Work through the following exercises:
 
 The reference solution is in `result.dms` in the same `cfg` subfolder: the code examples of this page are in its container `Analysis`, the answers to the exercises in `Exercises`.
 
+## extra exercises
+
+Four more folders of the repository work with vector data. Each has a configuration in its `cfg` subfolder that calculates without errors and that you can open, read and change:
+
+* `vectors_points` (`points.dms`): the distance from each school to the nearest metro station with `connect`, and the number of schools per municipality.
+* `vectors_buffers_tables` (`tables.dms`): buffers around each metro station made with a template and `for_each`, the points within 500 m of each station, and their average per station and year, also as a transposed table.
+* `concepts_buffer` (`buffer_basic.dms`): buffers around points, arcs and polygons, built from their coordinates, such as a circle of 64 segments around a point.
+* `vectors_polygons` (`vector_poly.dms`): a circle, squares and a triangle constructed from points, and combined with the polygon operators.
+
 ---
 
 For other examples, see:

@@ -296,6 +296,15 @@ Work through the following exercises:
 
 The reference solution is in `result.dms` in the same `cfg` subfolder: the code examples of this page are in its container `Analysis`, the answers to the exercises in `Exercises`.
 
+## extra exercises
+
+Four more folders of the repository work with grids:
+
+* `concepts_vector2grid` (`cfg/vector_2_grid.dms`): rasterises the land-use polygons of the CBS Bestand Bodemgebruik to cells of 100, 10 and 2 m, and aggregates the 2 m cells to 100 m with `modus`. Compare the 100 m results of both routes.
+* `grids` (`cfg/grids.dms`): the height of each building in Hulst from the AHN elevation maps at 0.5 m, using `poly2grid` for the buildings and `rth_element` for the height inside and around them.
+* `poly_2_grid_2_simplified_poly` (`cfg/stam.dms`): turns polygons into a grid and back into simplified polygons that keep their common borders, the method of the [Poly to grid to (simplified) polygon](https://github.com/ObjectVision/GeoDMS/wiki/Poly-to-grid-to-(simplified)-polygon) page.
+* `game_of_life` (`dms/game_of_life.dms`): a model in time steps. Each generation is an instance of a template that counts the living neighbours of each cell with `potential`, and `for_each_ind` makes each generation from the previous one ([[Module 3, Meta scripting ‐ templates and for_each]]). The configuration makes 1000 generations on a grid of 2000 by 2000 cells; lower `number_of_steps` to try it out quickly.
+
 ---
 
 

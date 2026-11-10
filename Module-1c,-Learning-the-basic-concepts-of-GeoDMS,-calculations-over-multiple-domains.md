@@ -123,6 +123,13 @@ Work through the following steps:
 
 Try to solve these steps yourself first. The reference solution is in *result.dms* in the same `cfg` subfolder.
 
+## extra exercises
+
+Two more folders of the repository work with relations and aggregations:
+
+* `concepts_relationalmodel` (open `cfg/relationalmodel.dms`) writes the steps of an SQL query in GeoDMS, on a few small tables of buildings and apartments. The container `DML_Select` has the equivalents of SELECT FROM, WHERE, ORDER BY, DISTINCT and GROUP BY. If you know SQL, this shows where its concepts went.
+* `concepts_aggregation` (open `cfg/aggregation.dms`) contains the buildings of Hulst from the BAG with their centroids, and an empty container `Analysis` to try out relations and aggregations on real data.
+
 ---
 
 Go to **previous** module: [[Module 1b, Learning the basic concepts of GeoDMS, understanding units]]
