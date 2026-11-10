@@ -6,7 +6,7 @@ To familiarize yourself with the Land Use Scanner model, we ask you to go throug
 
 ## Getting started
 
-Start the Land Use Scanner model. The model should now display a blank starting page entitled _demo.dms (aka LUS_demo)_. Beneath this title bar, you find: 
+Start the Land Use Scanner model by opening `LandUseModelling-main/lus_demo/cfg/demo.dms` from the download in the GeoDMS GUI. The model should now display a blank starting page entitled _demo.dms (aka LUS_demo)_. Beneath this title bar, you find: 
 - The menu bar with several pull-down menus; 
 - A toolbar that can contain window-specific tools;
 - On the left-hand side, a TreeView that allows you to navigate through the spatial data collection; 
@@ -36,7 +36,7 @@ Take 10 minutes to browse the containers containing policy, thematic, and distan
 We will now explore the way suitability is included in the model.
 
 1. Start by opening the A1_GE scenario in the Scenario_Components > Local_Suitability container. Now open the Residential land-use suitability map and write down the minimum and maximum value in the statistics. Zoom in at a city and save an image of that particular situation.
-Inspect the definition of the suitability map that you opened by right-clicking on the appropriate data layer and selecting the edit config source option. You may also hit the Ctrl+E keys after selecting the data layer. This will open a text editor at the line of the script that defines the data layer you just opened. Note that this option will only work when you properly refer to the text editor of your choice, [see this page for instructions](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration#2-setup-a-configuration-file-editor). 
+Inspect the definition of the suitability map that you opened by right-clicking on the appropriate data layer and selecting the edit config source option. You may also hit the Ctrl+E keys after selecting the data layer. This will open a text editor at the line of the script that defines the data layer you just opened. Note that this option will only work when you properly refer to the text editor of your choice, [see this page for instructions](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration#step-3-configure-your-text-editor). 
 2. All suitability maps of a scenario are defined in a single compact text file that holds the scenario name. It contains a header and a series of text lines relating to the suitability of the various land-use functions. See, for example, the suitability script of the residential land-use function.
 
 A function’s suitability is clearly distinguished in values related to:

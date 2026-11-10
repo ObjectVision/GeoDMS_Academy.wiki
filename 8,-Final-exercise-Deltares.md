@@ -20,7 +20,7 @@ Your task is to analyse how much of each dike ring area falls into each hazard c
 
 Download the configuration with data [here](https://github.com/ObjectVision/RS_Deltares_Cursus/archive/refs/heads/main.zip).
 
-The configuration skeleton is provided in `exercise.dms`. The data is already wired up in the `SourceData` container. You work in the `Analyse` container.
+The configuration skeleton is provided in `RS_Deltares_Cursus-main/cfg/exercise.dms`, a worked solution in `cfg/results.dms`. The data is already wired up in the `SourceData` container. You work in the `Analyse` container.
 
 ---
 
@@ -44,7 +44,7 @@ attribute<meter2> Opp := count(per_rdc_25m, per_rdc_25m)[float64] * rdc_25m/NrMe
 ```
 Add an attribute `Opp_km2` that expresses this in km².
 
-Check your units: give `Opp_km2` a proper km² values unit and verify in the Detail Pages that its metric indeed shows km². Going from m² to km² is a factor of 1,000,000, not 1,000; with a bare division the wrong factor still produces plausible-looking numbers, while a declared metric lets the GeoDMS flag the mismatch for you.
+Check your units: give `Opp_km2` a proper km² values unit and verify in the Detail Pages that its metric shows mega m², which is km². Going from m² to km² is a factor of 1,000,000, not 1,000; with a bare division the wrong factor still produces plausible-looking numbers, while a declared metric lets the GeoDMS flag the mismatch for you.
 
 Open `Dijkringen` in a table view. Which dike ring area is the largest?
 
@@ -75,7 +75,7 @@ Which dike ring areas stand out?
 
 The calculation of area + share is identical for every hazard class. Only the class index differs.
 
-1. Define a `Template HazardClassAnalysis` with the class index as a case parameter.
+1. Define a `Template HazardClassAnalysis_T` with the class index as a case parameter.
 2. Inside the template, calculate:
    - `area_m2`: area of cells with this hazard class (in m²)
    - `share`: fraction of the dike ring covered by this class

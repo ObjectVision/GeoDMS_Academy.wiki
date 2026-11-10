@@ -23,6 +23,8 @@ The scenarios are included in the land-use model in two ways:
 1. They set land-use claims per province: the additional area of every land-use type in 2030, 2040 and 2050; and
 2. They influence the relative importance of the factors that describe suitability.
 
+The model also contains a fifth simulation, A1_GE_Policy: a copy of A1_GE with the same claims and suitability, which you can use for a policy variant of A1 (see [[7b, Land‐use allocation exercise]]).
+
 The storylines come from the WLO study of 2006; the claims are derived from its successor, WLO 2025 (PBL, 2025). That study has two growth scenarios (Hoog and Laag) and, for the spatial pattern, two uncertainty explorations: Verdichting (densification) and Uitleg (urban expansion). The claims count from 2022, the year of the land-use map.
 - Growth: A1 and B1, the global scenarios with the highest population growth in the 2006 study, follow Hoog; A2 and B2 follow Laag.
 - Spatial pattern: the A scenarios (market, less restrictive policies) follow Uitleg, the B scenarios (cooperation, concentration near existing urban areas) follow Verdichting.

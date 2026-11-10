@@ -15,7 +15,7 @@ In which:
 * $X_{cj}$ is the expected amount of land in cell c that will be used for land-use type j.
 * $a_j$ is the demand balancing factor that ensures that the total amount of allocated land for land-use type j equals the sector-specific claim.
 * $b_c$ is the supply balancing factor that makes sure the total amount of allocated land in cell c does not exceed the amount of land that is available for that particular cell.
-* $\beta$ is a parameter that allows for the tuning of the model. A higher value for $\beta$ makes the suitability more important in the allocation and will lead to a more mixed-use land pattern, strongly following the suitability pattern. A low value will produce a more homogeneous land-use pattern.
+* $\beta$ is a parameter that allows for the tuning of the model. A higher value for $\beta$ makes the suitability more important in the allocation: the land-use pattern follows the suitability pattern more strongly and each cell tends towards a single land-use type. A low value gives the cells more similar mixes of land use and will produce a more homogeneous land-use pattern. In the demo, $\beta$ is BetaFactor in ModelParameters/Advanced of demo.dms.
 * $s_{cj}$ is the suitability of cell c for land-use type j, based on its physical properties, operative policies and neighbourhood relations.
 
 The outcomes of the model are thus based on various external model results, a probability approach and many operational choices of the model user. The results should therefore not be interpreted as an exact prediction for a particular location but rather as a probable spatial pattern of land-use change.
@@ -25,7 +25,7 @@ The discrete allocation approach allocates equal units of land (cells) to those 
 
 This allocation is subject to the following constraints:
 * The amount of land allocated to a cell cannot be negative;
-* In total only 1 hectare can be allocated to a cell; and
+* In total no more land can be allocated to a cell than its area (1 hectare at the 100 m resolution, 25 hectares at 500 m); and
 * The total amount of land allocated to a specific land-use type in a region should be between the minimum and maximum claim for that region.
 
 or, mathematically:
@@ -34,7 +34,7 @@ $$ \max \sum_{c,j} ( s_{cj} \cdot X_{cj} ) $$
 
 subject to: 
 * $X_{cj} \ge 0$  for each c and j;
-* $\sum_j X_{cj} = 1ha$  for each c;
+* $\sum_j X_{cj} = A$  for each c, in which $A$ is the area of a cell;
 * $L_{jr} \le \sum_{c \in r} X_{cj} \le H_{jr}$  for each j and r for which claims are specified;
 
 in which:
@@ -43,7 +43,7 @@ in which:
 * $L_{jr}$ is the minimum claim for land-use type j in region r; and
 * $H_{jr}$ is the maximum claim for land-use type j in region r.
 
-The regions for which the claims are specified may partially overlap, but for each land-use type j, a grid cell c can only be related to one pair of minimum and maximum claims. Since all of these constraints relate $X_{cj}$ to one minimum claim, one maximum claim (which cannot both be binding) and one grid cell with a capacity of 1 hectare, it follows that if all minimum and maximum claims are integers and feasible solutions exist, the set of optimal solutions is not empty and cornered by basic solutions in which each $X_{cj}$ is either 0 or 1 hectare.
+The regions for which the claims are specified may partially overlap, but for each land-use type j, a grid cell c can only be related to one pair of minimum and maximum claims. Since all of these constraints relate $X_{cj}$ to one minimum claim, one maximum claim (which cannot both be binding) and one grid cell with a capacity of $A$, it follows that if all minimum and maximum claims are whole numbers of cells and feasible solutions exist, the set of optimal solutions is not empty and cornered by basic solutions in which each $X_{cj}$ is either 0 or $A$.
 
 ----------------------------------------------------------------------------------------------------
 

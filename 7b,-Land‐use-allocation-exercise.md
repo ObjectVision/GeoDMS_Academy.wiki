@@ -4,7 +4,7 @@
 
 ## Modelling the future of the Netherlands
 
-Now that you are familiar with the model, it is time to bring this knowledge into practice. You are provided with a fully functional copy of the Land Use Scanner that already contains a basic reference to four socio-economic scenarios (see [[Appendix 7II|Appendix 7II, Description of the four scenarios]] for a description). Scenario-specific land-use claims have been added to the model, and all available spatial datasets are included in the suitability maps. No weights have been added to these maps, however. The land-use claims and suitability maps are combined in the allocation module, and results are available from the Simulations container.
+Now that you are familiar with the model, it is time to bring this knowledge into practice. You are provided with a fully functional copy of the Land Use Scanner that already contains a basic reference to four socio-economic scenarios (see [[Appendix 7II|Appendix 7II, Description of the four scenarios]] for a description). Scenario-specific land-use claims have been added to the model, and all available spatial datasets are included in the suitability maps. No weights have been added to these maps, however. The land-use claims and suitability maps are combined in the allocation module, and results are available from the Simulations container. A fifth simulation, A1_GE_Policy, is a copy of A1_GE with the same claims (the columns A1_Policy_&lt;year&gt; in the claims file) and the same suitability script (A1_Policy.dms). You can use it for a policy variant of A1, for example in Assignment 3, and compare the two with Results > Continuous > Evaluation > Local > DifferenceMaps_between_scenarios.
 
 ------------------------------------------------------------------------
 
@@ -50,12 +50,12 @@ Now that you understand the interplay of suitability and regional demand, we can
 The model already contains the grid layers we need for this:
 
 - The soil layers (read from TooWetSoil.tif, TooWeakSoil.tif and TooSubsidenceProneSoil.tif in ...\lus_demo\data\Current_situation\Thematic_maps\NatureLandscape) are configured as the attributes *IsWetSoil*, *IsWeakSoil* and *IsSubsidenceProne* in /Current_Situation/Thematic_maps/NatureLandscape. They come from the maps of the Deltares essay Op Waterbasis (2021). *IsWetSoil* shows where the mean highest groundwater level is less than 30 cm below the surface in the climate of 2085 (Deltascenario Stoom), so it is a projection rather than the current situation. *IsWeakSoil* shows peaty, weak soils and *IsSubsidenceProne* soils prone to subsidence of 10 cm or more in the coming decades.
-- The flood danger layers (read from WaterDepth_cm.tif and FloodHazardZones.tif in ...\lus_demo\data\Current_situation\Thematic_maps\Safety) are configured as *floodWaterdepth*, *FloodHazardZones* and *HasFloodHazard* in /Current_Situation/Thematic_maps/Safety.
+- The flood danger layers (read from WaterDepth_cm.tif and FloodHazardZones_100m.tif in ...\lus_demo\data\Current_situation\Thematic_maps\Safety) are configured as *floodWaterdepth*, *FloodHazardZones* and *HasFloodHazard* in /Current_Situation/Thematic_maps/Safety.
 
 1. First, inspect these layers in the TreeView and view them on the map. What value type do these layers have? How can you discern that? Hint: look at the detail pages in the GeoDMS GUI, or find the attribute declarations in ...\lus_demo\cfg\demo\Current_situation\thematic_maps.dms.
 2. Now how to use these data sets? They are already present as suitability factors in the scenario scripts (e.g. /Scenario_Components/Local_Suitability/A1_GE/residential in A1.dms), but with a weight of 0.0 [Eur_M2], so they currently have no effect at all. For example:
    ```
-   -  0.0 [Eur_M2] * NatureLandscape/IsWetSoil[Float64]
+   -  0.0 [Eur_M2] * NatureLandscape/IsWetSoil[Float32]
    ```
    Implement the policy measure by giving these factors a clearly negative weight for the urban land-use types. What value should you give them? And should a yes/no layer such as *IsWetSoil* get the same weight as a rescaled continuous one such as *floodWaterdepth*?
 3. Now, determine the impact of this policy measure by rerunning the simulation and comparing the results before and after the change. Hint: look here /Simulations/A1_GE/Results/Continuous/Evaluation/Floodrisk/Result/LU_Damage.
