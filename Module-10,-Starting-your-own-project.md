@@ -154,4 +154,4 @@ From here on, every module you completed is a pattern library: reading more form
 ---
 
 
-Go to **previous** module: [[9, Final exercise TNO]]
+Go to **previous** module: [[9, Final exercise land use allocation]]

@@ -46,7 +46,7 @@ The Academy is structured so that you build up knowledge module by module. You c
 * **Module 5** shows how to work with grid domains, convert between vector and grid representations, perform neighbourhood operations, and navigate grid coordinates.
 * **Module 6** goes into network calculations (road and public transport).
 * **Module 7** presents continuous land-use allocation using the Land Use Scanner demo version, with two appendices on its background and scenarios.
-* **Modules 8 and 9** are final exercises: two realistic capstone cases (Deltares and TNO) in which you combine everything you learned.
+* **Modules 8 and 9** are final exercises: two realistic capstone cases (Deltares, and extending the land-use model for a client) in which you combine everything you learned.
 * **Module 10** shows how to leave the ready-made exercises behind and start your own project from scratch.
 
 The **Deepening** section contains supplementary material on specific topics, such as building your own network dataset, understanding performance and memory, and comparing a Python and a GeoDMS implementation of the same calculation.

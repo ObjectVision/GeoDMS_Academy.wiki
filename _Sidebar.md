@@ -25,7 +25,7 @@
     -   [[Appendix I, Land Use Scanner Background|Appendix 7I, Land Use Scanner Background]]
     -   [[Appendix II, Description of the four scenarios|Appendix 7II, Description of the four scenarios]]
 -   [[8: Final exercise Deltares|8, Final exercise Deltares]]
--   [[9: Final exercise TNO|9, Final exercise TNO]]
+-   [[9: Final exercise land use allocation|9, Final exercise land use allocation]]
 -   [[10: Starting your own project|Module 10, Starting your own project]]
 
 ### **Deepening:**
