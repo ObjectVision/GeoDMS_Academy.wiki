@@ -140,7 +140,7 @@ In grid data, the domain unit is two-dimensional: each element represents a cell
 Most grid data in GeoDMS projects is read from [GeoTiff](https://geodms.nl/docs/geotiff.html) files:
 
 ```
-unit<spoint> land_use_2015
+unit<spoint> BBG
 :   StorageName     = "%ProjDir%/Data/bbg2015_100m_10k.tif"
 ,   StorageType     = "gdal.grid"
 ,   StorageReadOnly = "True"
@@ -155,7 +155,7 @@ Some differences from vector data:
 * The domain unit value type is, for example, `spoint` (a two-dimensional point of 16-bit integers), not `uint32`. The number of cells (rows and columns) is derived from the file itself.
 * `StorageType` is `gdal.grid` instead of `gdal.vect`.
 * `DialogData = "/Geography/rdc"` tells the GeoDMS which coordinate system unit to use when interpreting the projection information. `rdc` in the `Geography` container of the exercise is the RD New coordinate system. This line is required for the map view to work correctly.
-* The `GridData` attribute refers to the actual cell values in the tiff file. If no domain unit is specified for it, the parent unit (`land_use_2015`) is used as the domain unit automatically.
+* The `GridData` attribute refers to the actual cell values in the tiff file. If no domain unit is specified for it, the parent unit (`BBG`) is used as the domain unit automatically.
 
 If you need to combine multiple grid attributes from different files on the same grid domain, you can define the grid domain explicitly and reuse it for each file. See [Grid Domain](https://geodms.nl/docs/grid-domain.html) for details.
 

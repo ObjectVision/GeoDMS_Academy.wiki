@@ -50,7 +50,7 @@ The value type also matters for intermediate results: a long chain of `float64` 
 
 ## what you control: domains and source tiling
 
-**Choose your domain deliberately.** The domain unit determines the number of elements of every attribute on it. Work at the resolution that answers your question: if a result is needed at 500 m, aggregate early (for example with `mean` over a relation to the coarser grid, as you did in Module 5) instead of dragging the fine grid through the whole model. The same goes for vector domains: a subset selection early in the chain means every subsequent step processes fewer rows.
+**Choose your domain deliberately.** The domain unit determines the number of elements of every attribute on it. Work at the resolution that answers your question: if a result is needed at 500 m, aggregate early (for example with `mean` over a relation to the coarser grid, as you did with the relation to the COROP regions in Module 5) instead of dragging the fine grid through the whole model. The same goes for vector domains: a subset selection early in the chain means every subsequent step processes fewer rows.
 
 **Match the tiling of your source files.** The GeoDMS reads grid files in its internal 256x256 tiles. If a large GeoTiff is stored as long strips instead of square blocks, filling each internal tile requires reading many strips, and the file ends up being read many times over. The GeoDMS warns about this in the eventlog with a *tilesize mismatch* message. The [GeoDMS Default Tiling](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-Default-Tiling) page shows the remedies: retile the source file with `gdal_translate`, or (from GeoDMS 20.1) leave the grid domain unbound so it adopts the file's native tiling. The difference is not subtle: a documented measurement on that page shows a `raster_merge` over 14 elevation tiles going from 4 minutes 48 seconds to 4 seconds after retiling.
 
@@ -118,7 +118,7 @@ The payoff is iteration speed: while you develop or calibrate one part of a mode
 
 ## multithreading settings in the GUI
 
-In the GeoDMS GUI, open *Settings > Local machine Options*. The *Parallel Processing* block contains four options, all enabled by default:
+In the GeoDMS GUI, open *Settings > Local machine Options*. The *Parallel Processing* block contains seven options. Options 0 to 3 and F are enabled by default, q and Q are not:
 
 | option | what it does |
 |---|---|
@@ -126,20 +126,23 @@ In the GeoDMS GUI, open *Settings > Local machine Options*. The *Parallel Proces
 | 1: Data-segment production as separate tasks | Splits operations into separate tasks per data segment (tile) |
 | 2: Multiple operations simultaneously | Performs multiple operations at the same time |
 | 3: Pipelined operations | Delays data-segment production to the task that requests those segments, so tiles flow from one operation to the next |
+| F: Free-store drainage | Hands freed memory back to the operating system once memory use passes the memory flushing threshold (see below), instead of keeping it for re-use |
+| q: Resource-aware scheduling (shadow) | Predicts the memory use of each operation and reports which operations would be held back, without holding any back |
+| Q: Resource-aware scheduling (enforce) | Holds back an operation whose predicted memory use does not fit in the remaining memory budget, until memory comes free; q and Q exclude each other |
 
-The advice is to keep the default settings in most cases. If your machine encounters memory issues or non-reproducible errors, try disabling option 2, see [Multi Tasking](https://github.com/ObjectVision/GeoDMS/wiki/Multi-Tasking). Each option can also be set or cleared for a single run with the command line options `/S0` to `/S3` (set) and `/C0` to `/C3` (clear).
+The advice is to keep the default settings in most cases. If your machine encounters memory issues or non-reproducible errors, try disabling option 2, see [Multi Tasking](https://github.com/ObjectVision/GeoDMS/wiki/Multi-Tasking). Each option can also be set or cleared for a single run with the command line options `/S0` to `/S3`, `/SF`, `/Sq` and `/SQ` (set) and `/C0` to `/C3`, `/CF`, `/Cq` and `/CQ` (clear).
 
-The same dialog contains the slider *Treshold for memory flushing wait procedure*: the percentage of total memory in use at which the GeoDMS starts flushing memory to keep your machine responsive. A higher value calculates faster but makes the machine less responsive on large datasets; the advised range is 80 to 90 percent.
+The same dialog contains the slider *Threshold for memory flushing wait procedure*: the percentage of total memory in use at which the GeoDMS starts flushing memory to keep your machine responsive. A higher value calculates faster but makes the machine less responsive on large datasets; the advised range is 80 to 90 percent.
 
 ## try it yourself!
 
 No new data is needed for this deepening; use the configurations from the earlier modules.
 
-1. Open your Module 5 configuration and double-click a calculated grid attribute (for example a `potential` result). Watch the eventlog messages and the item counter in the statusbar while it calculates. Now request the same item again: it comes back instantly from memory.
+1. Open the Module 5 configuration (`result.dms` in the `GeoDMS_Academy-main/basic_analyses_grid/cfg` subfolder) and double-click a calculated grid attribute, for example the `potential` result `Analysis/neighbourhood/residential_potential`. Watch the eventlog messages and the item counter in the statusbar while it calculates. Now request the same item again: it comes back instantly from memory.
 2. After a few of these calculations, open *View > Calculation times*. Which steps of your session were the most expensive?
-3. Compute the memory footprint of your own study area: columns x rows x bytes per cell. How much would you save by switching one `float64` grid attribute to `float32`? Check the value types of the attributes in your Module 5 configuration and see whether any of them can be narrowed.
-4. Open *Settings > Local machine Options* and locate the four Parallel Processing options and the memory flushing threshold.
-5. Revisit your Module 2C exercise with decoupling in mind: which containers of your Module 5 or Module 7 configuration are stable enough to write to MMD once and read back in every run?
+3. Compute the memory footprint of your own study area: columns x rows x bytes per cell. How much would you save by switching one `float64` grid attribute to `float32`? Check the value types of the attributes in the Module 5 configuration (for example `Analysis/grid_coordinates/x_corner`) and see whether any of them can be narrowed.
+4. Open *Settings > Local machine Options* and locate the seven Parallel Processing options and the memory flushing threshold.
+5. Revisit your Module 2C exercise with decoupling in mind: which containers of the Module 5 or Module 7 configuration are stable enough to write to MMD once and read back in every run?
 
 ---
 
