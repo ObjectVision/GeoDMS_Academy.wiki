@@ -8,7 +8,7 @@ This module is a continuation/deepening of [[Module 6a, Working with networks ov
 
 ### template instantiation to create the network
 
-In the configuration file, you'll find the [container](https://github.com/ObjectVision/GeoDMS/wiki/Container) *NetworkSpec*; here, the actual network is created, amended and thus prepared for the analysis.
+In the result configuration, in *GeoDMS_Academy-main/networks_car/cfg/result/Analysis.dms*, or in your own configuration once you have made it in Module 6a, you'll find the [container](https://github.com/ObjectVision/GeoDMS/wiki/Container) *NetworkSpec*; here, the actual network is created, amended and thus prepared for the analysis.
 
 ```
 container NetworkSpec :=
@@ -23,7 +23,7 @@ container NetworkSpec :=
 );
 ```
 
-This is called a [template](https://github.com/ObjectVision/GeoDMS/wiki/Template) instantiation. A container is configured, which calls the template *MakeNetwork*, and passes along a set of case parameters. This particular template needs 7 case parameters; what case parameters are needed is configured in the template itself:
+This is called a [template](https://github.com/ObjectVision/GeoDMS/wiki/Template) instantiation. A container is configured, which calls the template *MakeNetwork*, and passes along a set of case parameters. This particular template needs 7 case parameters; what case parameters are needed is configured in the template itself, in the file *templates.dms* (the same in *cfg/exercise* and *cfg/result*):
 
 ```
 template MakeNetwork  
@@ -70,22 +70,22 @@ attribute<NodeSet> F1 (roadDomain) := rlookup(first_point, NodeSet/Values);
 attribute<NodeSet> F2 (roadDomain) := rlookup(last_point,  NodeSet/Values);
 ```
 
-We then use those in combination with the [connected_parts](https://github.com/ObjectVision/GeoDMS/wiki/connected_parts) function to see to which connected network a link is connected. That function results in a new domain unit, here called *Networks*, with one entry per connected sub-network. It contains a generated [subitem](https://github.com/ObjectVision/GeoDMS/wiki/Subitem) called *PartNr*: an attribute of the NodeSet that relates each node to the network (or part) to which it is connected. You could assume that the network with the most nodes in it is the main network, so in order to determine this, we count the number of nodes in each part. This can be accomplished by giving each record the value 1
-([const](https://github.com/ObjectVision/GeoDMS/wiki/const)) and then summing ([sum](https://github.com/ObjectVision/GeoDMS/wiki/sum)) each record over the PartNr. Then, by determining the maximum value ([max](https://github.com/ObjectVision/GeoDMS/wiki/max)), we can look up which part (or sub-network) has the most nodes and, therefore, should be considered the main network:
+We then use those in combination with the [connected_parts](https://github.com/ObjectVision/GeoDMS/wiki/connected_parts) function to see to which connected network a link is connected. That function results in a new domain unit, here called *Networks*, with one entry per connected sub-network. It contains a generated [subitem](https://github.com/ObjectVision/GeoDMS/wiki/Subitem) called *part_rel*: an attribute of the NodeSet that relates each node to the network (or part) to which it is connected. You could assume that the network with the most nodes in it is the main network, so in order to determine this, we count the number of nodes in each part. This can be accomplished by giving each record the value 1
+([const](https://github.com/ObjectVision/GeoDMS/wiki/const)) and then summing ([sum](https://github.com/ObjectVision/GeoDMS/wiki/sum)) each record over the part_rel. Then, by determining the maximum value ([max](https://github.com/ObjectVision/GeoDMS/wiki/max)), we can look up which part (or sub-network) has the most nodes and, therefore, should be considered the main network:
 
 ```
 unit<uint32> Networks := connected_parts(F1, F2)
 {
-   attribute<uint32> NrOfNodes    := sum(const(1, NodeSet), PartNr);
+   attribute<uint32> NrOfNodes    := sum(const(1, NodeSet), part_rel);
    parameter<uint32> MaxNrOfNodes := max(NrOfNodes);
    parameter<.>      Main         := rlookup(MaxNrOfNodes, NrOfNodes);
 }
 ```
 
-We then create a subset of the nodes which are not connected to that main network. Since PartNr is an attribute of the NodeSet, the condition *Networks/PartNr \<\> Networks/Main* is a boolean attribute of the NodeSet. When creating a subset based on a certain condition, we can look up and add attributes using that selection with the org_rel. That is the index number of the records that are in the selection.
+We then create a subset of the nodes which are not connected to that main network. Since part_rel is an attribute of the NodeSet, the condition *Networks/part_rel \<\> Networks/Main* is a boolean attribute of the NodeSet. When creating a subset based on a certain condition, we can look up and add attributes using that selection with the org_rel. That is the index number of the records that are in the selection.
 
 ```
-unit<uint32> NodesNotConnected := select_with_org_rel(Networks/PartNr <> Networks/Main)  
+unit<uint32> NodesNotConnected := select_with_org_rel(Networks/part_rel <> Networks/Main)  
 {  
    attribute<rdc> Point := NodeSet/Values[org_rel];  
 }
@@ -157,7 +157,7 @@ unit<uint32> LinkSet := arc2segm(RoadsWithLocations/geometry)
 }
 ```
 
-The impedance matrix algorithm we will use to do the actual network analysis needs several attributes to run. First, it needs a unit that contains all the nodes in the network, the NodeSet. In order to create this, we will, as we have done before, create a point set with all points using union_unit and union_data. The second and third arguments are F1 and F2, which are the starting and end points of each link (segment). The fourth item we need is the previously created impedance; here, we only link to that item. The fifth and sixth items are the index numbers of origin and destination nodes in the NodeSet.
+The impedance matrix algorithm we will use to do the actual network analysis needs several attributes to run. First, it needs a unit that contains all the nodes in the network, the NodeSet. In order to create this, we have, as before, combined the start and end points of all segments into one point set using union_unit and union_data (the PointSet of the LinkSet above), and we take the unique points of that set. The NodeSet is not an argument itself, but it is the values unit of the node relations. The first argument is the impedance; here, we only link to the previously created impedance_link. The second and third arguments are F1 and F2, the relations from each link (segment) to its start node and end node in the NodeSet. Finally, nr_orgNode and nr_destNode are the index numbers of the origin and destination points in the NodeSet.
 
 ```
 unit<uint32> NodeSet  := unique(LinkSet/PointSet/Point);  
@@ -175,14 +175,14 @@ And that is all the template does: it turns a raw set of arcs and two point sets
 With these items in place, we can do the actual analysis. Back in the analysis container, where *NetworkSpec* is the instantiated template, we feed them to the [impedance algorithm](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-general). This is exactly the call that is explained argument by argument in [[Module 6a, Working with networks over a road network]]: the impedance and the F1/F2 node relations are the three obligatory arguments, the *nr_orgNode* and *nr_destNode* relations serve as the startPoint and endPoint node relations, and the parameter *MaxTravelTime* (1800 seconds) is the *cut* argument.
 
 ```
-unit<uint64> Impedance_cut := 
+unit<uint64> Dijkstra_cut :=
 impedance_matrix_od64('bidirectional(link_flag);startPoint(Node_rel);endPoint(Node_rel);cut(OrgZone_max_imp);od:OrgZone_rel,DstZone_rel'
-  , NetworkSpec/impedance
-  , NetworkSpec/F1
-  , NetworkSpec/F2  
+  , NetworkSpec/OrgToDest/impedance
+  , NetworkSpec/OrgToDest/F1
+  , NetworkSpec/OrgToDest/F2
 //////
-  ,    NetworkSpec/LinkSet/roadtype!= OSM/roadtype/motorway 
-    && NetworkSpec/LinkSet/roadtype!= OSM/roadtype/motorway_link
+  ,    NetworkSpec/OrgToDest/LinkSet/roadtype != classifications/OSM/roadtype/V/motorway
+    && NetworkSpec/OrgToDest/LinkSet/roadtype != classifications/OSM/roadtype/V/motorway_link
   , NetworkSpec/OrgToDest/nr_orgNode  
   , NetworkSpec/OrgToDest/nr_destNode 
   , MaxTravelTime
