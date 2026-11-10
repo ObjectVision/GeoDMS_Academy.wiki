@@ -105,8 +105,11 @@ unit<uint32> Result := select_with_org_rel(IsConnected)
    attribute<rdc>           line (arc) := roads[org_rel];
    attribute<OSM/roadtype>  roadtype   := roadDomain/roadtype[org_rel];
    attribute<km_hr>         max_speed  := roadDomain/max_speed[org_rel];
+   attribute<uint32>        IsMotorway := uint32(roadtype == OSM/roadtype/V/motorway || roadtype == OSM/roadtype/V/motorway_link);
 }
 ```
+
+The attribute *IsMotorway* is 1 for motorways and motorway links and 0 for all other roads. We need it in the next step.
 
 ### connect origin and destinations to network
 
@@ -117,15 +120,18 @@ unit<uint32> locations := union_unit(orgDomain, destDomain)
 {  
    attribute<rdc> Values := union_data(., orgLocations, destLocations);   
 }
-unit<uint32> UniqueLocation := unique(locations/values);
+unit<uint32> UniqueLocation := unique(locations/values)
+{
+   attribute<uint32> IsMotorway := const(1, ., uint32);
+}
 ```
 
-And finally, we use the [connect](https://github.com/ObjectVision/GeoDMS/wiki/connect) function to connect the points to the road network. The connect function results in a new domain unit with two generated subitems: *geometry*, the combined arc set of the original roads and the new connections, and *arc_rel*, the relation towards the original arcs ([null](https://github.com/ObjectVision/GeoDMS/wiki/null) for the new connecting links).
+And finally, we connect the points to the road network. The plain [connect](https://github.com/ObjectVision/GeoDMS/wiki/connect) function would connect each point to its nearest road, and that can be a motorway. In reality, you can only get on a motorway at a junction, so a station next to a motorway would then start its trip on the motorway, in one direction only. In this exercise, that happened to Hoevelaken station, 31 m from the A1: it reached nobody. Therefore, the template uses [connect_ne](https://github.com/ObjectVision/GeoDMS/wiki/connect_ne). It connects each point to the nearest road whose match value is *not equal* to the match value of the point. All points get the match value 1, and only motorways and motorway links have the value 1 in *IsMotorway*, so each point is connected to the nearest road that is not a motorway. Like connect, connect_ne results in a new domain unit with two generated subitems: *geometry*, the combined arc set of the original roads and the new connections, and *arc_rel*, the relation towards the original arcs ([null](https://github.com/ObjectVision/GeoDMS/wiki/null) for the new connecting links).
 
 Obviously, these new connections do not have an assigned road type or maximum speed. We, therefore, manually assign a road type called 'connectlink' to those; the index number of that road type is 69 in the OSM roadtype classification. In the same way, we assign a default maximum speed of 25 km/h to the new connecting links.
 
 ```
-unit<uint32> RoadsWithLocations := connect(MakeConnectedRoads/result/line, OrgToDest/UniqueLocation/values)  
+unit<uint32> RoadsWithLocations := connect_ne(MakeConnectedRoads/result/line, MakeConnectedRoads/result/IsMotorway, UniqueLocation/values, UniqueLocation/IsMotorway)  
 {  
     attribute<OSM/roadtype> roadtype  := MakeDefined(MakeConnectedRoads/result/roadtype[arc_rel], value(69, OSM/roadtype));  
     attribute<km_hr>        max_speed := IsDefined(MakeConnectedRoads/result/max_speed[arc_rel]) 
