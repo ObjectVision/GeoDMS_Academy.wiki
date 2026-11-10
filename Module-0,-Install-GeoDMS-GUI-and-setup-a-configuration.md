@@ -18,8 +18,8 @@ A quick note on how the GeoDMS works: your model lives in one or more plain text
 All exercises in this Academy are bundled in a single project. Download it once now and use it throughout all modules.
 
 1. Download the Academy project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip)
-2. Unzip it to a folder on your machine, for example `C:/prj/GeoDMSAcademy`. This folder is your **ProjDir** (project directory).
-3. Inside, each exercise has its own subfolder. The root configuration file for this first exercise is `basics_my_first_geodms_project/cfg/basics_my_first_geodms_project.dms`.
+2. Unzip it to a folder on your machine, for example `C:/prj/GeoDMSAcademy`. The zip file contains one folder, `GeoDMS_Academy-main`.
+3. Inside, each exercise has its own subfolder, and each of these module folders is its own **ProjDir** (project directory): the folder above the `cfg` folder of the configuration you open. The root configuration file for this first exercise is `GeoDMS_Academy-main/basics_my_first_geodms_project/cfg/basics_my_first_geodms_project.dms`.
 
 Now open the configuration in the GeoDMS GUI:
 
@@ -77,6 +77,8 @@ These placeholders map to physical folders on your machine. You configure them u
 ![](images/SettingsFolders.png)
 
 By default, the GeoDMS looks for `C:/SourceData` and `C:/LocalData`. Change these to folders that exist on your machine. We recommend setting `LocalDataDir` to a local drive (not a network drive) for performance.
+
+Some exercises (currently [[Module 6b|Module 6b, Working with networks in a public transport setting]]) use source data that is too large for the repository. These files are in a [public folder](https://objectvision.stack.storage/s/b3DNlaJf0JI6dHip). The layout of that folder follows the folder `%SourceDataDir%/GeoDMS_Academy` on your own machine: copy a module folder, or unzip the zip file of a module, into `%SourceDataDir%/GeoDMS_Academy`, and the configuration of that module finds its files. The README in that folder lists the source and the license of each file.
 
 For a broader overview of the folder structure and all available placeholders, see [Folders and Placeholders](https://geodms.nl/docs/folders-and-placeholders.html).
 

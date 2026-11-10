@@ -12,7 +12,7 @@ A relation is an attribute that connects two domain units. Concretely: for each 
 
 For example, suppose you have municipalities and provinces as two domain units. A relation from municipality to province tells you, for each municipality, which province it belongs to:
 
-| municipality (domain A) | municipality_rel (→ index in province) |
+| municipality (domain A) | province_rel (→ index in province) |
 |---|---|
 | Amsterdam | 2 (Noord-Holland) |
 | Rotterdam | 3 (Zuid-Holland) |
@@ -112,13 +112,13 @@ The second argument to `sum` is the relation — it tells the GeoDMS which provi
 In this exercise, you will create a relation between two postcode domain units and use it to count elements.
 
 * Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip it to a project folder such as *C:/prj/GeoDMSAcademy*.
-* Open *exercise.dms* (in the `GeoDMS_Academy/basics_multiple_domains/cfg` subfolder) in a text editor. The configuration contains a `PC4_points` domain (4-digit postcode centroids).
+* Open *exercise.dms* (in the `GeoDMS_Academy-main/basics_multiple_domains/cfg` subfolder) in a text editor. The configuration contains a `PC4_points` domain (4-digit postcode centroids).
 
 Work through the following steps:
 
 1. Create a new attribute with the first two characters of each PC4 code — this is the PC2 code for each point.
-2. Use the [unique](https://geodms.nl/docs/unique.html) operator to create a new domain unit `PC2_points` from the unique PC2 values. `unique` takes an attribute and returns a new domain unit containing each distinct value exactly once, along with a `values` attribute holding those values.
-3. Create a relation `pc2_rel` from the `PC4_points` domain to the new `PC2_points` domain using [rlookup](https://geodms.nl/docs/rlookup.html).
+2. Use the [unique](https://geodms.nl/docs/unique.html) operator to create a new domain unit `PC2_Points` from the unique PC2 values. `unique` takes an attribute and returns a new domain unit containing each distinct value exactly once, along with a `values` attribute holding those values.
+3. Create a relation `PC2_Points_rel` from the `PC4_points` domain to the new `PC2_Points` domain using [rlookup](https://geodms.nl/docs/rlookup.html).
 4. Count the number of PC4 points per PC2 point using [sum](https://geodms.nl/docs/sum.html) or [count](https://geodms.nl/docs/count.html) with the relation.
 
 Try to solve these steps yourself first. The reference solution is in *result.dms* in the same `cfg` subfolder.

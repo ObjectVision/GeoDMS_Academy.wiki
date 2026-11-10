@@ -14,7 +14,7 @@ This module introduces the three building blocks that appear in every GeoDMS con
 * **structuring items**: containers and units that organise data items into a logical tree
 * **expressions**: the calculation rules that derive new values from existing ones
 
-Modules 1a through 1d build on these concepts and go deeper into naming conventions, units, multi-domain calculations, and visualisation. You do not need to read them in order, but if this is your first time with the GeoDMS, working through them front to back is recommended.
+Modules 1a through 1e build on these concepts and go deeper into naming conventions, units, multi-domain calculations, visualisation, and reading errors and debugging. You do not need to read them in order, but if this is your first time with the GeoDMS, working through them front to back is recommended.
 
 ## data items
 
@@ -93,7 +93,7 @@ The `:=` notation indicates that an expression (a calculation rule) follows. A f
 
 ```
 // Reading data from a source, with unit conversion:
-attribute<nr_inh> inhabitants (province) := sourcedata/provinces/inhabitants[nr_inh];
+attribute<nr_inh> inhabitants (province) := SourceData/province/inwoners[nr_inh];
 
 // A constant value for each element in the domain:
 attribute<nr_inh> inhabitants_const (province) := const(100[nr_inh], province);
@@ -111,7 +111,7 @@ In the second example, `const(100[nr_inh], province)` produces the value `100 nr
 The GeoDMS supports standard arithmetic operators and a conditional (`if-then-else`) expression using `?` and `:`:
 
 ```
-attribute<float32> area_km2          (province) := surface_m2 / 1000000f;
+attribute<float32> area_km2          (province) := surface / 1000000f;
 attribute<bool>    is_large_province (province) := inhabitants > 1000000[nr_inh];
 attribute<nr_inh>  capped_pop        (province) := inhabitants > 1000000[nr_inh] ? 1000000[nr_inh] : inhabitants;
 ```
@@ -127,7 +127,7 @@ Note the `f` suffix on numeric literals: `1000000f` means the value is of type `
 In this exercise, you will make calculations on attributes of the same domain.
 
 * Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip it to a project folder such as *C:/prj/GeoDMSAcademy*.
-* Open *exercise.dms* (in the `GeoDMS_Academy/basics_single_domain/cfg` subfolder) in a text editor.
+* Open *exercise.dms* (in the `GeoDMS_Academy-main/basics_single_domain/cfg` subfolder) in a text editor.
 * Note that you do not need to understand how the source data is read yet — this is covered in [Module 2](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2,-Loading-and-storing-data-sources).
 * In the `Results` container, add the following attributes:
 

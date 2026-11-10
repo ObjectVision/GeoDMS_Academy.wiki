@@ -32,7 +32,8 @@ unit<float32> second  := baseunit('s', float32);
 // Derive units from base units:
 unit<float32> m2      := meter * meter;
 unit<float32> km      := 1000.0 * meter;
-unit<float32> km_per_h := km / second * 3600.0;
+unit<float32> hour    := 3600.0 * second;
+unit<float32> km_per_h := km / hour;
 ```
 
 With these definitions, the surface area attribute would be:
@@ -44,7 +45,8 @@ attribute<m2> surface (province);
 And calculating population density becomes unit-safe:
 
 ```
-unit<float32> inh_per_m2 := nr_inhabitants / m2;
+unit<float32> nr_inh     := baseunit('inhabitants', float32);
+unit<float32> inh_per_m2 := nr_inh / m2;
 
 attribute<inh_per_m2> pop_density (province) := inhabitants / surface;
 ```
@@ -56,8 +58,8 @@ The GeoDMS uses the metric to check your calculation logic. If you accidentally 
 The values unit also implicitly or explicitly defines the **range** of allowed values. Each value type has a default minimum and maximum (see the [value type](https://geodms.nl/docs/value-type.html) table). You can explicitly narrow this range — for example, surface area cannot be negative:
 
 ```
-unit<float32> m2 := baseunit('m2', float32);  // default range
-unit<float32> m2_positive := range(m2, 0.0, max_value(float32));  // non-negative
+unit<float32> m2 := meter * meter;  // default range
+unit<float32> m2_positive := range(m2, 0f, 1e12f);  // non-negative, below 1e12
 ```
 
 Configuring a range allows the GeoDMS to check for model inconsistencies at runtime.
@@ -76,7 +78,7 @@ unit<uint32> province : nrofrows = 12;
 
 // Derived from a data source (covered in Module 2):
 unit<uint32> province 
-: StorageName = "%ProjDir%/data/provinces.shp"
+: StorageName = "%ProjDir%/data/provincie.shp"
 , StorageType = "gdal.vect"
 , StorageReadOnly = "True";
 ```
@@ -90,7 +92,7 @@ Not every value type can serve as a domain unit — only types that can index el
 In this exercise, you will configure units and use them in expressions.
 
 * Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip it to a project folder such as *C:/prj/GeoDMSAcademy*.
-* Open *exercise.dms* (in the `GeoDMS_Academy/basics_understanding_units/cfg` subfolder) in a text editor. The configuration already includes an OSM highway dataset for Amsterdam.
+* Open *exercise.dms* (in the `GeoDMS_Academy-main/basics_understanding_units/cfg` subfolder) in a text editor. The configuration already includes an OSM highway dataset for Amsterdam.
 * Configure the units and attributes needed to calculate the **travel time** along each highway segment, assuming a travel speed of 100 km/h. Tip: calculate the road length using the [arc_length](https://geodms.nl/docs/arc_length.html) function.
 
 > Note: the province shapefile in the `data` subfolder can also be used to configure a domain unit based on a data source — but reading shapefiles is covered in [Module 2](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2,-Loading-and-storing-data-sources). If you want to try this now, take a look at [ESRI Shapefile](https://geodms.nl/docs/esri-shapefile.html) for a hint; otherwise skip this part and come back after completing Module 2.

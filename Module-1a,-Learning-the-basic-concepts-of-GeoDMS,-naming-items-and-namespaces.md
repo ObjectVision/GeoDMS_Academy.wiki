@@ -17,7 +17,7 @@ Use clear, meaningful and unambiguous names for tree items. An attribute with th
 
 The following **syntax rules** apply to all tree item names:
 
-1. May only contain **(alpha)numeric characters and underscores** (`a-z`, `A-Z`, `0-9`, `_`).
+1. May only contain **(alpha)numeric characters and underscores** (`a-z`, `A-Z`, `0-9`, `_`), and Unicode characters from U+0080 upwards, such as `€`, `°` or `π`.
 2. May **not start with a digit**.
 
 Examples of invalid and valid names:
@@ -55,14 +55,14 @@ This matters when items refer to each other. Within the same context (subitems o
 In this exercise, you will learn how to name tree items correctly and how to resolve reference errors.
 
 * Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip it to a project folder such as *C:/prj/GeoDMSAcademy*.
-* Open *exercise.dms* (in the `GeoDMS_Academy/basics_naming_items/cfg` subfolder) in both a **text editor** (to read and edit the configuration) and the **GeoDMS GUI** (to see the results and errors).
-* In the GeoDMS GUI, open the items under `Results/province`. You will notice that some items appear **in red**. Red items indicate a configuration error — usually that an item refers to another item that cannot be found. Hover over a red item, check the Detail Pages on the right, or look in the event log at the bottom of the GUI for the error message.
+* Open *exercise.dms* (in the `GeoDMS_Academy-main/basics_naming_items/cfg` subfolder) in both a **text editor** (to read and edit the configuration) and the **GeoDMS GUI** (to see the results and errors).
+* In the GeoDMS GUI, open the items under `SourceData/provinces/provinces_yr2020` and `Results/province`. You will notice that some items appear **in red**. Red items indicate a configuration error, usually that an item refers to another item that cannot be found. Hover over a red item, check the Detail Pages on the right, or look in the event log at the bottom of the GUI for the error message.
 
 *Reading tip: reading error messages and debugging systematically is covered in depth in [[Module 1e, Learning the basic concepts of GeoDMS, reading errors and debugging]]*
 
 The errors are intentional. You are asked to fix the following two issues:
 
-1. **Naming errors**: some tree item names in the configuration do not follow the naming rules. Identify and correct them.
+1. **Naming conventions**: some tree item names in the configuration do not follow the naming conventions. Identify and correct them.
 2. **Reference errors**: some items refer to other items using incorrect paths or names. Resolve the red items by correcting the references.
 
 Try to solve these yourself first. The reference solution is available in *result.dms* in the same `cfg` subfolder — it shows one possible correct implementation. Other valid solutions exist.

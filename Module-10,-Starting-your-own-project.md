@@ -65,7 +65,7 @@ container MyProject
    container Units
    {
       unit<float32> nr_inh  := baseunit('inhabitants', float32);
-      unit<float32> m       := baseunit('meter', float32);
+      unit<float32> m       := baseunit('m', float32);
       unit<float32> m2      := m * m;
       unit<float32> km2     := 1000000.0 * m2;
       unit<float32> inh_km2 := nr_inh / km2;
@@ -107,13 +107,13 @@ Walking through it:
 * **SourceData** reads one [ESRI Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile) with `gdal.vect`, following the pattern from Module 2A. The domain unit `province` gets its number of rows from the file.
 * **Results** calculates the surface of each polygon with the [area](https://github.com/ObjectVision/GeoDMS/wiki/Area) function, converts it to km², and derives a population density.
 
-To test it before using your own data, copy `provincie.shp`, `provincie.dbf` and `provincie.shx` from one of the Academy data folders (for example `GeoDMS_Academy/basics_understanding_units/data`) into `%SourceDataDir%/MyProject/`. Then open `MyProject.dms` in the GUI, double-click `geometry` for a map view, and double-click `density` for a table view.
+To test it before using your own data, copy `provincie.shp`, `provincie.dbf` and `provincie.shx` from one of the Academy data folders (for example `GeoDMS_Academy-main/basics_understanding_units/data`) into `%SourceDataDir%/MyProject/`. Then open `MyProject.dms` in the GUI, double-click `geometry` for a map view, and double-click `density` for a table view.
 
 ## adding a background layer
 
 The map view works without it, but a background layer makes maps much more readable. The Academy exercises use a WMTS layer for this. To add it to your own project, use the same pattern you saw in the exercise configurations:
 
-1. Copy `wmts_layer.dms` from an Academy exercise (for example `GeoDMS_Academy/basics_classify_and_visualise/cfg/result/wmts_layer.dms`) into the subfolder named after your root configuration file: `cfg/MyProject/wmts_layer.dms`.
+1. Copy `wmts_layer.dms` from an Academy exercise (for example `GeoDMS_Academy-main/basics_classify_and_visualise/cfg/result/wmts_layer.dms`) into the subfolder named after your root configuration file: `cfg/MyProject/wmts_layer.dms`.
 2. Add `#include<wmts_layer.dms>` inside the `Geography` container.
 3. Add `DialogData = "wmts_layer"` to the `rdc_base` unit:
 

@@ -12,7 +12,7 @@ In this module, we first look at the default classification the GeoDMS GUI provi
 
 ## default classification in the GUI
 
-Open the [GeoDMS GUI](https://geodms.nl/docs/user-guide-geodms-gui.html), load the exercise configuration, and double-click on `SourceData/province/inhabitants` in the tree view. A thematic map opens with a default classification: the GUI automatically divides the values into 8 classes and assigns colours.
+Open the [GeoDMS GUI](https://geodms.nl/docs/user-guide-geodms-gui.html), load the exercise configuration, and double-click on `SourceData/province/inwoners` in the tree view. A thematic map opens with a default classification: the GUI automatically divides the values into 8 classes and assigns colours.
 
 In the legend, you see the class index (0..7), the lower class break for each class, and the count of provinces per class. The original `province` domain with 12 entries has been related to a class domain with 8 entries.
 
@@ -124,12 +124,12 @@ attribute<EnergyLabel> energy_label_rel (vbo) :=
 
 ## try it yourself!
 
-In the exercise configuration (`GeoDMS_Academy/basics_classify_and_visualise/cfg/exercise.dms`), configure the following:
+In the exercise configuration (`GeoDMS_Academy-main/basics_classify_and_visualise/cfg/exercise.dms`), configure the following:
 
 1. A `province_size` class unit with 4 classes of your choice. Configure both `ClassBreaks` and `BrushColor`.
-2. Use **option 1** (`classify`) to create a classified thematic map of `inhabitants`.
+2. Use **option 1** (`classify`) to create a classified thematic map of `inwoners`.
 3. Use **option 2** (`cdf`) to achieve the same result without an explicit relation.
-4. Configure code units for the `landsdeel` and `ligging` attributes. Tip: use the [unique](https://geodms.nl/docs/unique.html) function to derive the possible codes from the data, then add `BrushColor` and `LabelText`.
+4. Configure code units for the `landsdeelc` and `ligging` attributes. Tip: the [unique](https://geodms.nl/docs/unique.html) function shows which codes occur in the data; configure these codes explicitly in a code unit with `nrofrows`, add `BrushColor` and `Label`, and relate the data to it with `rlookup`.
 
 Open the results in the GeoDMS GUI and compare the two classification options in a map view.
 

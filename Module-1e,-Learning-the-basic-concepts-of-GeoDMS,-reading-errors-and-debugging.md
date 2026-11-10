@@ -60,7 +60,7 @@ container results
 The message contains the name as you wrote it in the expression:
 
 ```
-Cannot find dist
+Unknown identifier 'dist'
 ```
 
 Remember the namespace rules from [[Module 1a, Learning the basic concepts of GeoDMS, naming items and namespaces]]: a name in an expression is searched in the item's own context and its parent items, not in sibling subtrees. `dist` is a subitem of `city`, so from `results` you need the path:
@@ -69,7 +69,7 @@ Remember the namespace rules from [[Module 1a, Learning the basic concepts of Ge
 attribute<km> dist_copy (city) := city/dist;
 ```
 
-The same `Cannot find` message appears for a simple typo in an item name, so check the spelling first.
+The same `Unknown identifier` message appears for a simple typo in an item name, so check the spelling first.
 
 ### value type mismatch: cannot find operator
 
@@ -84,8 +84,8 @@ attribute<float32> density (province) := inhabitants / surface;
 
 ```
 div Error: Cannot find operator for these arguments:
-arg1 of type DataItem<UInt32>
-arg2 of type DataItem<Float32>
+arg1 of type DataItem<uint32>
+arg2 of type DataItem<float32>
 Possible cause: argument type mismatch. Check the types of the used arguments.
 ```
 
@@ -110,7 +110,7 @@ parameter<meter> total_distance := sum(city/dist);   // sum of km values is in k
 the item fails with a message of this form (both units are shown with their full name, metric and value type):
 
 ```
-Values mismatch between the specified ValuesUnit (...) and
+Values mismatch between the specified noncategorical ValuesUnit (...) and
 the values unit of the calculation results (...) (incompatible Metrics)
 ```
 
