@@ -49,6 +49,6 @@ The Academy is structured so that you build up knowledge module by module. You c
 * Modules 8 and 9 are final exercises: two realistic capstone cases (Deltares, and extending the land-use model for a client) in which you combine everything you learned.
 * Module 10 shows how to leave the ready-made exercises behind and start your own project from scratch.
 
-The Deepening section contains supplementary material on specific topics, such as building your own network dataset, understanding performance and memory, and comparing a Python and a GeoDMS implementation of the same calculation.
+The Deepening section contains supplementary material on specific topics, such as building your own network dataset, understanding performance and memory, comparing a Python and a GeoDMS implementation of the same calculation, and setting up a discrete land-use allocation.
 
 ---
