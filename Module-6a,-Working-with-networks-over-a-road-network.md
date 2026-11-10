@@ -4,13 +4,13 @@
 
 ## introduction
 
-In this module, we will use the OpenStreetMap network and population data and Dutch intercity train stations, to calculate the number of people that can be reached within a set amount of time by car from each intercity train station. However, first, we must prepare the network since the downloaded OSM is just a set of lines with a typology. We must make sure that the network is connected and, therefore, we connect the origin and destination point sets to the network. For this purpose, we use a script that is quite extensive but necessary. In this section, you will build the script needed, and be guided through the more complex aspects of the script. In that way, you will be able to understand the different steps and begin to understand the GeoDMS logic behind it.
+In this module, we will use the OpenStreetMap road network, population data and the train stations of the province of Utrecht, to calculate the number of people that can be reached within a set amount of time by car from each station. However, first, we must prepare the network since the downloaded OSM is just a set of lines with a typology. We must make sure that the network is connected and, therefore, we connect the origin and destination point sets to the network. For this purpose, we use a script that is quite extensive but necessary. In this section, you will build the script needed, and be guided through the more complex aspects of the script. In that way, you will be able to understand the different steps and begin to understand the GeoDMS logic behind it.
 
 Before we begin, if you haven't downloaded the configuration yet, you can find it [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip). Open the configuration *GeoDMS_Academy-main/networks_car/cfg/exercise.dms*. The worked-out answer is *GeoDMS_Academy-main/networks_car/cfg/result.dms*.
 
 ## adding data
 
-For this example, we will calculate the number of people that can be reached within a set amount of time by car from each intercity train station. For that, we need several components: a point data set containing intercity train stations, a point set with population data, and an arc data set of a car network.
+For this example, we will calculate the number of people that can be reached within a set amount of time by car from each train station. For that, we need several components: a point data set containing train stations, a point set with population data, and an arc data set of a car network. All three cover the province of Utrecht.
 
 Go to the configuration file. Here, you'll see an empty SourceData container in which you will create three units: *Inhabitants*, *Train_stations*, and *Car_network.* All three are read from a GeoPackage with the StorageType *gdal.vect*. If you are not sure how to configure this, look at [[Module 2, Loading and storing data sources]].
 
@@ -19,7 +19,7 @@ Go to the configuration file. Here, you'll see an empty SourceData container in 
     2.  *Inhabitants_2019*, the number of inhabitants in 2019, with an [int32](https://github.com/ObjectVision/GeoDMS/wiki/Int32) [Value Type](https://github.com/ObjectVision/GeoDMS/wiki/Value-type).
     3.  *label*, with a String Value Type.
     4.  *name*, with a String Value Type and the expression *label* (this is not strictly necessary, but the conversion of the OD matrix to a wide format further on uses the *name* of the origins and destinations).
-2.  *Train_stations*, pointset in GeoPackage format, located at %ProjDir%/Data/IC_Stations_2019.gpkg
+2.  *Train_stations*, pointset in GeoPackage format, located at %ProjDir%/Data/Train_stations_2019.gpkg
     1.  *geometry*, with a rdc ValuesUnit.
     2.  *label*, with a [String](https://github.com/ObjectVision/GeoDMS/wiki/String) Value Type.
     3.  *name*, with a String Value Type and the expression *label*.
@@ -134,7 +134,7 @@ And then we sum the number of inhabitants reached from each origin point, by sum
 attribute<int32> Inhabitants_org (org) := sum(Inhabitants, OrgZone_rel);
 ```
 
-In the GeoDMS GUI, double-click on this last item (Inhabitants_org). The first time, the calculation will probably take a few minutes, most of it for connecting the points to the network, and then it shows for each train station the number of people that can be reached by car within a 30-minute drive. If you are knowledgeable about Dutch topography/infrastructure, you can assess whether the outcome seems plausible. Keep in mind that the car network of this exercise only covers an area of about 60 by 50 km around Utrecht, while the train stations and population points cover the whole country. Points outside that area are connected to the edge of the network by long straight links, so only the 11 stations in or near that area reach any inhabitants within 30 minutes.
+In the GeoDMS GUI, double-click on this last item (Inhabitants_org). After a few seconds, it shows for each train station the number of people that can be reached by car within a 30-minute drive. If you are knowledgeable about Dutch topography/infrastructure, you can assess whether the outcome seems plausible. Keep in mind that the network and the population points of this exercise cover only the province of Utrecht, so stations near its edge, such as Rhenen and Abcoude, reach fewer people than they would in a national network. And look at Hoevelaken, right next to Amersfoort: it reaches nobody. The template connects every point to its nearest road, and for this station that is the A1 motorway, 31 m away, while the nearest ordinary road is 78 m away. In reality you can only get on a motorway at a junction. How would you change the template to prevent such connections?
 
 ## Calculating other impedance applications
 
@@ -142,11 +142,11 @@ There are many other applications for the impedance algorithm available within G
 
 ### Full OD matrix
 
-For the next analysis, we will calculate a full origin-destination matrix. So, the travel time from each origin to each destination. For this, we use the same inputs as before. Remember that if we want to have the travel time from each origin to each destination, the output is quickly going to explode in size. In this case, we have 57 train stations and 54,211 population points. So that results in 57 \* 54,211 = 3,090,027 origin-destination-pairs.
+For the next analysis, we will calculate a full origin-destination matrix. So, the travel time from each origin to each destination. For this, we use the same inputs as before. Remember that if we want to have the travel time from each origin to each destination, the output is quickly going to explode in size. In this case, we have 33 train stations and 3,024 population points. So that results in 33 \* 3,024 = 99,792 origin-destination-pairs.
 
-The [impedance options](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-options) that we will use for this application are slightly different than in the previous assignment. We omit the *cut* option since we want to know the travel time to each destination regardless of how long it will take. And we add the output option *impedance* to *od*. Configure the rest yourself and see if you get what we need! The route search itself takes only a few seconds; most of the waiting time is again the calculation of the network, if it has to be done again.
+The [impedance options](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-options) that we will use for this application are slightly different than in the previous assignment. We omit the *cut* option since we want to know the travel time to each destination regardless of how long it will take. And we add the output option *impedance* to *od*. Configure the rest yourself and see if you get what we need! Like the previous one, this calculation takes only a few seconds.
 
-By now, it should have created three attributes: *impedance, OrgZone_rel,* and *DstZone_rel.* As mentioned earlier, we now have over 3 million rows of information. This is not very convenient, and if you have experience with OD matrices, you are probably more interested in data in a *wide format* instead of the now-displayed *long format*. So, let's convert it to something more usable that can also be exported to other applications. To see how that can be achieved, look at [convert long to wide format](https://github.com/ObjectVision/GeoDMS/wiki/Convert-OD-long-to-wide-format).
+By now, it should have created three attributes: *impedance, OrgZone_rel,* and *DstZone_rel.* As mentioned earlier, we now have almost 100,000 rows of information. This is not very convenient, and if you have experience with OD matrices, you are probably more interested in data in a *wide format* instead of the now-displayed *long format*. So, let's convert it to something more usable that can also be exported to other applications. To see how that can be achieved, look at [convert long to wide format](https://github.com/ObjectVision/GeoDMS/wiki/Convert-OD-long-to-wide-format).
 
 With the GeoDMS, many OD matrices have been calculated; a nice example is the PC4 travel time matrix for Nederland van Boven (VPRO).
 
@@ -190,7 +190,7 @@ The last step is to relate this per-node result back to our population points, u
 attribute<s> TraveltimeToNearestDest_perDest (dest) := TraveltimeToNearestDest[NetworkSpec/OrgToDest/nr_destNode];
 ```
 
-Double-click on this item and check the result in the map view: for each population point, the car travel time to the nearest intercity train station. For more background on this application, see [Impedance example origin to nearest destination](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-example-origin-to-nearest-destination).
+Double-click on this item and check the result in the map view: for each population point, the car travel time to the nearest train station. For more background on this application, see [Impedance example origin to nearest destination](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-example-origin-to-nearest-destination).
 
 The result configuration goes one step further, as an extra, in the container *Dijkstra_nearest/Interpolate*. It sums the travel times and the number of population points per cell of a 500 m grid (*Geography/grid_500m*), spreads both sums over the neighbouring cells with the [potential](https://github.com/ObjectVision/GeoDMS/wiki/Potential) function, with a weight that decreases to zero at 5 km, and divides the two. The result, *Interpolated*, is a map of the travel time to the nearest station that also covers the cells between the population points. Grids and *potential* are explained in [[Module 5, Basic analyses with grid data]].
 
