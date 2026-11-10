@@ -4,7 +4,7 @@
 
 ## introduction
 
-In the previous module, we learned about relations between domain units. A special and very common use of relations is **classification**: relating a numeric attribute to a small set of classes. The result — a classified thematic map — is one of the most common outputs of a GeoDMS model.
+In the previous module, we learned about relations between domain units. A special and very common use of relations is **classification**: relating a numeric attribute to a small set of classes. The result, a classified thematic map, is one of the most common outputs of a GeoDMS model.
 
 > *Classifying data in the GeoDMS means relating a numeric attribute to a class unit via a class breaks attribute. Each value in the original domain is assigned to a class based on where it falls between the class breaks.*
 
@@ -53,7 +53,7 @@ attribute<province_size> size_rel (province) :=
     classify(inhabitants, province_size/ClassBreaks);
 ```
 
-This creates a new attribute `size_rel` in the `province` domain. Its values are index numbers into the `province_size` class unit — in effect, a relation from `province` to `province_size`. When this attribute is displayed in a map view, the GeoDMS uses the `BrushColor` defined in `province_size` to colour each province.
+This creates a new attribute `size_rel` in the `province` domain. Its values are index numbers into the `province_size` class unit; in effect, a relation from `province` to `province_size`. When this attribute is displayed in a map view, the GeoDMS uses the `BrushColor` defined in `province_size` to colour each province.
 
 Note: `(.)` in a domain specification refers to the parent item of the current item as the domain unit. You may encounter this in nested configurations where the parent unit is the implied domain.
 
@@ -95,9 +95,9 @@ Visualisation styles differ for point, arc, polygon, and grid data. It is import
 
 Class units and code units both serve as the basis for thematic maps, but they are used for different kinds of data.
 
-**Class units** (with a `ClassBreaks` attribute) are for **numeric data** that is classified into ranges — such as population, income, or distance. The number of classes is chosen by the modeller.
+**Class units** (with a `ClassBreaks` attribute) are for **numeric data** that is classified into ranges, such as population, income, or distance. The number of classes is chosen by the modeller.
 
-**Code units** define the **unique occurrences of categorical data** — such as energy labels (A through G), land-use types, or road categories. Each code is a distinct category, not a range.
+**Code units** define the **unique occurrences of categorical data**, such as energy labels (A through G), land-use types, or road categories. Each code is a distinct category, not a range.
 
 An example of a code unit for energy labels:
 

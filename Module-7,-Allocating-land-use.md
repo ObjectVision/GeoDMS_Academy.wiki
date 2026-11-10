@@ -2,7 +2,7 @@
 
 *learning objective: How to use the GeoDMS to allocate land use*
 
-### Land Use Scanner – demo version
+### Land Use Scanner, demo version
 
 The Land Use Scanner Student Edition provides an example model configuration and geographic data. It allows you to experiment with land-use modelling. It contains an assignment that serves as a first introduction to the modelling environment used at various research institutes worldwide to support spatial planning.
 

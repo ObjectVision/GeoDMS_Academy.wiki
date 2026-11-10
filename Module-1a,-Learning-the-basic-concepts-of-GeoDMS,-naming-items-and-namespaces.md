@@ -34,7 +34,7 @@ attribute<float32> surface_area (province);
 attribute<float32> surfaceArea  (province);
 ```
 
-The syntax rules above are required — violations cause errors. Most other naming guidance is a convention.
+The syntax rules above are required: violations cause errors. Most other naming guidance is a convention.
 
 *Reading tip: for more information, see [naming conventions](https://geodms.nl/docs/naming-conventions.html)*
 
@@ -65,7 +65,7 @@ The errors are intentional. You are asked to fix the following two issues:
 1. **Naming conventions**: some tree item names in the configuration do not follow the naming conventions. Identify and correct them.
 2. **Reference errors**: some items refer to other items using incorrect paths or names. Resolve the red items by correcting the references.
 
-Try to solve these yourself first. The reference solution is available in *result.dms* in the same `cfg` subfolder — it shows one possible correct implementation. Other valid solutions exist.
+Try to solve these yourself first. The reference solution is available in *result.dms* in the same `cfg` subfolder; it shows one possible correct implementation. Other valid solutions exist.
 
 ---
 

@@ -19,7 +19,7 @@ For example, suppose you have municipalities and provinces as two domain units. 
 | Utrecht | 4 (Utrecht) |
 | Eindhoven | 6 (Noord-Brabant) |
 
-The **values unit** of the relation is the domain unit being pointed to — in this case `province`. The **domain unit** of the relation is the source domain — `municipality`.
+The **values unit** of the relation is the domain unit being pointed to, in this case `province`. The **domain unit** of the relation is the source domain, `municipality`.
 
 This leads to the definition:
 
@@ -46,7 +46,7 @@ attribute<municipality> municipality_rel (neighbourhood) :=
 
 **2. Based on a geographic relationship**
 
-For spatial joins — for example, finding which province each municipality centroid falls in — use [point_in_polygon](https://geodms.nl/docs/point_in_polygon.html):
+For spatial joins, for example to find the province in which each municipality centroid falls, use [point_in_polygon](https://geodms.nl/docs/point_in_polygon.html):
 
 ```
 attribute<province> province_rel (municipality) :=
@@ -64,7 +64,7 @@ attribute<size_class> size_class_rel (province) :=
 
 This connects `province` to `size_class` based on which class each province's population falls into. Classifications are covered in detail in [Module 1d](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-1d,-Learning-the-basic-concepts-of-GeoDMS,-classifying-and-visualising-data).
 
-Other GeoDMS functions also produce relations — see the documentation of individual functions for their signatures.
+Other GeoDMS functions also produce relations; see the documentation of individual functions for their signatures.
 
 ## how to use a relation
 
@@ -72,7 +72,7 @@ Once you have a relation, you can use it in two main ways:
 
 **Lookup: bringing an attribute from one domain to another**
 
-The `[]` operator performs an index [lookup](https://geodms.nl/docs/lookup.html) — it maps a value from domain B to each element of domain A using the relation:
+The `[]` operator performs an index [lookup](https://geodms.nl/docs/lookup.html): it maps a value from domain B to each element of domain A using the relation:
 
 ```
 // For each municipality, look up the province name:
@@ -82,7 +82,7 @@ attribute<string> province_name (municipality) :=
 
 Read this as: "for each municipality, take the index stored in `province_rel` and use it to look up the corresponding value from `province/name`".
 
-You also see this pattern when working with selections. Selection functions create a new (smaller) domain unit and produce an `org_rel` attribute — a relation from the selection back to the original domain:
+You also see this pattern when working with selections. Selection functions create a new (smaller) domain unit and produce an `org_rel` attribute: a relation from the selection back to the original domain:
 
 ```
 // select only provinces with more than 1 million inhabitants:
@@ -94,14 +94,14 @@ attribute<string> name (large_province) := province/name[large_province/org_rel]
 
 **Aggregation: computing group statistics**
 
-Relations also enable aggregation — computing a summary value per group. For example, summing the number of inhabitants per province, given neighbourhood-level data:
+Relations also enable aggregation: computing a summary value per group. For example, summing the number of inhabitants per province, given neighbourhood-level data:
 
 ```
 attribute<nr_inh> total_inhabitants (province) :=
     sum(neighbourhood/inhabitants, neighbourhood/province_rel);
 ```
 
-The second argument to `sum` is the relation — it tells the GeoDMS which province each neighbourhood belongs to.
+The second argument to `sum` is the relation: it tells the GeoDMS which province each neighbourhood belongs to.
 
 ![ezgif com-animated-gif-maker](https://github.com/user-attachments/assets/ecb6573e-2e6c-404e-88ae-a941e54e1bda)
 
@@ -116,7 +116,7 @@ In this exercise, you will create a relation between two postcode domain units a
 
 Work through the following steps:
 
-1. Create a new attribute with the first two characters of each PC4 code — this is the PC2 code for each point.
+1. Create a new attribute with the first two characters of each PC4 code; this is the PC2 code for each point.
 2. Use the [unique](https://geodms.nl/docs/unique.html) operator to create a new domain unit `PC2_Points` from the unique PC2 values. `unique` takes an attribute and returns a new domain unit containing each distinct value exactly once, along with a `values` attribute holding those values.
 3. Create a relation `PC2_Points_rel` from the `PC4_points` domain to the new `PC2_Points` domain using [rlookup](https://geodms.nl/docs/rlookup.html).
 4. Count the number of PC4 points per PC2 point using [sum](https://geodms.nl/docs/sum.html) or [count](https://geodms.nl/docs/count.html) with the relation.

@@ -1,4 +1,4 @@
-# GeoDMS Academy — Closing exercise
+# GeoDMS Academy: closing exercise
 ## Flood hazard analysis per dike ring area
 
 ---
@@ -30,11 +30,11 @@ Open `exercise.dms` in the GeoDMS GUI and explore the source data before writing
 
 - Open `SourceData/DijkringGebied` in a map view. How many dike ring areas are there?
 - Open `SourceData/Overstromingsgevaarzonering` in a map view. What does the spatial pattern look like?
-- Look at the `Classifications/OverstromingsgevaarzoneringK` container. Notice the `V` sub-container — this is itself a `for_each` that creates named references to each class index. This is why you can write `Classifications/OverstromingsgevaarzoneringK/V/Zeer_gevaarlijk` as a typed index instead of `5[OverstromingsgevaarzoneringK]`.
+- Look at the `Classifications/OverstromingsgevaarzoneringK` container. Notice the `V` sub-container: this is itself a `for_each` that creates named references to each class index. This is why you can write `Classifications/OverstromingsgevaarzoneringK/V/Zeer_gevaarlijk` as a typed index instead of `5[OverstromingsgevaarzoneringK]`.
 
 ---
 
-### Task 1 — Total area per dike ring  *(Module 2 + 1c)*
+### Task 1: Total area per dike ring  *(Module 2 + 1c)*
 
 In `Analyse/Dijkringen`, calculate the total area of each dike ring in **km²**.
 
@@ -50,9 +50,9 @@ Open `Dijkringen` in a table view. Which dike ring area is the largest?
 
 ---
 
-### Task 2 — Hazard class area for one class  *(Module 1c)*
+### Task 2: Hazard class area for one class  *(Module 1c)*
 
-Calculate the area (in m²) and the **share** (fraction 0–1) of one hazard class of your choice within each dike ring. The skeleton shows this for `Zeer_gevaarlijk` — use a different class.
+Calculate the area (in m²) and the **share** (fraction 0–1) of one hazard class of your choice within each dike ring. The skeleton shows this for `Zeer_gevaarlijk`; use a different class.
 
 Tip: to select cells of a specific class, use a boolean condition:
 ```
@@ -61,7 +61,7 @@ SourceData/Overstromingsgevaarzonering == Classifications/Overstromingsgevaarzon
 
 ---
 
-### Task 3 — Classification and map  *(Module 1d)*
+### Task 3: Classification and map  *(Module 1d)*
 
 Define a class unit `RiskClass` that classifies dike rings by their share of the "Gevaarlijk" or "Zeer_gevaarlijk" class into four or five meaningful categories.
 
@@ -71,7 +71,7 @@ Which dike ring areas stand out?
 
 ---
 
-### Task 4 — Template: one analysis for all classes  *(Module 3, steps 1–2)*
+### Task 4: Template: one analysis for all classes  *(Module 3, steps 1–2)*
 
 The calculation of area + share is identical for every hazard class. Only the class index differs.
 
@@ -83,7 +83,7 @@ The calculation of area + share is identical for every hazard class. Only the cl
 
 ---
 
-### Task 5 — for_each: generate all six analyses automatically  *(Module 3, step 3)*
+### Task 5: for_each: generate all six analyses automatically  *(Module 3, step 3)*
 
 The `Classifications/OverstromingsgevaarzoneringK` unit already has:
 - a `name` attribute with the six class names
@@ -95,7 +95,7 @@ The result should be a container `HazardByClass` with six sub-containers, one pe
 
 ---
 
-### Task 6 — Weighted risk score  *(Advanced)*
+### Task 6: Weighted risk score  *(Advanced)*
 
 Using the six shares from Task 5, calculate a single **weighted risk score** per dike ring:
 
@@ -114,7 +114,7 @@ Rank the dike rings by risk score. Which three are most at risk?
 
 ---
 
-### Task 7 — Selection  *(Advanced, Module 1c)*
+### Task 7: Selection  *(Advanced, Module 1c)*
 
 Select only the dike rings where the combined share of "Gevaarlijk" and "Zeer_gevaarlijk" exceeds 15%. Use `select_with_org_rel` and bring the geometry and risk score to the selection domain.
 
@@ -122,7 +122,7 @@ How many dike rings meet this threshold?
 
 ---
 
-### Task 8 — Export  *(Advanced, Module 2b)*
+### Task 8: Export  *(Advanced, Module 2b)*
 
 Export the dike ring results to a shapefile or GeoPackage. Include at minimum:
 - the geometry

@@ -22,10 +22,10 @@ Data items in the GeoDMS are either **attributes** or **parameters**.
 
 An **attribute** describes a property of a set of entities. Think of a table: the rows represent the entities, and each column is an attribute. Each attribute therefore has:
 
-* a **[domain unit](https://geodms.nl/docs/domain-unit.html)**: the entity set (the table). For example, a dataset of the 12 Dutch provinces. This domain unit defines how many rows there are and their order. Each attribute of this domain unit describes a property of each province — its name, population, surface area, or geometry.
-* a **[values unit](https://geodms.nl/docs/values-unit.html)**: defines how to interpret the values of the attribute — the value type (e.g. integer, string, coordinates) and optionally a metric (e.g. metres, euros).
+* a **[domain unit](https://geodms.nl/docs/domain-unit.html)**: the entity set (the table). For example, a dataset of the 12 Dutch provinces. This domain unit defines how many rows there are and their order. Each attribute of this domain unit describes a property of each province: its name, population, surface area, or geometry.
+* a **[values unit](https://geodms.nl/docs/values-unit.html)**: defines how to interpret the values of the attribute: the value type (e.g. integer, string, coordinates) and optionally a metric (e.g. metres, euros).
 
-A **parameter** is a data item with exactly one value — in effect a domain unit of one row. No domain unit needs to be configured for a parameter.
+A **parameter** is a data item with exactly one value, in effect a domain unit of one row. No domain unit needs to be configured for a parameter.
 
 The following example shows four attributes for a province domain unit. Note that `nr_inh` and `m2` are user-defined values units (covered in detail in [Module 1b](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-1b,-Learning-the-basic-concepts-of-GeoDMS,-understanding-units)):
 
@@ -40,7 +40,7 @@ The keyword `poly` in the last line tells the GeoDMS that the coordinates in `ge
 
 ## structuring items
 
-GeoDMS configurations quickly grow to include many data items. To keep them organised, the GeoDMS uses [containers](https://geodms.nl/docs/container.html) and [units](https://geodms.nl/docs/unit.html) as structuring items — comparable to folders on disk.
+GeoDMS configurations quickly grow to include many data items. To keep them organised, the GeoDMS uses [containers](https://geodms.nl/docs/container.html) and [units](https://geodms.nl/docs/unit.html) as structuring items, comparable to folders on disk.
 
 When you open the [GeoDMS GUI](https://geodms.nl/docs/user-guide-geodms-gui.html), the tree view on the left shows all items in this hierarchical structure, much like Windows Explorer.
 
@@ -102,7 +102,7 @@ attribute<nr_inh> inhabitants_const (province) := const(100[nr_inh], province);
 parameter<float32> population_density_max := max(inhabitants / surface);
 ```
 
-In the first example, `[nr_inh]` is a shorthand for the [value](https://geodms.nl/docs/value.html) function — it converts the source attribute to the values unit `nr_inh`. This kind of unit conversion is explained in detail in Module 1b.
+In the first example, `[nr_inh]` is a shorthand for the [value](https://geodms.nl/docs/value.html) function: it converts the source attribute to the values unit `nr_inh`. This kind of unit conversion is explained in detail in Module 1b.
 
 In the second example, `const(100[nr_inh], province)` produces the value `100 nr_inh` for every province.
 
@@ -128,10 +128,10 @@ In this exercise, you will make calculations on attributes of the same domain.
 
 * Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip it to a project folder such as *C:/prj/GeoDMSAcademy*.
 * Open *exercise.dms* (in the `GeoDMS_Academy-main/basics_single_domain/cfg` subfolder) in a text editor.
-* Note that you do not need to understand how the source data is read yet — this is covered in [Module 2](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2,-Loading-and-storing-data-sources).
+* Note that you do not need to understand how the source data is read yet; this is covered in [Module 2](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2,-Loading-and-storing-data-sources).
 * In the `Results` container, add the following attributes:
 
-  1. The number of capitals per province — always the value `1` for each province.
+  1. The number of capitals per province, which is always the value `1` for each province.
   2. A province code: the first two characters of each province name, in uppercase. Tip: see [string functions](https://geodms.nl/docs/string-functions.html).
   3. A boolean indicating whether a province has more than 1 million inhabitants.
   4. The population density per province in inhabitants per km². Tip: use the [area](https://geodms.nl/docs/area.html) function.

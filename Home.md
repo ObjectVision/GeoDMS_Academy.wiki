@@ -25,7 +25,7 @@ Coming from Python and wondering whether to build your model in GeoDMS at all? R
 
 ## how does it work?
 
-Working with the GeoDMS involves two tools used side by side: the **[GeoDMS GUI](https://geodms.nl/docs/user-guide-geodms-gui.html)** and a **text editor**. In the GUI you navigate the tree of results, inspect data and maps, and trigger calculations. In the text editor you write and edit **configuration files** — plain text files (`.dms`) that describe your data sources, calculation rules and visualisation settings. Everything in the GeoDMS is scripted: there are no point-and-click analysis menus.
+Working with the GeoDMS involves two tools used side by side: the **[GeoDMS GUI](https://geodms.nl/docs/user-guide-geodms-gui.html)** and a **text editor**. In the GUI you navigate the tree of results, inspect data and maps, and trigger calculations. In the text editor you write and edit **configuration files**: plain text files (`.dms`) that describe your data sources, calculation rules and visualisation settings. Everything in the GeoDMS is scripted: there are no point-and-click analysis menus.
 
 This Academy teaches you how to read, understand and write these configuration files, from first principles to advanced techniques.
 
@@ -34,7 +34,7 @@ This Academy teaches you how to read, understand and write these configuration f
 The Academy is structured so that you build up knowledge module by module. You can work through it front to back, or jump to a specific topic if you already have some experience.
 
 * **Module 0** gets you set up: installing the software, opening your first configuration, and configuring your editor.
-* **Module 1** introduces the core concepts of the GeoDMS language through four sub-modules:
+* **Module 1** introduces the core concepts of the GeoDMS language through five sub-modules:
   * **1a** covers item naming and the namespace concept
   * **1b** explains the unit system (value types and metrics)
   * **1c** shows how to work across multiple domain units using relations, lookups and aggregations
