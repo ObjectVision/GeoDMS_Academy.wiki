@@ -162,7 +162,7 @@ Instead of looking at the travel time to multiple destinations, we may also be i
 
 Instead of using the *impedance_matrix*, we now use the *impedance_table* variant. This variant differs from the matrix variants in two ways (see [Impedance functions](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-functions)):
 
-1.  All startPoints are considered to belong to a **single** origin zone.
+1.  All startPoints are considered to belong to a single origin zone.
 2.  The result is not a unit with od-pairs, but a single [attribute](https://github.com/ObjectVision/GeoDMS/wiki/Attribute): for each node in the network, it contains the impedance of the shortest route from the *nearest* startPoint.
 
 That is exactly what we need here, with one twist: we configure the *train stations* as the startPoints. Since our network is bidirectional (apart from the motorways, which the *link_flag* argument takes care of), the travel time from the nearest station to a node is the same as the travel time from that node to the nearest station.

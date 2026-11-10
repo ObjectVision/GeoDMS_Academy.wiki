@@ -6,11 +6,11 @@
 
 This module covers the core spatial operations you will use in almost every GeoDMS project that involves vector data. Before diving in, it helps to understand the three conceptually distinct things you can do with vector data in GeoDMS:
 
-**Selections** filter a domain to a subset based on an attribute condition. The geometry is not involved; only attribute values determine which rows are kept.
+Selections filter a domain to a subset based on an attribute condition. The geometry is not involved; only attribute values determine which rows are kept.
 
-**Spatial relations** use geometry to link two domain units. The result is a relation attribute, just like the code-based relations from Module 1c, but now derived from the spatial position of features rather than from a shared key.
+Spatial relations use geometry to link two domain units. The result is a relation attribute, just like the code-based relations from Module 1c, but now derived from the spatial position of features rather than from a shared key.
 
-**Geometry operations** create or transform geometries: buffers, unions, intersections, differences, simplifications. These produce new geometries as their output.
+Geometry operations create or transform geometries: buffers, unions, intersections, differences, simplifications. These produce new geometries as their output.
 
 All examples in this module use the same datasets introduced in Module 2A, with the names of its reference solution: `NS_station` (train stations, points, from `NS_stations_2019_RD.shp`), `motorway` (motorways, arcs, from `OSM_Motorways_NL.shp`), and `Corop` (COROP regions, polygons, from `CBS_COROP_2012.shp`). Data is assumed to be in the Dutch national coordinate system [RD New (EPSG:28992)](https://epsg.io/28992), with the `rdc` coordinate unit. In this module `rdc` is a `dpoint` unit (float64 coordinates), because the `geos_` functions work on dpoint, and the values units `m`, `m2` and `km2` are defined in the `Units` container.
 
@@ -46,7 +46,7 @@ Note that `select_with_org_rel` does not automatically copy any attributes to th
 unit<uint32> stations_NL := select_with_attr_by_cond(NS_station, NS_station/Land == 'NL');
 ```
 
-All subitems of `NS_station` that share its domain become subitems of `stations_NL` automatically. The tradeoff is that this function does **not** produce an `org_rel`, so you cannot easily look up additional attributes from the original domain afterwards.
+All subitems of `NS_station` that share its domain become subitems of `stations_NL` automatically. The tradeoff is that this function does not produce an `org_rel`, so you cannot easily look up additional attributes from the original domain afterwards.
 
 **When to use which:**
 
@@ -136,7 +136,7 @@ attribute<m> road_length_m (motorway) := arc_length(motorway/geometry);
 
 ### centroid and centroid_or_mid
 
-`centroid(polygon_attribute)` returns the geometric centre of mass of each polygon as a point. For convex polygons this always falls inside the polygon. For concave or U-shaped polygons, the centroid can fall **outside** the polygon boundary, which causes problems if you subsequently use the centroid in a `point_in_polygon` call.
+`centroid(polygon_attribute)` returns the geometric centre of mass of each polygon as a point. For convex polygons this always falls inside the polygon. For concave or U-shaped polygons, the centroid can fall outside the polygon boundary, which causes problems if you subsequently use the centroid in a `point_in_polygon` call.
 
 `centroid_or_mid(polygon_attribute)` solves this: it returns the centroid if it lies within the polygon, otherwise it returns a guaranteed interior point:
 
@@ -365,11 +365,11 @@ The following functions are related but not covered in detail here:
 
 Work through the following exercises:
 
-1. **Selection**: select all COROP regions whose area exceeds 1000 km². Compute the area first using `area`, then apply `select_with_org_rel`. How many regions remain? Before you compare against 1000, check your units: open the area attribute in the [Detail Pages](https://github.com/ObjectVision/GeoDMS/wiki/Detail-pages) and verify that its values unit is `km2`, with the metric mega m² (a million m²), not m². Comparing the m² attribute against a bare 1000.0 keeps every region, and the metric on the generic tab is the fastest way to spot that.
-2. **Spatial relation**: use `point_in_polygon` to find the COROP region for each train station. Then aggregate: count the number of stations per COROP region using `sum` and a constant attribute. The file also holds stations abroad; for those `point_in_polygon` results in null.
-3. **Constructing geometry**: the CSV file `pc4_points.csv` in the `data` subfolder of this module has the centre point of each four-digit postcode area, in the columns `x_rd` and `y_rd` (taken from `pc4_xy_tm2020.shp` of Module 1c). Use `point_xy` to add a geometry attribute to `SourceData/pc4_points`, then map the points in the GUI.
-4. **Buffer and overlay**: create a 5 km buffer around each train station. Use `point_in_polygon` to find which COROP region each buffer centroid falls in (use `centroid_or_mid` on the buffer geometry). Compare this with the direct `point_in_polygon` result from exercise 2.
-5. **Dissolve**: merge all COROP regions that belong to the same province into a single province polygon using `geos_union_polygon`. Relate each COROP region to its province first, as in the dissolve example above. Visualise the result alongside the original COROP boundaries.
+1. Selection: select all COROP regions whose area exceeds 1000 km². Compute the area first using `area`, then apply `select_with_org_rel`. How many regions remain? Before you compare against 1000, check your units: open the area attribute in the [Detail Pages](https://github.com/ObjectVision/GeoDMS/wiki/Detail-pages) and verify that its values unit is `km2`, with the metric mega m² (a million m²), not m². Comparing the m² attribute against a bare 1000.0 keeps every region, and the metric on the generic tab is the fastest way to spot that.
+2. Spatial relation: use `point_in_polygon` to find the COROP region for each train station. Then aggregate: count the number of stations per COROP region using `sum` and a constant attribute. The file also holds stations abroad; for those `point_in_polygon` results in null.
+3. Constructing geometry: the CSV file `pc4_points.csv` in the `data` subfolder of this module has the centre point of each four-digit postcode area, in the columns `x_rd` and `y_rd` (taken from `pc4_xy_tm2020.shp` of Module 1c). Use `point_xy` to add a geometry attribute to `SourceData/pc4_points`, then map the points in the GUI.
+4. Buffer and overlay: create a 5 km buffer around each train station. Use `point_in_polygon` to find which COROP region each buffer centroid falls in (use `centroid_or_mid` on the buffer geometry). Compare this with the direct `point_in_polygon` result from exercise 2.
+5. Dissolve: merge all COROP regions that belong to the same province into a single province polygon using `geos_union_polygon`. Relate each COROP region to its province first, as in the dissolve example above. Visualise the result alongside the original COROP boundaries.
 
 The reference solution is in `result.dms` in the same `cfg` subfolder: the code examples of this page are in its container `Analysis`, the answers to the exercises in `Exercises`.
 

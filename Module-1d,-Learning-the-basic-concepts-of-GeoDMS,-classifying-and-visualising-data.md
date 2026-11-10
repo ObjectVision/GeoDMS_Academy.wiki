@@ -4,7 +4,7 @@
 
 ## introduction
 
-In the previous module, we learned about relations between domain units. A special and very common use of relations is **classification**: relating a numeric attribute to a small set of classes. The result, a classified thematic map, is one of the most common outputs of a GeoDMS model.
+In the previous module, we learned about relations between domain units. A special and very common use of relations is classification: relating a numeric attribute to a small set of classes. The result, a classified thematic map, is one of the most common outputs of a GeoDMS model.
 
 > *Classifying data in the GeoDMS means relating a numeric attribute to a class unit via a class breaks attribute. Each value in the original domain is assigned to a class based on where it falls between the class breaks.*
 
@@ -38,7 +38,7 @@ Some characteristics of a class unit:
 
 * The value type is usually `uint8`, as the number of classes is typically less than 256.
 * The number of rows is explicitly configured with `nrofrows` or a `range` function.
-* A `ClassBreaks` attribute defines the **lower bound** of each class. The upper bound is the lower bound of the next class. The last class has an open upper end.
+* A `ClassBreaks` attribute defines the lower bound of each class. The upper bound is the lower bound of the next class. The last class has an open upper end.
 * The `DialogType = "Classification"` property marks this as the classification attribute.
 * One or more visualisation style attributes (`BrushColor`, `PenColor`, `SymbolColor`, etc.) are configured for the class unit. See [visualisation styles](https://geodms.nl/docs/visualisation-style.html) for a complete overview.
 
@@ -95,9 +95,9 @@ Visualisation styles differ for point, arc, polygon, and grid data. It is import
 
 Class units and code units both serve as the basis for thematic maps, but they are used for different kinds of data.
 
-**Class units** (with a `ClassBreaks` attribute) are for **numeric data** that is classified into ranges, such as population, income, or distance. The number of classes is chosen by the modeller.
+Class units (with a `ClassBreaks` attribute) are for numeric data that is classified into ranges, such as population, income, or distance. The number of classes is chosen by the modeller.
 
-**Code units** define the **unique occurrences of categorical data**, such as energy labels (A through G), land-use types, or road categories. Each code is a distinct category, not a range.
+Code units define the unique occurrences of categorical data, such as energy labels (A through G), land-use types, or road categories. Each code is a distinct category, not a range.
 
 An example of a code unit for energy labels:
 
@@ -127,8 +127,8 @@ attribute<EnergyLabel> energy_label_rel (vbo) :=
 In the exercise configuration (`GeoDMS_Academy-main/basics_classify_and_visualise/cfg/exercise.dms`), configure the following:
 
 1. A `province_size` class unit with 4 classes of your choice. Configure both `ClassBreaks` and `BrushColor`.
-2. Use **option 1** (`classify`) to create a classified thematic map of `inwoners`.
-3. Use **option 2** (`cdf`) to achieve the same result without an explicit relation.
+2. Use option 1 (`classify`) to create a classified thematic map of `inwoners`.
+3. Use option 2 (`cdf`) to achieve the same result without an explicit relation.
 4. Configure code units for the `landsdeelc` and `ligging` attributes. Tip: the [unique](https://geodms.nl/docs/unique.html) function shows which codes occur in the data; configure these codes explicitly in a code unit with `nrofrows`, add `BrushColor` and `Label`, and relate the data to it with `rlookup`.
 
 Open the results in the GeoDMS GUI and compare the two classification options in a map view.

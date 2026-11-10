@@ -83,7 +83,7 @@ Parquet is also the recommended format for exchanging tabular data with Python (
 
 ## spatial data: vector
 
-Spatial data comes in two fundamental types: **vector** and **grid**. Vector data stores explicit coordinates in a feature attribute; grid data uses a two-dimensional domain where each cell has an implicit position.
+Spatial data comes in two fundamental types: vector and grid. Vector data stores explicit coordinates in a feature attribute; grid data uses a two-dimensional domain where each cell has an implicit position.
 
 ### shapefiles and other vector formats
 
@@ -99,7 +99,7 @@ unit<uint32> PC4
 }
 ```
 
-The `geometry` attribute is the **feature attribute**: it holds the spatial coordinates and tells the GeoDMS GUI that this domain unit can be shown in a map. We strongly recommend always naming this attribute `geometry`. If you use a different name, you must additionally configure `DialogType = "Map"` and `DialogData = "your_attribute_name"` to make maps work correctly.
+The `geometry` attribute is the feature attribute: it holds the spatial coordinates and tells the GeoDMS GUI that this domain unit can be shown in a map. We strongly recommend always naming this attribute `geometry`. If you use a different name, you must additionally configure `DialogType = "Map"` and `DialogData = "your_attribute_name"` to make maps work correctly.
 
 The values unit of the feature attribute must be a two-dimensional coordinate type. In this example `rdc` is the Dutch national coordinate system (RD New, [EPSG:28992](https://epsg.io/28992)). See [How to configure a coordinate system](https://geodms.nl/docs/how-to-configure-a-coordinate-system.html) for how to define coordinate system units.
 

@@ -4,7 +4,7 @@
 
 ## introduction
 
-In modelling, data often needs to be related or (dis)aggregated between multiple [domain units](https://geodms.nl/docs/domain-unit.html). In a relational database, this is done with join and group-by statements. In the GeoDMS, this is done through explicitly configured **relations**.
+In modelling, data often needs to be related or (dis)aggregated between multiple [domain units](https://geodms.nl/docs/domain-unit.html). In a relational database, this is done with join and group-by statements. In the GeoDMS, this is done through explicitly configured relations.
 
 ## what is a relation?
 
@@ -19,7 +19,7 @@ For example, suppose you have municipalities and provinces as two domain units. 
 | Utrecht | 4 (Utrecht) |
 | Eindhoven | 6 (Noord-Brabant) |
 
-The **values unit** of the relation is the domain unit being pointed to, in this case `province`. The **domain unit** of the relation is the source domain, `municipality`.
+The values unit of the relation is the domain unit being pointed to, in this case `province`. The domain unit of the relation is the source domain, `municipality`.
 
 This leads to the definition:
 
@@ -27,7 +27,7 @@ This leads to the definition:
 
 By using index numbers rather than string keys, the GeoDMS can evaluate relations very efficiently, even on large datasets.
 
-**Naming convention**: use the name of the target domain unit with the suffix `_rel` as the relation name. A relation towards `province` should be named `province_rel`, a relation towards `municipality` should be named `municipality_rel`.
+Naming convention: use the name of the target domain unit with the suffix `_rel` as the relation name. A relation towards `province` should be named `province_rel`, a relation towards `municipality` should be named `municipality_rel`.
 
 ## how to make a relation
 

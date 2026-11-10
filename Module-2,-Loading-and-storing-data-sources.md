@@ -8,9 +8,9 @@ In Module 1 you learned how to write expressions and calculations in a GeoDMS co
 
 The GeoDMS is designed to work with data, not to collect it. A typical workflow looks like this:
 
-1. **Load** source data from files (shapefiles, GeoTiffs, CSV files, databases).
-2. **Calculate** results using expressions.
-3. **Store** selected results to output files.
+1. Load source data from files (shapefiles, GeoTiffs, CSV files, databases).
+2. Calculate results using expressions.
+3. Store selected results to output files.
 
 Steps 1 and 3 use the same underlying mechanism: a [StorageManager](https://geodms.nl/docs/storagemanager.html).
 
@@ -25,7 +25,7 @@ For example, `gdal.vect` is the StorageManager for reading vector formats such a
 
 A third property, `StorageReadOnly`, tells the GeoDMS whether the file connection is for reading only. Setting it to `"True"` protects source files from being accidentally overwritten.
 
-The key insight is that **no data is read or written until you actually request a result**. The GeoDMS is lazy: it only loads a file when an item connected to it is calculated, inspected in a table view, or shown in a map. Storing works the same way: the export only happens when you trigger the result item in the GUI (by double-clicking it, or using Update Subtree, shortcut Ctrl+T).
+The key insight is that no data is read or written until you actually request a result. The GeoDMS is lazy: it only loads a file when an item connected to it is calculated, inspected in a table view, or shown in a map. Storing works the same way: the export only happens when you trigger the result item in the GUI (by double-clicking it, or using Update Subtree, shortcut Ctrl+T).
 
 ## four submodules
 

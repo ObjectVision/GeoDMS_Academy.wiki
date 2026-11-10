@@ -4,7 +4,7 @@
 
 ## introduction
 
-In the previous module, we learned that every data item has a **values unit** and, if it is an attribute, also a **domain unit**. These are not two separate worlds: they are the same concept playing two different roles. This module explains both roles in detail.
+In the previous module, we learned that every data item has a values unit and, if it is an attribute, also a domain unit. These are not two separate worlds: they are the same concept playing two different roles. This module explains both roles in detail.
 
 We use a running example throughout: an attribute describing the surface area of each province in the Netherlands.
 
@@ -55,7 +55,7 @@ The GeoDMS uses the metric to check your calculation logic. If you accidentally 
 
 **Range**
 
-The values unit also implicitly or explicitly defines the **range** of allowed values. Each value type has a default minimum and maximum (see the [value type](https://geodms.nl/docs/value-type.html) table). You can explicitly narrow this range. For example, surface area cannot be negative:
+The values unit also implicitly or explicitly defines the range of allowed values. Each value type has a default minimum and maximum (see the [value type](https://geodms.nl/docs/value-type.html) table). You can explicitly narrow this range. For example, surface area cannot be negative:
 
 ```
 unit<float32> m2 := meter * meter;  // default range
@@ -68,7 +68,7 @@ Configuring a range allows the GeoDMS to check for model inconsistencies at runt
 
 ## domain unit
 
-A domain unit defines the **set of entities** to which an attribute belongs: how many there are and in what order. For our example, the domain unit is `province`: a set of 12 elements, one per Dutch province.
+A domain unit defines the set of entities to which an attribute belongs: how many there are and in what order. For our example, the domain unit is `province`: a set of 12 elements, one per Dutch province.
 
 The domain unit determines the number of rows in the attribute. This is usually configured explicitly using the `nrofrows` property, or derived from a data source:
 
@@ -93,7 +93,7 @@ In this exercise, you will configure units and use them in expressions.
 
 * Download the project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip) and unzip it to a project folder such as *C:/prj/GeoDMSAcademy*.
 * Open *exercise.dms* (in the `GeoDMS_Academy-main/basics_understanding_units/cfg` subfolder) in a text editor. The configuration already includes an OSM highway dataset for Amsterdam.
-* Configure the units and attributes needed to calculate the **travel time** along each highway segment, assuming a travel speed of 100 km/h. Tip: calculate the road length using the [arc_length](https://geodms.nl/docs/arc_length.html) function.
+* Configure the units and attributes needed to calculate the travel time along each highway segment, assuming a travel speed of 100 km/h. Tip: calculate the road length using the [arc_length](https://geodms.nl/docs/arc_length.html) function.
 
 > Note: the province shapefile in the `data` subfolder can also be used to configure a domain unit based on a data source, but reading shapefiles is covered in [Module 2](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2,-Loading-and-storing-data-sources). If you want to try this now, take a look at [ESRI Shapefile](https://geodms.nl/docs/esri-shapefile.html) for a hint; otherwise skip this part and come back after completing Module 2.
 

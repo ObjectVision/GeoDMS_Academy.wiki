@@ -6,9 +6,9 @@
 
 As GeoDMS configurations grow in size and complexity, repeating the same model logic for multiple scenarios, datasets, or time periods quickly becomes tedious and error-prone. Meta scripting addresses this by providing three closely related mechanisms:
 
-- **Templates**: define reusable model logic once and instantiate it multiple times with different inputs.
-- **Indirect expressions**: construct expressions dynamically from other data items in the configuration, enabling truly generic model logic.
-- **for_each**: generate a set of tree items automatically, based on a list or the contents of a data item.
+- Templates: define reusable model logic once and instantiate it multiple times with different inputs.
+- Indirect expressions: construct expressions dynamically from other data items in the configuration, enabling truly generic model logic.
+- for_each: generate a set of tree items automatically, based on a list or the contents of a data item.
 
 Together, these concepts bring a level of abstraction to GeoDMS scripting comparable to functions, expressions and loops in a general-purpose programming language. They are essential for writing clean, maintainable models and for scenario analyses where the same calculations need to be applied across many variants.
 
@@ -20,7 +20,7 @@ Together, these concepts bring a level of abstraction to GeoDMS scripting compar
 
 ### what is a template?
 
-In GeoDMS, a **template** is a container of calculation rules (model logic) that includes at least one **case parameter**: an input whose value is not yet known at definition time. A template can be compared to a function in a programming language: the logic is defined once, and you call it with different arguments to produce different results.
+In GeoDMS, a template is a container of calculation rules (model logic) that includes at least one case parameter: an input whose value is not yet known at definition time. A template can be compared to a function in a programming language: the logic is defined once, and you call it with different arguments to produce different results.
 
 The formal definitions:
 
@@ -44,7 +44,7 @@ template MyTemplate_T
 ```
 
 Key points:
-- The **case parameters** are configured as the **first subitems** of the template, before any model logic.
+- The case parameters are configured as the first subitems of the template, before any model logic.
 - It is good practice to mark the beginning and end of the case parameters with comments, as shown above.
 - Case parameters are not explicitly marked in the syntax; the convention of using comments makes the configuration much easier to read and maintain.
 - Do not use existing GeoDMS [function names](https://github.com/ObjectVision/GeoDMS/wiki/Operators-and-functions) as template names.
@@ -70,7 +70,7 @@ If a default is set, the template can be instantiated without specifying a value
 
 ### case instantiation
 
-To use a template, you create a **case instantiation**: a container whose expression calls the template name and provides values for each case parameter.
+To use a template, you create a case instantiation: a container whose expression calls the template name and provides values for each case parameter.
 
 ```
 container Result_Scenario_A := MyTemplate_T(Scenario_A/values);
@@ -134,7 +134,7 @@ The template `CalcAccessibility_T` above calls `AggregateToNeighbourhood_T` and 
 
 ### what is an indirect expression?
 
-A regular GeoDMS expression refers directly to named items in the configuration tree: `population / area`. An **indirect expression** takes this one step further: it *constructs* an expression as a string at configuration time, using values from other items, and then evaluates the resulting string as a calculation rule.
+A regular GeoDMS expression refers directly to named items in the configuration tree: `population / area`. An indirect expression takes this one step further: it *constructs* an expression as a string at configuration time, using values from other items, and then evaluates the resulting string as a calculation rule.
 
 > *An indirect expression is defined as an expression in which one or more elements are based on the contents of other items in the configuration. The resulting direct expressions are generated using the indirect expression logic and the items used in the configuration.*
 
@@ -142,7 +142,7 @@ This is the mechanism that makes truly generic model logic possible. Where a tem
 
 ### syntax
 
-An indirect expression always starts with a **`=`** character (an equals sign, placed immediately before the opening single quote):
+An indirect expression always starts with a `=` character (an equals sign, placed immediately before the opening single quote):
 
 ```
 attribute<bool> total (domain) := ='SomePath/'+ScenarioName+'/SomeAttribute';
@@ -156,17 +156,17 @@ attribute<bool> total (domain) := ='or(' + asItemList(LandUseTypes/Name) + ')';
 
 Within the indirect expression, two kinds of elements are mixed:
 
-- **Fixed parts** are written between single quotes. They appear verbatim in the resulting direct expression. In the example above, `'or('` and `')'` are fixed parts.
-- **Generated parts** are GeoDMS expressions that must evaluate to a string. Their result is inserted into the expression string. In the example, `asItemList(LandUseTypes/Name)` evaluates to something like `'residential, commercial, industrial'`, which is spliced into the expression.
+- Fixed parts are written between single quotes. They appear verbatim in the resulting direct expression. In the example above, `'or('` and `')'` are fixed parts.
+- Generated parts are GeoDMS expressions that must evaluate to a string. Their result is inserted into the expression string. In the example, `asItemList(LandUseTypes/Name)` evaluates to something like `'residential, commercial, industrial'`, which is spliced into the expression.
 
 ### two-step processing
 
 Indirect expressions are processed in two steps:
 
-1. The indirect expression is **evaluated to a direct expression** (a plain string). In the example above, the result might be: `or(residential, commercial, industrial)`.
-2. The **direct expression is calculated** as a normal GeoDMS expression.
+1. The indirect expression is evaluated to a direct expression (a plain string). In the example above, the result might be: `or(residential, commercial, industrial)`.
+2. The direct expression is calculated as a normal GeoDMS expression.
 
-You can inspect the resulting direct expression in the GeoDMS GUI: open the Detail Page for the item and look under **General > CalculationRule**. This is the first thing to check when debugging an indirect expression.
+You can inspect the resulting direct expression in the GeoDMS GUI: open the Detail Page for the item and look under General > CalculationRule. This is the first thing to check when debugging an indirect expression.
 
 ### a simple example
 
@@ -223,7 +223,7 @@ attribute<float32> result (domain) :=
       : 'ScenarioB/values';
 ```
 
-In a normal (direct) `iif`, **both** the then- and else-branches are fully calculated. With an indirect expression, only the selected branch ends up in the resulting direct expression; the other is never calculated at all. This is useful for performance and for avoiding errors when one branch refers to items that may not exist in all configurations.
+In a normal (direct) `iif`, both the then- and else-branches are fully calculated. With an indirect expression, only the selected branch ends up in the resulting direct expression; the other is never calculated at all. This is useful for performance and for avoiding errors when one branch refers to items that may not exist in all configurations.
 
 ### be aware: debugging
 
@@ -239,7 +239,7 @@ attribute<woning> result (AllocRegio) := = condition ? 'OtherItem' : const(0[won
 attribute<woning> result (AllocRegio) := = condition ? 'OtherItem' : 'const(0[woning], AllocRegio)';
 ```
 
-When debugging, always check **General > CalculationRule** in the Detail Page first: it shows you the direct expression that was generated and evaluated.
+When debugging, always check General > CalculationRule in the Detail Page first: it shows you the direct expression that was generated and evaluated.
 
 *Reading tip: for more information, see the page: [error tracking in indirect expressions](https://github.com/ObjectVision/GeoDMS/wiki/Error-tracking-in-indirect-expressions); for the general debugging workflow (reading errors, FailReason, testing intermediate items), see [[Module 1e, Learning the basic concepts of GeoDMS, reading errors and debugging]]*
 
@@ -253,7 +253,7 @@ Like `for_each`, indirect expressions are evaluated when the GUI generates meta/
 
 ### what is for_each?
 
-Where templates allow you to instantiate the same logic for a manually specified set of cases, **for_each** goes one step further: it generates a set of tree items automatically, based on the values occurring in a data item of a domain unit.
+Where templates allow you to instantiate the same logic for a manually specified set of cases, for_each goes one step further: it generates a set of tree items automatically, based on the values occurring in a data item of a domain unit.
 
 > *The for_each group represents a family of functions used to generate a set of items for each element of a domain unit.*
 
@@ -261,7 +261,7 @@ This is the GeoDMS equivalent of a loop: instead of writing out `container year_
 
 ### for_each_ind: the modern variant
 
-Since GeoDMS version 7.163, the original `for_each` family of functions is gradually being replaced by the more flexible **`for_each_ind`** function. The suffix `_ind` stands for *indirect*: the function's options are passed as a string in the first argument, rather than being encoded in the function name itself.
+Since GeoDMS version 7.163, the original `for_each` family of functions is gradually being replaced by the more flexible `for_each_ind` function. The suffix `_ind` stands for *indirect*: the function's options are passed as a string in the first argument, rather than being encoded in the function name itself.
 
 It is recommended to use `for_each_ind` in new configurations. The older `for_each_*` variants are still supported for backwards compatibility. The most used versions (`for_each_ne` and `for_each_nedv`) will probably stay.
 
@@ -281,21 +281,21 @@ The `options` string controls which arguments the function expects. The possible
 
 | Character | Meaning |
 | --- | --- |
-| **n** | name for each new item (always required, and always first) |
-| **e** | expression for each new item (an indirect expression string) |
-| **i** | IntegrityCheck for each new item |
-| **t** | template to be instantiated for each new item |
-| **d**[n] | domain unit; optional **n** if units come from a named container |
-| **v**[n] | values unit; optional **n** if units come from a named container |
-| **vcs** | composition sequence (arcs) for attributes created with **d**[n]**v**[n] |
-| **vcp** | composition polygon for attributes created with **d**[n]**v**[n] |
-| **x**[n] | unit spec: creates **units** instead of attributes |
-| **l** | label property |
-| **d** | description property |
-| **a**[t][r] | storagename; optional **t** for storage type and **r** for StorageReadOnly |
-| **s** | sqlstring property |
-| **c** | cdf property |
-| **u** | url property |
+| n | name for each new item (always required, and always first) |
+| e | expression for each new item (an indirect expression string) |
+| i | IntegrityCheck for each new item |
+| t | template to be instantiated for each new item |
+| d[n] | domain unit; optional n if units come from a named container |
+| v[n] | values unit; optional n if units come from a named container |
+| vcs | composition sequence (arcs) for attributes created with d[n]v[n] |
+| vcp | composition polygon for attributes created with d[n]v[n] |
+| x[n] | unit spec: creates units instead of attributes |
+| l | label property |
+| d | description property |
+| a[t][r] | storagename; optional t for storage type and r for StorageReadOnly |
+| s | sqlstring property |
+| c | cdf property |
+| u | url property |
 
 The `|` in the notation `[e|t]` means exactly one of the two must be selected: either an expression (`e`) or a template (`t`), but not both.
 
@@ -347,7 +347,7 @@ This is a common pattern when working with a large collection of raster files th
 
 ### example 3: using a template with for_each
 
-When the generated items need subitems of their own, a **template** is used instead of an expression. 
+When the generated items need subitems of their own, a template is used instead of an expression. 
 
 ```
 container PopulationByYear := 
@@ -385,13 +385,13 @@ container Read_Shapefiles := for_each_ind(
 );
 ```
 
-Here `x` makes `for_each_ind` generate **units** of the given value type (here `uint32`) instead of attributes, and `at` sets both the storage name and storage type.
+Here `x` makes `for_each_ind` generate units of the given value type (here `uint32`) instead of attributes, and `at` sets both the storage name and storage type.
 
 ### be aware: performance
 
 The evaluation of `for_each` is triggered when the GeoDMS GUI generates the meta/scheme information for the tree, i.e. when you expand items in the tree view. If the `name` argument or any other argument depends on reading large primary data files or performing complex calculations, expanding items can become slow.
 
-**Advice**: keep the arguments to `for_each` as lightweight as possible. Use small metadata tables (e.g. a simple list of names stored as a parameter or in a small FSS file) rather than deriving names from large datasets.
+Advice: keep the arguments to `for_each` as lightweight as possible. Use small metadata tables (e.g. a simple list of names stored as a parameter or in a small FSS file) rather than deriving names from large datasets.
 
 ### asitemname
 
@@ -411,9 +411,9 @@ container results :=
 
 These three mechanisms are most powerful when used together. A common pattern in real-world GeoDMS models is:
 
-1. Define a **template** that captures the full analysis for one scenario or dataset.
-2. Use **indirect expressions** inside the template to build dynamic references to source data from the case parameters.
-3. Use **`for_each`** to instantiate the template automatically for each element of a scenario domain unit.
+1. Define a template that captures the full analysis for one scenario or dataset.
+2. Use indirect expressions inside the template to build dynamic references to source data from the case parameters.
+3. Use `for_each` to instantiate the template automatically for each element of a scenario domain unit.
 
 ```
 template ScenarioAnalysis_T
@@ -475,9 +475,9 @@ In this exercise, you will apply templates, indirect expressions and `for_each` 
 
 We ask you to refactor the configuration in three steps:
 
-1. Define a **template** that captures the shared calculation logic. Which items are the case parameters?
+1. Define a template that captures the shared calculation logic. Which items are the case parameters?
 2. Replace the three containers with three case instantiations of your new template.
-3. **(Advanced)** Add a classifications table `LandUseTypes` with the names of each land-use type, use an **indirect expression** inside the template to build the source data path dynamically from a case parameter, and use `for_each` to generate the three cases automatically.
+3. (Advanced) Add a classifications table `LandUseTypes` with the names of each land-use type, use an indirect expression inside the template to build the source data path dynamically from a case parameter, and use `for_each` to generate the three cases automatically.
 
 Check your result against the *result.dms* file in the same subfolder. It answers all three steps. For steps 1 and 2 it has the template `LandUse_T`, with the land-use fraction `lu_fraction` as case parameter, and its three case instantiations `residential`, `nature` and `agriculture`. For step 3 it has the container `per_LandUseType`, made with `for_each` and the template `per_LandUseType_T`. Both templates carry the `using` property themselves, so that the items of each case find `rdc_100m`, `Regions` and the other items they refer to; a `using` on the container of a case instantiation does not reach them.
 

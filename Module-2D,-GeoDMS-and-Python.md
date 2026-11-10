@@ -64,7 +64,7 @@ print(df.nlargest(5, "AANT_INW")[["GM_NAAM", "AANT_INW"]])
 
 `%LocalDataProjDir%` expands to a project-specific folder under your LocalData folder (by default `C:/LocalData/<project folder name>`). Check where the file appeared on your machine and adjust the path in the Python script accordingly.
 
-Note what did **not** happen: no type guessing, no separate metadata file, no conversion code. `AANT_INW` arrives in pandas as an integer column because the value type travelled inside the parquet file.
+Note what did not happen: no type guessing, no separate metadata file, no conversion code. `AANT_INW` arrives in pandas as an integer column because the value type travelled inside the parquet file.
 
 ## from pandas back to GeoDMS
 
@@ -108,9 +108,13 @@ In this module you ran the Python script by hand between the write and the read.
 
 ## the other two integration routes
 
-**Python drives: GeoDmsRun.** When Python orchestrates the whole workflow (for example a calibration loop, or a batch of scenario runs), it can start the command line tool [GeoDMSRun](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMSRun) (`GeoDmsRun.exe`) with `subprocess` to update one or more items of a configuration. The GeoDMS writes its results to the storages configured in the model, for example the parquet exports you built above, and Python reads them back. This requires no GeoDMS-specific Python code and keeps both processes fully isolated. See architecture 1 on [GeoDMS through Python](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-through-Python) for a code example.
+### Python drives: GeoDmsRun
 
-**In-process: the geodms module.** The GeoDMS also ships a `geodms` Python module (`geodms.cp314-win_amd64.pyd` in the GeoDMS program folder, with variants for Python 3.12 and 3.13) that embeds the engine inside the Python process. Python can then load a configuration, navigate the item tree, change expressions, update items and read values back, without starting a separate process and without exchanging files. The bindings are a work in progress and tied to specific Python versions; see [Python bindings](https://github.com/ObjectVision/GeoDMS/wiki/Python-bindings) for the version notes and the full API reference.
+When Python orchestrates the whole workflow (for example a calibration loop, or a batch of scenario runs), it can start the command line tool [GeoDMSRun](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMSRun) (`GeoDmsRun.exe`) with `subprocess` to update one or more items of a configuration. The GeoDMS writes its results to the storages configured in the model, for example the parquet exports you built above, and Python reads them back. This requires no GeoDMS-specific Python code and keeps both processes fully isolated. See architecture 1 on [GeoDMS through Python](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-through-Python) for a code example.
+
+### In process: the geodms module
+
+The GeoDMS also ships a `geodms` Python module (`geodms.cp314-win_amd64.pyd` in the GeoDMS program folder, with variants for Python 3.12 and 3.13) that embeds the engine inside the Python process. Python can then load a configuration, navigate the item tree, change expressions, update items and read values back, without starting a separate process and without exchanging files. The bindings are a work in progress and tied to specific Python versions; see [Python bindings](https://github.com/ObjectVision/GeoDMS/wiki/Python-bindings) for the version notes and the full API reference.
 
 ## try it yourself!
 

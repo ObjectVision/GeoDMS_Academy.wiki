@@ -4,28 +4,28 @@
 
 ## introduction
 
-In Modules 2A and 2B you learned how to read and write data using standard formats like shapefiles and GeoTiff. This module covers a different kind of storage: the **GeoDMS native formats**, designed specifically for fast intermediate storage between models and model steps.
+In Modules 2A and 2B you learned how to read and write data using standard formats like shapefiles and GeoTiff. This module covers a different kind of storage: the GeoDMS native formats, designed specifically for fast intermediate storage between models and model steps.
 
 The GeoDMS currently supports two native formats:
 
-* **MMD** (Memory Mapped Data): the modern format, available from GeoDMS v18 onwards. Recommended for all new projects.
-* **FSS** (Fast Storage Structure): the older format, still widely used in existing projects.
+* MMD (Memory Mapped Data): the modern format, available from GeoDMS v18 onwards. Recommended for all new projects.
+* FSS (Fast Storage Structure): the older format, still widely used in existing projects.
 
 Both formats are GeoDMS-only. They are currently not intended for delivering data to external users. For that, use shapefiles, GeoTiff, CSV or GeoPackage.
 
-**When would you use a native format?** A typical use case is a preprocessing pipeline: a preparation script reads raw input files (large shapefiles, XML, CSV), performs complex transformations, and writes the results to MMD or FSS. The main model script then reads from the native format, which is significantly faster than re-reading and re-processing the original files on every model run.
+When would you use a native format? A typical use case is a preprocessing pipeline: a preparation script reads raw input files (large shapefiles, XML, CSV), performs complex transformations, and writes the results to MMD or FSS. The main model script then reads from the native format, which is significantly faster than re-reading and re-processing the original files on every model run.
 
 There is also a second use case for storing data in the configuration itself. Small amounts of structured data (such as colour palettes, class labels, or lookup tables) can be stored directly in `.dms` configuration files using the inline array syntax you saw in Module 1d. This is practical for small, stable reference data that belongs together with the model logic.
 
 ## MMD
 
-MMD uses **memory-mapped files**, a technique where the operating system maps file contents directly into the process's memory address space. This makes reading and writing significantly faster than any other storage format currently available in the GeoDMS.
+MMD uses memory-mapped files, a technique where the operating system maps file contents directly into the process's memory address space. This makes reading and writing significantly faster than any other storage format currently available in the GeoDMS.
 
 Advantages of MMD over FSS:
 
 * Much faster reading, especially for large datasets.
 * Stores value type metadata inside the file itself.
-* Can **auto-declare attributes** when reading: if you leave the unit body empty, the GeoDMS reads the attribute structure from the file automatically.
+* Can auto-declare attributes when reading: if you leave the unit body empty, the GeoDMS reads the attribute structure from the file automatically.
 * Consolidates data into one or two files per attribute, instead of one file per tile. This avoids the creation of thousands of small files for large tiled datasets, which improves both file system efficiency and loading performance.
 
 MMD is available from GeoDMS v18 onwards. For projects that need to run on older versions, use FSS instead.
@@ -50,7 +50,7 @@ Trigger the write by double-clicking the unit in the GeoDMS GUI, or by right-cli
 
 ### reading MMD
 
-Reading MMD has a unique feature: **you can leave the unit body empty**, and the GeoDMS will auto-declare all attributes stored in the file based on the metadata inside the `.mmd` file. Including their value types!
+Reading MMD has a unique feature: you can leave the unit body empty, and the GeoDMS will auto-declare all attributes stored in the file based on the metadata inside the `.mmd` file. Including their value types!
 
 ```
 unit<uint32> read_mmd
@@ -100,7 +100,7 @@ unit<uint32> write_stations
 }
 ```
 
-FSS storage must always be configured on a **unit**, not a container. Configuring a StorageName on a container item will cause an error.
+FSS storage must always be configured on a unit, not a container. Configuring a StorageName on a container item will cause an error.
 
 Sub-containers create subfolders inside the FSS folder:
 
@@ -135,14 +135,14 @@ If you are starting a new project on GeoDMS v18 or later, use MMD. If you are wo
 
 ## strategic decoupling
 
-The preprocessing pipeline from the introduction has a name in GeoDMS practice: **strategic decoupling**. Instead of one long calculation chain from raw source files to final results, you deliberately cut the chain in two: a preparation part that writes stable intermediates to MMD or FSS once, and a model part that reads those files back and calculates onwards from there.
+The preprocessing pipeline from the introduction has a name in GeoDMS practice: strategic decoupling. Instead of one long calculation chain from raw source files to final results, you deliberately cut the chain in two: a preparation part that writes stable intermediates to MMD or FSS once, and a model part that reads those files back and calculates onwards from there.
 
-The word *strategic* matters. Once written, the file on disk is just a data source: the GeoDMS does not track that it was once derived from your raw inputs. There is **no automatic invalidation**. If the source data or the preprocessing expressions change, the files keep their old contents until you re-run the write step yourself. Refreshing a decoupled intermediate is a deliberate step in your workflow, not something that happens behind your back.
+The word *strategic* matters. Once written, the file on disk is just a data source: the GeoDMS does not track that it was once derived from your raw inputs. There is no automatic invalidation. If the source data or the preprocessing expressions change, the files keep their old contents until you re-run the write step yourself. Refreshing a decoupled intermediate is a deliberate step in your workflow, not something that happens behind your back.
 
 That makes decoupling a good fit for some parts of a project and a poor fit for others:
 
-* **Do decouple** stable, expensive preprocessing: source data integration, conversions of large input files, transformations that rarely change. You write them once, and every subsequent run starts from the fast native format.
-* **Do not decouple** the parts you are actively developing. As long as an expression still changes daily, you would have to remember to re-run the write step after every edit, and a forgotten refresh means silently calculating with stale data.
+* Do decouple stable, expensive preprocessing: source data integration, conversions of large input files, transformations that rarely change. You write them once, and every subsequent run starts from the fast native format.
+* Do not decouple the parts you are actively developing. As long as an expression still changes daily, you would have to remember to re-run the write step after every edit, and a forgotten refresh means silently calculating with stale data.
 
 Within a single session you do not need decoupling at all: the GeoDMS tracks dependencies, calculates lazily and never computes the same result twice. Decoupling pays off *between* runs, and between colleagues who share the same prepared data.
 

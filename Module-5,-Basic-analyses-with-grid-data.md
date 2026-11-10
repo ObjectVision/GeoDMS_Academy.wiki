@@ -101,7 +101,7 @@ attribute<float32> mean_landuse_per_corop (Corop) :=
     mean(float32(BBG/GridData), corop_grid);
 ```
 
-**Performance note**: `poly2grid` speed is primarily determined by the number of vertices in the polygon, not the number of cells. Simplifying complex polygons before rasterising can significantly improve performance. See `geos_simplify_multi_polygon` in Module 4.
+Performance note: `poly2grid` speed is primarily determined by the number of vertices in the polygon, not the number of cells. Simplifying complex polygons before rasterising can significantly improve performance. See `geos_simplify_multi_polygon` in Module 4.
 
 `poly2grid` assigns at most one polygon per cell. If polygons overlap, the polygon that comes last in the order of the polygon domain is used. To get all polygons of each cell, use `poly2allgrids` instead: it results in a cross-table with a row for each polygon and each cell whose centre lies inside that polygon (`polygon_rel`, `grid_rel`).
 
@@ -113,7 +113,7 @@ Grid cells are addressed by their position in the two-dimensional domain. There 
 
 ### pointcol and pointrow: local grid position
 
-`pointcol(grid_attribute)` and `pointrow(grid_attribute)` return the **column and row number** of each cell within the grid's own local coordinate system. These are integer values starting from zero at the top-left corner of the grid. Their result depends on the `ConfigPointColRow` setting (see [XY order](https://github.com/ObjectVision/GeoDMS/wiki/XY-order)); with the default setting they give the column and the row.
+`pointcol(grid_attribute)` and `pointrow(grid_attribute)` return the column and row number of each cell within the grid's own local coordinate system. These are integer values starting from zero at the top-left corner of the grid. Their result depends on the `ConfigPointColRow` setting (see [XY order](https://github.com/ObjectVision/GeoDMS/wiki/XY-order)); with the default setting they give the column and the row.
 
 ```
 attribute<int16> col (BBG) := pointcol(id(BBG));
@@ -144,7 +144,7 @@ Neighbourhood operations compute, for each cell, a summary value based on the ce
 
 ### the kernel
 
-The neighbourhood is defined by a **kernel**: a small grid domain (not geographically projected) where each cell holds a weight. The kernel is centred on each input cell in turn, the input cell values are multiplied by the kernel weights, and the results are summed.
+The neighbourhood is defined by a kernel: a small grid domain (not geographically projected) where each cell holds a weight. The kernel is centred on each input cell in turn, the input cell values are multiplied by the kernel weights, and the results are summed.
 
 A simple example: a 3x3 uniform kernel (all weights 1) computes the sum of all 8 neighbours plus the cell itself.
 
@@ -192,11 +192,11 @@ attribute<float32> residential_potential_1km (BBG) :=
     potential(float32(is_residential), kernel_1km/weight);
 ```
 
-**Performance**: the `potential` function uses Fast Fourier Transformation (FFT) internally. This makes it much faster than naive nested-loop implementations, even for large kernels. A 50km kernel on a national 1km grid that would take hours in a GIS raster tool can compute in minutes.
+Performance: the `potential` function uses Fast Fourier Transformation (FFT) internally. This makes it much faster than naive nested-loop implementations, even for large kernels. A 50km kernel on a national 1km grid that would take hours in a GIS raster tool can compute in minutes.
 
 ### proximity: maximum value in neighbourhood
 
-`proximity(grid_attribute, kernel_weights)` is similar to `potential` but computes the **maximum** weighted value in the neighbourhood rather than the sum. This is useful for reachability questions: "is there at least one facility of type X within distance Y?"
+`proximity(grid_attribute, kernel_weights)` is similar to `potential` but computes the maximum weighted value in the neighbourhood rather than the sum. This is useful for reachability questions: "is there at least one facility of type X within distance Y?"
 
 ```
 // Is there at least one train station within 2km of each cell?
@@ -230,7 +230,7 @@ The result has the same value type as the input grid, here `uint8`.
 
 ## connected region analysis: district
 
-`district(grid_attribute)` identifies **connected regions**: groups of adjacent cells (horizontally and vertically, not diagonally) that share the same value. The result is a new domain unit, and a `Districts` attribute maps each cell to its region index.
+`district(grid_attribute)` identifies connected regions: groups of adjacent cells (horizontally and vertically, not diagonally) that share the same value. The result is a new domain unit, and a `Districts` attribute maps each cell to its region index.
 
 ```
 // Label connected patches of each land-use type
@@ -288,11 +288,11 @@ This pattern (rasterise, compute a grid statistic, aggregate back to vector) is 
 
 Work through the following exercises:
 
-1. **Rasterise**: use `poly2grid` to rasterise the COROP polygons onto the land-use grid. Visualise the result in the GUI by colouring the grid cells by COROP index. How many cells fall outside all COROP regions (null values)?
-2. **Aggregate**: for each COROP region, compute the share of cells with land-use class 1 (residential). Which COROP has the highest residential share?
-3. **Neighbourhood potential**: define a circular kernel with a 500m radius (5 cells at 100m resolution). Use `potential` to compute the number of residential cells within 500m of each grid cell. Visualise the result as a continuous map.
-4. **Diversity**: compute the land-use diversity within a 300m neighbourhood (3-cell radius). Which areas show the highest diversity?
-5. **District**: identify connected patches of a single land-use class of your choice (the reference solution takes nature, class 7). Compute the area of each patch (count of cells multiplied by cell area). What is the largest contiguous patch? Check your units: open the patch area attribute in the [Detail Pages](https://github.com/ObjectVision/GeoDMS/wiki/Detail-pages) and verify that its values unit carries an area metric (m², or mega m² for km²). If the metric is missing, you multiplied by a bare number instead of the cell area, and your largest patch is really a cell count in disguise.
+1. Rasterise: use `poly2grid` to rasterise the COROP polygons onto the land-use grid. Visualise the result in the GUI by colouring the grid cells by COROP index. How many cells fall outside all COROP regions (null values)?
+2. Aggregate: for each COROP region, compute the share of cells with land-use class 1 (residential). Which COROP has the highest residential share?
+3. Neighbourhood potential: define a circular kernel with a 500m radius (5 cells at 100m resolution). Use `potential` to compute the number of residential cells within 500m of each grid cell. Visualise the result as a continuous map.
+4. Diversity: compute the land-use diversity within a 300m neighbourhood (3-cell radius). Which areas show the highest diversity?
+5. District: identify connected patches of a single land-use class of your choice (the reference solution takes nature, class 7). Compute the area of each patch (count of cells multiplied by cell area). What is the largest contiguous patch? Check your units: open the patch area attribute in the [Detail Pages](https://github.com/ObjectVision/GeoDMS/wiki/Detail-pages) and verify that its values unit carries an area metric (m², or mega m² for km²). If the metric is missing, you multiplied by a bare number instead of the cell area, and your largest patch is really a cell count in disguise.
 
 The reference solution is in `result.dms` in the same `cfg` subfolder: the code examples of this page are in its container `Analysis`, the answers to the exercises in `Exercises`.
 

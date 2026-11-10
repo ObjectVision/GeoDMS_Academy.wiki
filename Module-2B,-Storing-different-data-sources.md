@@ -9,7 +9,7 @@ Storing results from a GeoDMS model follows the same pattern as reading data: yo
 * `StorageType` uses a write variant, such as `gdalwrite.vect` instead of `gdal.vect`.
 * The item must have an expression (`:=`) that defines what to write.
 * The `StorageReadOnly` property is not set (it defaults to false for write configurations).
-* The data is only written when you **trigger the result item** in the GeoDMS GUI, for example by double-clicking it or by using Update Subtree (Ctrl+T). Simply having the configuration present does not write anything.
+* The data is only written when you trigger the result item in the GeoDMS GUI, for example by double-clicking it or by using Update Subtree (Ctrl+T). Simply having the configuration present does not write anything.
 
 Results are typically written to the `%LocalDataProjDir%` folder so they do not end up alongside your source data.
 
@@ -48,7 +48,7 @@ What is happening here:
 * Each attribute listed as a subitem is written to the output file. The `geometry` attribute with composition `(poly)` is written to the `.shp` and `.shx` files. All non-geometry attributes are written to the `.dbf` file.
 * `StorageType = "gdalwrite.vect"` tells the GeoDMS to write rather than read. Using `gdal.vect` here would cause an error because the `StorageReadOnly` property would need to be `True` for a read, which conflicts with having an expression.
 
-**Triggering the export**: double-click `CoropExport` in the GeoDMS GUI tree view, or right-click and choose "Update Subtree". The GeoDMS will compute all expressions, then write the result to the configured file.
+Triggering the export: double-click `CoropExport` in the GeoDMS GUI tree view, or right-click and choose "Update Subtree". The GeoDMS will compute all expressions, then write the result to the configured file.
 
 If the source data (`Corop`) is in a different container, for example `SourceData/Corop`, adjust the references accordingly:
 
@@ -108,7 +108,7 @@ Configured StorageManagers are the right tool for reproducible data deliveries, 
 **table to Excel**
 
 * Open a table view and click the copy tool: it copies the (selected) data as semicolon delimited text to the clipboard, ready to paste into a spreadsheet. The export tool (the save button) saves the whole table as a semicolon delimited `.csv` file in your `%LocalDataProjDir%` folder, named after the exported item.
-* Alternatively, right-click a data item or container in the TreeView and choose **Export Primary Data**. In the dialog you select the folder, the file name and the format (CSV for tables); the resulting file name(s) are shown before you press Export. See [Export primary data](https://github.com/ObjectVision/GeoDMS/wiki/Export-primary-data) for a description of this dialog.
+* Alternatively, right-click a data item or container in the TreeView and choose Export Primary Data. In the dialog you select the folder, the file name and the format (CSV for tables); the resulting file name(s) are shown before you press Export. See [Export primary data](https://github.com/ObjectVision/GeoDMS/wiki/Export-primary-data) for a description of this dialog.
 
 ## try it yourself!
 

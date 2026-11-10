@@ -4,9 +4,9 @@
 
 ## introduction
 
-Before you can start modelling, you need two things working on your machine: the **GeoDMS GUI** and a **text editor** configured to work with it. This module walks you through both.
+Before you can start modelling, you need two things working on your machine: the GeoDMS GUI and a text editor configured to work with it. This module walks you through both.
 
-A quick note on how the GeoDMS works: your model lives in one or more plain text files with the extension `.dms`. These are called **configuration files**. The GeoDMS GUI reads these files, builds a tree of all the items defined in them, and lets you inspect and calculate results. You edit configuration files in a text editor; you view results in the GUI. You will constantly switch between the two.
+A quick note on how the GeoDMS works: your model lives in one or more plain text files with the extension `.dms`. These are called configuration files. The GeoDMS GUI reads these files, builds a tree of all the items defined in them, and lets you inspect and calculate results. You edit configuration files in a text editor; you view results in the GUI. You will constantly switch between the two.
 
 ## step 1: install the GeoDMS
 
@@ -19,13 +19,13 @@ All exercises in this Academy are bundled in a single project. Download it once 
 
 1. Download the Academy project [here](https://github.com/ObjectVision/GeoDMS_Academy/archive/refs/heads/main.zip)
 2. Unzip it to a folder on your machine, for example `C:/prj/GeoDMSAcademy`. The zip file contains one folder, `GeoDMS_Academy-main`.
-3. Inside, each exercise has its own subfolder, and each of these module folders is its own **ProjDir** (project directory): the folder above the `cfg` folder of the configuration you open. The root configuration file for this first exercise is `GeoDMS_Academy-main/basics_my_first_geodms_project/cfg/basics_my_first_geodms_project.dms`.
+3. Inside, each exercise has its own subfolder, and each of these module folders is its own ProjDir (project directory): the folder above the `cfg` folder of the configuration you open. The root configuration file for this first exercise is `GeoDMS_Academy-main/basics_my_first_geodms_project/cfg/basics_my_first_geodms_project.dms`.
 
 Now open the configuration in the GeoDMS GUI:
 
-1. Start the **GeoDMS GUI** (installed in the previous step).
-2. Go to **File > Open Configuration** and navigate to `basics_my_first_geodms_project.dms`.
-3. In the **tree view** on the left, find and click the item `my_first_param`. Double-click it to open it in a table view.
+1. Start the GeoDMS GUI (installed in the previous step).
+2. Go to File > Open Configuration and navigate to `basics_my_first_geodms_project.dms`.
+3. In the tree view on the left, find and click the item `my_first_param`. Double-click it to open it in a table view.
 4. If the text is cut off, drag the right edge of the column header to widen it.
 
 Your screen should now look like this:
@@ -50,29 +50,29 @@ For instructions on importing it, see [Setup GeoDMS language file in Notepad++](
 
 **Link the editor to the GUI**
 
-In the GeoDMS GUI, go to **Settings > Local machine Options** and look at the **Configuration File Editor** section:
+In the GeoDMS GUI, go to Settings > Local machine Options and look at the Configuration File Editor section:
 
 ![](images/SettingsEditor.png)
 
 * Use the folder button to select your Notepad++ executable, for example `C:/Program Files/Notepad++/Notepad++.exe`.
-* Click **Set default parameters for editor** to automatically fill in the correct launch parameters (`"%F" -n%L` for Notepad++).
+* Click Set default parameters for editor to automatically fill in the correct launch parameters (`"%F" -n%L` for Notepad++).
 
 **Test the editor integration**
 
-Select the item `my_first_param` in the tree view and press **Ctrl + E** (or right-click and choose **Open in Editor**). Notepad++ should open the configuration file with the cursor positioned on the line that defines `my_first_param`. If you imported the language file, the file will have syntax highlighting:
+Select the item `my_first_param` in the tree view and press Ctrl + E (or right-click and choose Open in Editor). Notepad++ should open the configuration file with the cursor positioned on the line that defines `my_first_param`. If you imported the language file, the file will have syntax highlighting:
 
 ![](images/Academy_module0_screen2.png)
 
-Now edit the text `Welcome in the GeoDMS world` to something else, save the file, and reload the configuration in the GUI (**File > Reopen current Configuration**). You should see your change reflected immediately. This edit-and-reload workflow is the standard way of working with GeoDMS.
+Now edit the text `Welcome in the GeoDMS world` to something else, save the file, and reload the configuration in the GUI (File > Reopen current Configuration). You should see your change reflected immediately. This edit-and-reload workflow is the standard way of working with GeoDMS.
 
 ## step 4: configure local data folders
 
 GeoDMS configurations often use two placeholder folders:
 
-* **%SourceDataDir%**: for read-only source data files (input datasets)
-* **%LocalDataDir%**: for intermediate and output files written by the model
+* %SourceDataDir%: for read-only source data files (input datasets)
+* %LocalDataDir%: for intermediate and output files written by the model
 
-These placeholders map to physical folders on your machine. You configure them under **Settings > Local machine Options**:
+These placeholders map to physical folders on your machine. You configure them under Settings > Local machine Options:
 
 ![](images/SettingsFolders.png)
 

@@ -6,21 +6,21 @@
 
 In the previous modules you wrote your first expressions, and you have probably already produced your first red items. That is normal: errors are part of everyday modelling work, and the GeoDMS gives you a lot of information to find and fix them. Reading that information well is a skill of its own. This module makes it explicit.
 
-One thing to keep in mind throughout: the GeoDMS is **declarative**. A configuration file is not a script that runs from top to bottom. Items are only calculated when they are needed, for example when you open them in a view. As a consequence, most errors do not appear when the configuration is loaded, but at the moment an item is first used.
+One thing to keep in mind throughout: the GeoDMS is declarative. A configuration file is not a script that runs from top to bottom. Items are only calculated when they are needed, for example when you open them in a view. As a consequence, most errors do not appear when the configuration is loaded, but at the moment an item is first used.
 
 ## anatomy of an error
 
 When something goes wrong, the GeoDMS shows it in several places:
 
-* **The [TreeView](https://github.com/ObjectVision/GeoDMS/wiki/TreeView)**: the failing item turns **red**. Recent GUI versions (19.2 and later) use a red background colour for items whose calculation failed; older versions colour the item name itself.
-* **The [Detail Pages](https://github.com/ObjectVision/GeoDMS/wiki/Detail-pages)**: select the red item and open the **General** page. Two extra rows appear: **FailState** (in which phase the item failed, e.g. `MetaInfo Failed` or `Primary Data Derivation Failed`) and **FailReason** (the actual error message). This is the first place to read the full message.
-* **An error dialog**: for blocking errors a dialog pops up with the message and the buttons *Ignore*, *Terminate* and *Reopen*. *Reopen* is handy: fix the configuration file in your text editor, save it, and reopen directly from the dialog.
-* **The [EventLog](https://github.com/ObjectVision/GeoDMS/wiki/Eventlog)** at the bottom of the GUI: errors and warnings appear here in the stream of progress messages.
+* The [TreeView](https://github.com/ObjectVision/GeoDMS/wiki/TreeView): the failing item turns red. Recent GUI versions (19.2 and later) use a red background colour for items whose calculation failed; older versions colour the item name itself.
+* The [Detail Pages](https://github.com/ObjectVision/GeoDMS/wiki/Detail-pages): select the red item and open the General page. Two extra rows appear: FailState (in which phase the item failed, e.g. `MetaInfo Failed` or `Primary Data Derivation Failed`) and FailReason (the actual error message). This is the first place to read the full message.
+* An error dialog: for blocking errors a dialog pops up with the message and the buttons *Ignore*, *Terminate* and *Reopen*. *Reopen* is handy: fix the configuration file in your text editor, save it, and reopen directly from the dialog.
+* The [EventLog](https://github.com/ObjectVision/GeoDMS/wiki/Eventlog) at the bottom of the GUI: errors and warnings appear here in the stream of progress messages.
 
-**Errors travel along the dependency tree.** If item `A` fails, every item calculated from `A` fails too. So the red item you happen to be looking at is often *not* where the mistake is: the message you see there may have been passed on from a supplier. Walk back to the first failing supplier before you start changing anything. The GeoDMS GUI automates this: right-click the red item in the TreeView and choose
+Errors travel along the dependency tree. If item `A` fails, every item calculated from `A` fails too. So the red item you happen to be looking at is often *not* where the mistake is: the message you see there may have been passed on from a supplier. Walk back to the first failing supplier before you start changing anything. The GeoDMS GUI automates this: right-click the red item in the TreeView and choose
 
-* **Step up to FailReason** (F2): jump to the first failed supplier of this item.
-* **Run up to Causa Prima** (Shift+F2): repeat that step until you reach the item where the error originates.
+* Step up to FailReason (F2): jump to the first failed supplier of this item.
+* Run up to Causa Prima (Shift+F2): repeat that step until you reach the item where the error originates.
 
 ## the most common beginner errors
 
@@ -46,7 +46,7 @@ unit<uint32> city : nrofrows = 4;
 ^
 ```
 
-Note that the reported position is where the parser *noticed* the problem, which is usually just **after** the actual mistake: here it points at the next item, while the `;` is missing at the end of the previous one. Related messages from the same family: `item definition or block terminator '}' expected` (unbalanced curly braces) and `string terminator expected` (unclosed quote). Fix the syntax error, save, and reopen; only then can any other error appear.
+Note that the reported position is where the parser *noticed* the problem, which is usually just after the actual mistake: here it points at the next item, while the `;` is missing at the end of the previous one. Related messages from the same family: `item definition or block terminator '}' expected` (unbalanced curly braces) and `string terminator expected` (unclosed quote). Fix the syntax error, save, and reopen; only then can any other error appear.
 
 ### unknown item name: reference outside scope
 
@@ -160,7 +160,7 @@ GDAL Error: cannot open dataset C:/prj/debugging/data/provinces.shp
 
 or `Failed to open ... for reading`. Two things to check:
 
-* The message shows the **expanded** path: placeholders like `%ProjDir%` have been replaced. Verify that this expanded path is where your file actually is. The **Source descr** tab of the Detail Pages lists all files used for the selected item.
+* The message shows the expanded path: placeholders like `%ProjDir%` have been replaced. Verify that this expanded path is where your file actually is. The Source descr tab of the Detail Pages lists all files used for the selected item.
 * If the path is right but the declared attributes do not match the file contents (wrong attribute name, wrong value type), you get a read error instead. Check the storage-specific pages from [Module 2A](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2A,-Loading-different-data-sources) for the correct configuration per format.
 
 In recent GUI versions a red database badge on the TreeView item also signals a read error on an external source.
@@ -169,11 +169,11 @@ In recent GUI versions a red database badge on the TreeView item also signals a 
 
 When the error is not obvious from the message alone, work systematically instead of changing things at random:
 
-1. **Read the whole message.** GeoDMS messages are wordy but precise: they name the items, units, value types and files involved. Most errors are solved by reading the message twice.
-2. **Find the origin.** Use *Step up to FailReason* (F2) and *Run up to Causa Prima* (Shift+F2) to walk to the item where the error actually occurs. Fix that one first; the downstream errors usually disappear with it.
-3. **Update items bottom-up.** Select a supplier of the failing item in the TreeView and update it separately: *Update TreeItem* (Ctrl+U) or *Update Subtree* (Ctrl+T) from the pop-up menu. Then open it in a table or map view and check whether the intermediate values are what you expect. Working upward from the sources, the first item with wrong or missing values marks the broken step.
-4. **Inspect individual values.** In a [Table View](https://github.com/ObjectVision/GeoDMS/wiki/Table-View), double-click a cell to open the [ValueInfo](https://github.com/ObjectVision/GeoDMS/wiki/ValueInfo) window: it traces how that one value was calculated, step by step, back to the source data.
-5. **Make a small test item.** Next to a suspect expression, configure a temporary item that calculates only a part of it:
+1. Read the whole message. GeoDMS messages are wordy but precise: they name the items, units, value types and files involved. Most errors are solved by reading the message twice.
+2. Find the origin. Use *Step up to FailReason* (F2) and *Run up to Causa Prima* (Shift+F2) to walk to the item where the error actually occurs. Fix that one first; the downstream errors usually disappear with it.
+3. Update items bottom-up. Select a supplier of the failing item in the TreeView and update it separately: *Update TreeItem* (Ctrl+U) or *Update Subtree* (Ctrl+T) from the pop-up menu. Then open it in a table or map view and check whether the intermediate values are what you expect. Working upward from the sources, the first item with wrong or missing values marks the broken step.
+4. Inspect individual values. In a [Table View](https://github.com/ObjectVision/GeoDMS/wiki/Table-View), double-click a cell to open the [ValueInfo](https://github.com/ObjectVision/GeoDMS/wiki/ValueInfo) window: it traces how that one value was calculated, step by step, back to the source data.
+5. Make a small test item. Next to a suspect expression, configure a temporary item that calculates only a part of it:
 
    ```
    // suspect: attribute<float32> result (city) := f(a) / g(b);
@@ -182,13 +182,13 @@ When the error is not obvious from the message alone, work systematically instea
    ```
 
    View both in a table. This splits one hard question (why is `result` wrong?) into two easy ones. Remove the test items when you are done.
-6. **Use the code analysis tools.** Via the main menu (*Tools > Code analysis...*) or the TreeView pop-up menu you can mark items for dependency analysis: *set source* (Alt+K) highlights all items that **use** the selected item, *set target* (Alt+B) highlights all items **needed to calculate** it. With *add target* (Alt+N) you add extra targets, and *clear target* resets the selection. The involved items are indicated in the TreeView. This is a quick way to see how an error can propagate, and which suppliers to inspect.
-7. **Watch the EventLog.** Warnings that do not fail an item still show up here, and they often explain surprising results. Use the filter tools to select message categories or to filter on a text part.
-8. **Keep the edit-reload loop short.** *Open in Editor* (Ctrl+E) opens the configuration file of the selected item in your text editor, at the right file. After saving your fix, *Reopen current Configuration* (Alt+R) reloads it and reactivates the item you were looking at.
+6. Use the code analysis tools. Via the main menu (*Tools > Code analysis...*) or the TreeView pop-up menu you can mark items for dependency analysis: *set source* (Alt+K) highlights all items that use the selected item, *set target* (Alt+B) highlights all items needed to calculate it. With *add target* (Alt+N) you add extra targets, and *clear target* resets the selection. The involved items are indicated in the TreeView. This is a quick way to see how an error can propagate, and which suppliers to inspect.
+7. Watch the EventLog. Warnings that do not fail an item still show up here, and they often explain surprising results. Use the filter tools to select message categories or to filter on a text part.
+8. Keep the edit-reload loop short. *Open in Editor* (Ctrl+E) opens the configuration file of the selected item in your text editor, at the right file. After saving your fix, *Reopen current Configuration* (Alt+R) reloads it and reactivates the item you were looking at.
 
 ## debugging indirect expressions
 
-Once you start using templates and indirect expressions ([[Module 3, Meta scripting ‐ templates and for_each]]), debugging gets one extra layer: an error message refers to the *generated* direct expression, not to the indirect expression as written in your file. The first thing to check is then **General > CalculationRule** in the Detail Page, which shows the generated expression. Module 3 has a dedicated *be aware: debugging* box on this, and the main wiki page [error tracking in indirect expressions](https://github.com/ObjectVision/GeoDMS/wiki/Error-tracking-in-indirect-expressions) works out a real-world example.
+Once you start using templates and indirect expressions ([[Module 3, Meta scripting ‐ templates and for_each]]), debugging gets one extra layer: an error message refers to the *generated* direct expression, not to the indirect expression as written in your file. The first thing to check is then General > CalculationRule in the Detail Page, which shows the generated expression. Module 3 has a dedicated *be aware: debugging* box on this, and the main wiki page [error tracking in indirect expressions](https://github.com/ObjectVision/GeoDMS/wiki/Error-tracking-in-indirect-expressions) works out a real-world example.
 
 ## try it yourself!
 
@@ -221,17 +221,17 @@ container debugging
 }
 ```
 
-This configuration contains **four deliberate errors**: one syntax error, one reference error, one metric mismatch and one domain mismatch. Find and fix them one by one:
+This configuration contains four deliberate errors: one syntax error, one reference error, one metric mismatch and one domain mismatch. Find and fix them one by one:
 
 1. The syntax error blocks loading, so it surfaces first. Read the parser message, note that the reported position is just after the real mistake, and fix it.
-2. Reopen the configuration and open the three items under `results` one by one (a table view for the attributes, double-click for the parameter). Each fails with one of the messages from this module. For every red item, read the **FailReason** on the General detail page and correct the configuration. Reopen with Alt+R after each fix.
+2. Reopen the configuration and open the three items under `results` one by one (a table view for the attributes, double-click for the parameter). Each fails with one of the messages from this module. For every red item, read the FailReason on the General detail page and correct the configuration. Reopen with Alt+R after each fix.
 3. When everything is fixed: `dist_copy` shows the same values as `city/dist`, `total_distance` is `206000` (in meters) or `206` (if you declared it in km), and `visitors_plus` shows `130, 90, 270`.
 
 Try it yourself first; the fixes are listed below.
 
 <br>
 
-**Solution**: (1) add the missing `;` after `unit<float32> km := 1000.0 * meter`. (2) `dist` is not visible from `results`; use the path `city/dist`. (3) `sum(city/dist)` produces a value in `km`; declare `parameter<km>`, or keep `parameter<meter>` and convert with `sum(city/dist)[meter]`. (4) `shop/visitors + 10f` has domain `shop`; declare `visitors_plus` with domain `(shop)` instead of `(city)`.
+Solution: (1) add the missing `;` after `unit<float32> km := 1000.0 * meter`. (2) `dist` is not visible from `results`; use the path `city/dist`. (3) `sum(city/dist)` produces a value in `km`; declare `parameter<km>`, or keep `parameter<meter>` and convert with `sum(city/dist)[meter]`. (4) `shop/visitors + 10f` has domain `shop`; declare `visitors_plus` with domain `(shop)` instead of `(city)`.
 
 ---
 

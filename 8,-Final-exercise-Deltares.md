@@ -5,7 +5,7 @@
 
 ### Background
 
-The Netherlands is divided into **dike ring areas** (*dijkringgebieden*): polders or regions protected by a connected system of flood defences. For each area, a **flood hazard zonation** (*overstromingsgevaarzonering*) classifies the land surface into six categories based on the expected flood depth and flow velocity if the defences were to fail:
+The Netherlands is divided into dike ring areas (*dijkringgebieden*): polders or regions protected by a connected system of flood defences. For each area, a flood hazard zonation (*overstromingsgevaarzonering*) classifies the land surface into six categories based on the expected flood depth and flow velocity if the defences were to fail:
 
 | Code | Label | Meaning |
 |------|-------|---------|
@@ -36,7 +36,7 @@ Open `exercise.dms` in the GeoDMS GUI and explore the source data before writing
 
 ### Task 1: Total area per dike ring  *(Module 2 + 1c)*
 
-In `Analyse/Dijkringen`, calculate the total area of each dike ring in **km²**.
+In `Analyse/Dijkringen`, calculate the total area of each dike ring in km².
 
 The skeleton already shows how to compute the area in m²:
 ```
@@ -52,7 +52,7 @@ Open `Dijkringen` in a table view. Which dike ring area is the largest?
 
 ### Task 2: Hazard class area for one class  *(Module 1c)*
 
-Calculate the area (in m²) and the **share** (fraction 0–1) of one hazard class of your choice within each dike ring. The skeleton shows this for `Zeer_gevaarlijk`; use a different class.
+Calculate the area (in m²) and the share (fraction 0–1) of one hazard class of your choice within each dike ring. The skeleton shows this for `Zeer_gevaarlijk`; use a different class.
 
 Tip: to select cells of a specific class, use a boolean condition:
 ```
@@ -97,7 +97,7 @@ The result should be a container `HazardByClass` with six sub-containers, one pe
 
 ### Task 6: Weighted risk score  *(Advanced)*
 
-Using the six shares from Task 5, calculate a single **weighted risk score** per dike ring:
+Using the six shares from Task 5, calculate a single weighted risk score per dike ring:
 
 ```
 risk_score = sum over all classes of (class_index × share_of_class)

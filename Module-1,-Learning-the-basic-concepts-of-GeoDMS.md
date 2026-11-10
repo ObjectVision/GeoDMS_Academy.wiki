@@ -6,26 +6,26 @@
 
 In [[Module 0|Module 0, Install GeoDMS GUI and setup a configuration]] you installed the GeoDMS and opened a configuration file. Now it is time to understand what is actually in such a file and how to write your own calculations.
 
-A GeoDMS configuration file describes your entire model in plain text: which data to read, how to calculate results from it, and how to visualise those results. Everything is written as **tree items** in a hierarchical structure. When you open a configuration file in the GUI, this hierarchy appears in the tree view on the left.
+A GeoDMS configuration file describes your entire model in plain text: which data to read, how to calculate results from it, and how to visualise those results. Everything is written as tree items in a hierarchical structure. When you open a configuration file in the GUI, this hierarchy appears in the tree view on the left.
 
 This module introduces the three building blocks that appear in every GeoDMS configuration:
 
-* **data items**: the items that hold actual values (numbers, strings, coordinates)
-* **structuring items**: containers and units that organise data items into a logical tree
-* **expressions**: the calculation rules that derive new values from existing ones
+* data items: the items that hold actual values (numbers, strings, coordinates)
+* structuring items: containers and units that organise data items into a logical tree
+* expressions: the calculation rules that derive new values from existing ones
 
 Modules 1a through 1e build on these concepts and go deeper into naming conventions, units, multi-domain calculations, visualisation, and reading errors and debugging. You do not need to read them in order, but if this is your first time with the GeoDMS, working through them front to back is recommended.
 
 ## data items
 
-Data items in the GeoDMS are either **attributes** or **parameters**.
+Data items in the GeoDMS are either attributes or parameters.
 
-An **attribute** describes a property of a set of entities. Think of a table: the rows represent the entities, and each column is an attribute. Each attribute therefore has:
+An attribute describes a property of a set of entities. Think of a table: the rows represent the entities, and each column is an attribute. Each attribute therefore has:
 
-* a **[domain unit](https://geodms.nl/docs/domain-unit.html)**: the entity set (the table). For example, a dataset of the 12 Dutch provinces. This domain unit defines how many rows there are and their order. Each attribute of this domain unit describes a property of each province: its name, population, surface area, or geometry.
-* a **[values unit](https://geodms.nl/docs/values-unit.html)**: defines how to interpret the values of the attribute: the value type (e.g. integer, string, coordinates) and optionally a metric (e.g. metres, euros).
+* a [domain unit](https://geodms.nl/docs/domain-unit.html): the entity set (the table). For example, a dataset of the 12 Dutch provinces. This domain unit defines how many rows there are and their order. Each attribute of this domain unit describes a property of each province: its name, population, surface area, or geometry.
+* a [values unit](https://geodms.nl/docs/values-unit.html): defines how to interpret the values of the attribute: the value type (e.g. integer, string, coordinates) and optionally a metric (e.g. metres, euros).
 
-A **parameter** is a data item with exactly one value, in effect a domain unit of one row. No domain unit needs to be configured for a parameter.
+A parameter is a data item with exactly one value, in effect a domain unit of one row. No domain unit needs to be configured for a parameter.
 
 The following example shows four attributes for a province domain unit. Note that `nr_inh` and `m2` are user-defined values units (covered in detail in [Module 1b](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-1b,-Learning-the-basic-concepts-of-GeoDMS,-understanding-units)):
 

@@ -54,7 +54,7 @@ So 173 million options connect 14.4 million OD pairs, and 2.5 million of those p
 
 The code below keeps the Dutch names the model had at that commit. A small glossary: *tellingen* = counts, *rijen* = rows, *paren* = pairs, *soort* = kind, *groep* = group, *keten* = chain, *OV* = public transport, *blok* = block, *moment* = departure moment, *uitvoermap* = output folder.
 
-One property of the data makes both implementations simple: **every origin belongs to exactly one block**, so every OD pair occurs in one block only. The counts of the blocks can just be added up. Only the union over the four departure moments needs care, and that union stays within a block.
+One property of the data makes both implementations simple: every origin belongs to exactly one block, so every OD pair occurs in one block only. The counts of the blocks can just be added up. Only the union over the four departure moments needs care, and that union stays within a block.
 
 ## the Python implementation
 
@@ -293,7 +293,7 @@ Things to notice:
 * The conditions are `bool` attributes on `R`, computed for all rows at once.
 * [union_data](https://github.com/ObjectVision/GeoDMS/wiki/Union_data)`(classification, ...)` fills the table of the kinds (`Rijen`) and the table of the groups (`Paren_Telling`) with one value per element, in the order of the classification: the counterpart of a Python list. Each value is a parameter, and a parameter fills one element.
 * The first value is the total, `#R` or `#Paren`: the number of elements of a `uint64` domain unit, so already a `uint64`. The others count the `true` values of a condition with `sum_uint64`, which sums a `bool` attribute straight into a `uint64`.
-* An OD pair becomes **one element of `OD_code`**, the combined domain of origins and destinations made with [combine_unit_uint64](https://github.com/ObjectVision/GeoDMS/wiki/combine_unit_uint8_16_32_64)`(Places, Places)`. [combine_data](https://github.com/ObjectVision/GeoDMS/wiki/Combine_data) relates every row to the element of its pair, so `OD_key` is a relation, not a number computed by hand from two indices, and no conversion is needed. [unique](https://github.com/ObjectVision/GeoDMS/wiki/Unique) makes a new domain unit with one element per distinct pair; its attribute `values` holds the pair as an `OD_code`. [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/Rlookup) relates each row to its pair, and [any](https://github.com/ObjectVision/GeoDMS/wiki/Any)`(condition, relation)` tells per pair whether at least one of its rows meets the condition: the counterpart of adding a pair to a set under a condition.
+* An OD pair becomes one element of `OD_code`, the combined domain of origins and destinations made with [combine_unit_uint64](https://github.com/ObjectVision/GeoDMS/wiki/combine_unit_uint8_16_32_64)`(Places, Places)`. [combine_data](https://github.com/ObjectVision/GeoDMS/wiki/Combine_data) relates every row to the element of its pair, so `OD_key` is a relation, not a number computed by hand from two indices, and no conversion is needed. [unique](https://github.com/ObjectVision/GeoDMS/wiki/Unique) makes a new domain unit with one element per distinct pair; its attribute `values` holds the pair as an `OD_code`. [rlookup](https://github.com/ObjectVision/GeoDMS/wiki/Rlookup) relates each row to its pair, and [any](https://github.com/ObjectVision/GeoDMS/wiki/Any)`(condition, relation)` tells per pair whether at least one of its rows meets the condition: the counterpart of adding a pair to a set under a condition.
 
 ### per block: the union over the moments
 
@@ -377,7 +377,7 @@ container OD_Tellingen
 
 The output step computes 450 blocks with four departure moments each; the full results of all of them would never fit in memory together. The model therefore puts the results of each departure moment and of each block behind a *fence*, a [PhaseContainer](https://github.com/ObjectVision/GeoDMS/wiki/PhaseContainer): once a phase is finished, its large intermediate results can be freed, and only what the request still needs is kept. Here that is small: per moment the five row counts and the pairs (about 32 thousand per block) with six flags, per block twelve numbers per moment.
 
-The intermediate results behind the fences exist only while the blocks are being computed. So the counts are requested **together with** the CSV files, in one item (it is in the skeleton above):
+The intermediate results behind the fences exist only while the blocks are being computed. So the counts are requested together with the CSV files, in one item (it is in the skeleton above):
 
 ```
 parameter<string> OUTPUT_Generate_PublicTransport_fullOD_long_CSVFiles :=
@@ -409,8 +409,8 @@ This is also the price of the GeoDMS implementation: it cannot count output that
 
 All measurements were made on 4 October 2026 on one workstation: AMD Ryzen 9 7950X (16 cores, 32 threads), 128 GB RAM, Windows 11, Python 3.14.5 and GeoDMS 20.22.1. The machine was busy with another run of the same model at the same time, so the absolute times vary with the load (the average CPU load during the measurements was 28 to 96%, including the measured process). The CSV files were in the operating system's file cache, so reading them cost almost no disk time.
 
-* **Python**: `time.perf_counter` (wall time) and `time.process_time` (CPU time) around the function `blok` of the script, for each block in the worker processes and for the whole run in the main process, and `psutil` for the peak memory of the workers. To separate reading and parsing from counting, the same files were also only read (bytes), and only parsed (`csv.reader`, without counting).
-* **GeoDMS**: the log file of a `GeoDmsRun` call (option `/L`) contains a line per operation with the item and its duration, for example
+* Python: `time.perf_counter` (wall time) and `time.process_time` (CPU time) around the function `blok` of the script, for each block in the worker processes and for the whole run in the main process, and `psutil` for the peak memory of the workers. To separate reading and parsing from counting, the same files were also only read (bytes), and only parsed (`csv.reader`, without counting).
+* GeoDMS: the log file of a `GeoDmsRun` call (option `/L`) contains a line per operation with the item and its duration, for example
 
   ```
   2026-10-04 13:33:48[17][.][performance]oper unique [[/NetworkSetup/ConfigurationPerBlock/Block_1of450/.../Tellingen/Paren]]: 3.8ms
@@ -427,7 +427,7 @@ Block 1, four departure moments, 393,886 rows, in seconds; the fastest and the m
 | read the four files (53 MB, from the file cache) | 0.02 / 0.03 | – |
 | parse the CSV text | 0.41 / 0.57 | – |
 | the counts themselves | 0.32 / 0.46 | 0.053 / 0.054 |
-| **total** | **0.73 / 1.03** | **0.053 / 0.054** |
+| total | 0.73 / 1.03 | 0.053 / 0.054 |
 
 The Python times of the counts are the full script minus parsing alone. The slowest Python run took 1.71 s, at a machine load of 96%.
 
@@ -448,16 +448,16 @@ All 450 blocks, 1,800 files, 23.3 GB, 173,000,050 rows:
 
 ### where the difference comes from
 
-1. **Reading and parsing.** Of each 31-column row, Python makes new string objects for every field and uses five. That was about 35 to 55% of its time. The GeoDMS reads nothing: the counts use arrays the output step already holds.
-2. **Types.** Python identifies an OD pair by a tuple of two strings, which it allocates, hashes and stores per row in up to four sets. In the GeoDMS a pair is one element of the combined domain `OD_code`, stored as one 8-byte integer, and `unique` over 98 thousand integers takes a few milliseconds.
-3. **Interpretation.** The Python loop executes a dozen interpreted operations per row; a GeoDMS operator is one compiled loop over a typed array. For the counting itself, the GeoDMS was 6 to 9 times faster on the same rows; including the parsing that it does not need, 14 to 19 times.
-4. **Parallelism at a different grain.** Python runs independent blocks in separate processes; the GeoDMS runs operations, and segments of large operations, in threads. The output step keeps all cores busy anyway, so the counts add no wall time worth mentioning.
+1. Reading and parsing: of each 31-column row, Python makes new string objects for every field and uses five. That was about 35 to 55% of its time. The GeoDMS reads nothing: the counts use arrays the output step already holds.
+2. Types: Python identifies an OD pair by a tuple of two strings, which it allocates, hashes and stores per row in up to four sets. In the GeoDMS a pair is one element of the combined domain `OD_code`, stored as one 8-byte integer, and `unique` over 98 thousand integers takes a few milliseconds.
+3. Interpretation: the Python loop executes a dozen interpreted operations per row; a GeoDMS operator is one compiled loop over a typed array. For the counting itself, the GeoDMS was 6 to 9 times faster on the same rows; including the parsing that it does not need, 14 to 19 times.
+4. Parallelism at a different grain: Python runs independent blocks in separate processes; the GeoDMS runs operations, and segments of large operations, in threads. The output step keeps all cores busy anyway, so the counts add no wall time worth mentioning.
 
 ### what to take from this
 
-* **Count where the data is.** When the data is in memory anyway, a summary in the model costs a few dozen lines of configuration and, here, well under 1% of the output step. It is made in every run, it is always consistent with the output, and it is traceable like any other item.
-* **A short script is right for data that already exists.** One minute on 8 cores for 173 million rows of text is fine for a one-off or retrospective check. Stream the rows, keep the memory per worker small, and run independent files in parallel. When you have to read the same output often, a binary column format such as parquet ([[Module 2D, GeoDMS and Python]]) or a native GeoDMS format ([[Module 2C, GeoDMS own data formats]]) avoids most of the parsing.
-* **Two implementations are also a test.** The Python script and the GeoDMS code were written separately from the same definitions. For block 1 they gave identical counts, which checks both.
+* Count where the data is. When the data is in memory anyway, a summary in the model costs a few dozen lines of configuration and, here, well under 1% of the output step. It is made in every run, it is always consistent with the output, and it is traceable like any other item.
+* A short script is right for data that already exists. One minute on 8 cores for 173 million rows of text is fine for a one-off or retrospective check. Stream the rows, keep the memory per worker small, and run independent files in parallel. When you have to read the same output often, a binary column format such as parquet ([[Module 2D, GeoDMS and Python]]) or a native GeoDMS format ([[Module 2C, GeoDMS own data formats]]) avoids most of the parsing.
+* Two implementations are also a test. The Python script and the GeoDMS code were written separately from the same definitions. For block 1 they gave identical counts, which checks both.
 
 ## try it yourself!
 

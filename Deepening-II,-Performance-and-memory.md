@@ -10,13 +10,13 @@ This page is supplementary material; it assumes you have completed [[Module 2C, 
 
 ## what you get for free
 
-**Lazy evaluation.** The GeoDMS treats your model as a dependency tree: every data item declares, through its expression, which source data and other items it is calculated from. Calculations are demand driven: only the items you actually request (view in the GUI, export, or update from the command line) are calculated, together with the suppliers they depend on. Items that nothing asks for are never computed. You never specify a calculation order; the engine derives it from the dependencies. See [Calculation management](https://github.com/ObjectVision/GeoDMS/wiki/Calculation-management).
+Lazy evaluation: the GeoDMS treats your model as a dependency tree: every data item declares, through its expression, which source data and other items it is calculated from. Calculations are demand driven: only the items you actually request (view in the GUI, export, or update from the command line) are calculated, together with the suppliers they depend on. Items that nothing asks for are never computed. You never specify a calculation order; the engine derives it from the dependencies. See [Calculation management](https://github.com/ObjectVision/GeoDMS/wiki/Calculation-management).
 
-**Reuse within a session.** Once calculated, results are kept and reused; nothing is computed twice within a session. Results are invalidated only when the expressions they (directly or indirectly) depend on change, or when their source data changes. After such a change, only the invalidated part of the tree is recalculated. See [Update Mechanism](https://github.com/ObjectVision/GeoDMS/wiki/Update-Mechanism).
+Reuse within a session: once calculated, results are kept and reused; nothing is computed twice within a session. Results are invalidated only when the expressions they (directly or indirectly) depend on change, or when their source data changes. After such a change, only the invalidated part of the tree is recalculated. See [Update Mechanism](https://github.com/ObjectVision/GeoDMS/wiki/Update-Mechanism).
 
-**Multi-threading.** The GeoDMS performs multiple calculation steps simultaneously, using multiple cores. This is enabled by default; the settings are described [below](#multithreading-settings-in-the-gui). See [Multi Tasking](https://github.com/ObjectVision/GeoDMS/wiki/Multi-Tasking).
+Multi-threading: the GeoDMS performs multiple calculation steps simultaneously, using multiple cores. This is enabled by default; the settings are described [below](#multithreading-settings-in-the-gui). See [Multi Tasking](https://github.com/ObjectVision/GeoDMS/wiki/Multi-Tasking).
 
-**Tiled processing.** By default, the GeoDMS splits data into segments (tiles) of 256x256 cells for two-dimensional grid data, and 65536 rows for one-dimensional data. Most operators can process data tile by tile, in parallel, and can pipeline tiles from one operation to the next. This means a calculation over a large grid does not need to hold the full grid in memory at once. See [GeoDMS Default Tiling](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-Default-Tiling).
+Tiled processing: by default, the GeoDMS splits data into segments (tiles) of 256x256 cells for two-dimensional grid data, and 65536 rows for one-dimensional data. Most operators can process data tile by tile, in parallel, and can pipeline tiles from one operation to the next. This means a calculation over a large grid does not need to hold the full grid in memory at once. See [GeoDMS Default Tiling](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-Default-Tiling).
 
 On top of this, the engine rewrites calculation rules symbolically to remove redundant steps and optimizes the order of the calculation steps. In short: you describe *what* to calculate, the engine decides *how*.
 
@@ -35,8 +35,8 @@ Let us make that tangible. A 100 m grid covering the Dutch RD extent (x from 0 t
 
 Two rules of thumb follow directly from this table:
 
-* **Use the smallest integer type that fits.** A land use map with 40 classes fits comfortably in `uint8` (usable values 0 to 254, with 255 reserved as the missing value). Storing it as `uint32` costs four times the memory for no benefit. For yes/no masks there is even a `bool` type of 1 bit per cell, and `uint2` and `uint4` for very small class sets.
-* **Prefer `float32` over `float64` unless you need the precision.** `float32` gives about 7 significant digits, which is usually plenty for distances, densities and suitability scores, at half the memory of `float64`.
+* Use the smallest integer type that fits. A land use map with 40 classes fits comfortably in `uint8` (usable values 0 to 254, with 255 reserved as the missing value). Storing it as `uint32` costs four times the memory for no benefit. For yes/no masks there is even a `bool` type of 1 bit per cell, and `uint2` and `uint4` for very small class sets.
+* Prefer `float32` over `float64` unless you need the precision. `float32` gives about 7 significant digits, which is usually plenty for distances, densities and suitability scores, at half the memory of `float64`.
 
 ```
 // a land use map with 40 classes: uint8 is enough
@@ -50,11 +50,11 @@ The value type also matters for intermediate results: a long chain of `float64` 
 
 ## what you control: domains and source tiling
 
-**Choose your domain deliberately.** The domain unit determines the number of elements of every attribute on it. Work at the resolution that answers your question: if a result is needed at 500 m, aggregate early (for example with `mean` over a relation to the coarser grid, as you did with the relation to the COROP regions in Module 5) instead of dragging the fine grid through the whole model. The same goes for vector domains: a subset selection early in the chain means every subsequent step processes fewer rows.
+Choose your domain deliberately. The domain unit determines the number of elements of every attribute on it. Work at the resolution that answers your question: if a result is needed at 500 m, aggregate early (for example with `mean` over a relation to the coarser grid, as you did with the relation to the COROP regions in Module 5) instead of dragging the fine grid through the whole model. The same goes for vector domains: a subset selection early in the chain means every subsequent step processes fewer rows.
 
-**Match the tiling of your source files.** The GeoDMS reads grid files in its internal 256x256 tiles. If a large GeoTiff is stored as long strips instead of square blocks, filling each internal tile requires reading many strips, and the file ends up being read many times over. The GeoDMS warns about this in the eventlog with a *tilesize mismatch* message. The [GeoDMS Default Tiling](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-Default-Tiling) page shows the remedies: retile the source file with `gdal_translate`, or (from GeoDMS 20.1) leave the grid domain unbound so it adopts the file's native tiling. The difference is not subtle: a documented measurement on that page shows a `raster_merge` over 14 elevation tiles going from 4 minutes 48 seconds to 4 seconds after retiling.
+Match the tiling of your source files. The GeoDMS reads grid files in its internal 256x256 tiles. If a large GeoTiff is stored as long strips instead of square blocks, filling each internal tile requires reading many strips, and the file ends up being read many times over. The GeoDMS warns about this in the eventlog with a *tilesize mismatch* message. The [GeoDMS Default Tiling](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-Default-Tiling) page shows the remedies: retile the source file with `gdal_translate`, or (from GeoDMS 20.1) leave the grid domain unbound so it adopts the file's native tiling. The difference is not subtle: a documented measurement on that page shows a `raster_merge` over 14 elevation tiles going from 4 minutes 48 seconds to 4 seconds after retiling.
 
-**Only read and compute what is consumed.** The property `LazyCalculated = "True"` on a storage unit ensures that its data is only calculated when actually requested. This is particularly useful for a source unit with several derived attributes: requesting one derivation does not trigger reading or computing the others, and the source is only read for the tiles those attributes need.
+Only read and compute what is consumed. The property `LazyCalculated = "True"` on a storage unit ensures that its data is only calculated when actually requested. This is particularly useful for a source unit with several derived attributes: requesting one derivation does not trigger reading or computing the others, and the source is only read for the tiles those attributes need.
 
 ```
 unit<spoint> elevation
@@ -99,8 +99,8 @@ unit<uint32> base_data
 
 Two things to keep in mind:
 
-* **There is no automatic invalidation.** When source data or expressions upstream of a decoupled result change, re-running the write-container is a conscious step in your workflow. Make that step explicit, for instance one write-container per data layer, updated whenever that layer's inputs change.
-* **Decouple only stable intermediates**: source data integration and base layers that change rarely, not the parts of the model you are actively developing.
+* There is no automatic invalidation. When source data or expressions upstream of a decoupled result change, re-running the write-container is a conscious step in your workflow. Make that step explicit, for instance one write-container per data layer, updated whenever that layer's inputs change.
+* Decouple only stable intermediates: source data integration and base layers that change rarely, not the parts of the model you are actively developing.
 
 The payoff is iteration speed: while you develop or calibrate one part of a model, the parts you are not touching are read from disk. Decoupled files can also be shared with colleagues and shipped to users who only run the downstream part of a model.
 
@@ -114,7 +114,7 @@ The payoff is iteration speed: while you develop or calibrate one part of a mode
 | The eventlog shows a *tilesize mismatch* warning | The tiling of a source file diverges from the internal 256x256 tiling, causing repeated reads | Retile the source or let the grid domain adopt the file's native tiling, see [GeoDMS Default Tiling](https://github.com/ObjectVision/GeoDMS/wiki/GeoDMS-Default-Tiling) |
 | The machine becomes unresponsive during large calculations | Memory pressure | Use smaller value types, work on a coarser domain, or lower the memory flushing threshold (see below) |
 
-**Reading progress.** While a calculation runs, the [eventlog](https://github.com/ObjectVision/GeoDMS/wiki/Eventlog) shows progress messages on reading, calculating and writing data; its filter lets you select the *Calculation Progress* category. The statusbar at the bottom of the main window shows the number of items still to be calculated and the current memory usage. And after some longer calculation steps have run, the menu option *View > Calculation times* opens a *Calculation time overview* listing the slowest calculation steps of your session: a quick way to find out where the time actually goes.
+Reading progress: while a calculation runs, the [eventlog](https://github.com/ObjectVision/GeoDMS/wiki/Eventlog) shows progress messages on reading, calculating and writing data; its filter lets you select the *Calculation Progress* category. The statusbar at the bottom of the main window shows the number of items still to be calculated and the current memory usage. And after some longer calculation steps have run, the menu option *View > Calculation times* opens a *Calculation time overview* listing the slowest calculation steps of your session: a quick way to find out where the time actually goes.
 
 ## multithreading settings in the GUI
 

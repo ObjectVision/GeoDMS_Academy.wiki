@@ -4,7 +4,7 @@
 
 ## introduction
 
-In all previous modules you worked inside ready-made exercise projects: the folders existed, the configuration files were prepared, and the data was in place. In this module you leave that safety net behind and set up your **own project**, starting from an empty folder.
+In all previous modules you worked inside ready-made exercise projects: the folders existed, the configuration files were prepared, and the data was in place. In this module you leave that safety net behind and set up your own project, starting from an empty folder.
 
 The good news: a GeoDMS project is nothing more than a folder with plain text files. There is no project wizard and no hidden state. If you get the folder layout and a few placeholders right, everything else is the configuration language you already know.
 
@@ -12,9 +12,9 @@ The good news: a GeoDMS project is nothing more than a folder with plain text fi
 
 A GeoDMS project separates three kinds of content, each with its own location:
 
-1. **Configuration**: the `.dms` files describing your model. These live inside your project folder and belong in version control.
-2. **Source data**: read-only input files (shapefiles, GeoTiffs, CSVs). These are usually large, shared between projects, and kept outside the project folder.
-3. **Results**: everything the model writes (intermediate files, exports). These are reproducible and kept on a fast local drive, outside the project folder.
+1. Configuration: the `.dms` files describing your model. These live inside your project folder and belong in version control.
+2. Source data: read-only input files (shapefiles, GeoTiffs, CSVs). These are usually large, shared between projects, and kept outside the project folder.
+3. Results: everything the model writes (intermediate files, exports). These are reproducible and kept on a fast local drive, outside the project folder.
 
 A typical project folder looks like this:
 
@@ -26,7 +26,7 @@ C:/prj/MyProject/
 └── doc/                   project documentation (optional)
 ```
 
-The root configuration file is the file you open in the GeoDMS GUI (**File > Open Configuration**). The GeoDMS derives the project locations from it using **placeholders**:
+The root configuration file is the file you open in the GeoDMS GUI (File > Open Configuration). The GeoDMS derives the project locations from it using placeholders:
 
 | placeholder | meaning | default |
 |---|---|---|
@@ -35,7 +35,7 @@ The root configuration file is the file you open in the GeoDMS GUI (**File > Ope
 | `%LocalDataDir%` | base folder for (intermediate) results and exports | `C:/LocalData` |
 | `%LocalDataProjDir%` | project-specific subfolder of LocalDataDir | `%LocalDataDir%/%projName%` |
 
-Any `%placeholder%` in a `StorageName` is expanded to a physical path, so your configuration stays portable between machines. You already set `%SourceDataDir%` and `%LocalDataDir%` in [[Module 0, Install GeoDMS GUI and setup a configuration]] under **Settings > Local machine Options** in the GeoDMS GUI. See [Folders and Placeholders](https://github.com/ObjectVision/GeoDMS/wiki/Folders-and-Placeholders) for the full list.
+Any `%placeholder%` in a `StorageName` is expanded to a physical path, so your configuration stays portable between machines. You already set `%SourceDataDir%` and `%LocalDataDir%` in [[Module 0, Install GeoDMS GUI and setup a configuration]] under Settings > Local machine Options in the GeoDMS GUI. See [Folders and Placeholders](https://github.com/ObjectVision/GeoDMS/wiki/Folders-and-Placeholders) for the full list.
 
 **Project-specific placeholders**
 
@@ -51,7 +51,7 @@ container ConfigSettings
 }
 ```
 
-With this in place, `%MyDataDir%` can be used in every `StorageName` of your project. Each user can override the default value under **Settings > Config Options** in the GeoDMS GUI, which stores a machine-specific value in the Windows Registry. This is how projects with multiple users keep one shared configuration while everyone's data sits in different locations.
+With this in place, `%MyDataDir%` can be used in every `StorageName` of your project. Each user can override the default value under Settings > Config Options in the GeoDMS GUI, which stores a machine-specific value in the Windows Registry. This is how projects with multiple users keep one shared configuration while everyone's data sits in different locations.
 
 ## a minimal configuration
 
@@ -102,10 +102,10 @@ container MyProject
 
 Walking through it:
 
-* **Units** defines the base units and derived units with a metric, exactly as in Module 1b. Because `density` is declared as `inh_km2`, the GeoDMS checks that the expression actually produces inhabitants per square kilometre. Configure your units with metrics from day one; it costs one line per unit and catches calculation errors for free.
-* **Geography** configures the Dutch RD coordinate system (EPSG:28992) with its base unit and coordinate range, as explained in [How to configure a coordinate system](https://github.com/ObjectVision/GeoDMS/wiki/How-to-configure-a-coordinate-system). If your data uses another coordinate system, adjust the EPSG code and the range coordinates to the extent of your data.
-* **SourceData** reads one [ESRI Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile) with `gdal.vect`, following the pattern from Module 2A. The domain unit `province` gets its number of rows from the file.
-* **Results** calculates the surface of each polygon with the [area](https://github.com/ObjectVision/GeoDMS/wiki/Area) function, converts it to km², and derives a population density.
+* Units defines the base units and derived units with a metric, exactly as in Module 1b. Because `density` is declared as `inh_km2`, the GeoDMS checks that the expression actually produces inhabitants per square kilometre. Configure your units with metrics from day one; it costs one line per unit and catches calculation errors for free.
+* Geography configures the Dutch RD coordinate system (EPSG:28992) with its base unit and coordinate range, as explained in [How to configure a coordinate system](https://github.com/ObjectVision/GeoDMS/wiki/How-to-configure-a-coordinate-system). If your data uses another coordinate system, adjust the EPSG code and the range coordinates to the extent of your data.
+* SourceData reads one [ESRI Shapefile](https://github.com/ObjectVision/GeoDMS/wiki/ESRI-Shapefile) with `gdal.vect`, following the pattern from Module 2A. The domain unit `province` gets its number of rows from the file.
+* Results calculates the surface of each polygon with the [area](https://github.com/ObjectVision/GeoDMS/wiki/Area) function, converts it to km², and derives a population density.
 
 To test it before using your own data, copy `provincie.shp`, `provincie.dbf` and `provincie.shx` from one of the Academy data folders (for example `GeoDMS_Academy-main/basics_understanding_units/data`) into `%SourceDataDir%/MyProject/`. Then open `MyProject.dms` in the GUI, double-click `geometry` for a map view, and double-click `density` for a table view.
 
@@ -131,11 +131,11 @@ container Geography
 
 The skeleton above fits in one file. Real projects grow, and a few habits keep them manageable:
 
-* **Keep SourceData reads separate from calculations.** Everything that reads a file goes in `SourceData`; everything derived goes in `Results` (or `Analyses`). It stays immediately clear which items are inputs and which are model output, and you can swap a data source without touching the model logic.
-* **Split the configuration into thematic files.** When the root file gets long, move branches like `Units`, `Geography` and `SourceData` to their own `.dms` files and pull them in with `#include <Units.dms>`. Included files go in the subfolder named after the including configuration file, so files included from `cfg/MyProject.dms` live in `cfg/MyProject/`. See [Include](https://github.com/ObjectVision/GeoDMS/wiki/Include).
-* **Put the configuration under version control from day one.** Configuration files are plain text, so git handles them perfectly. Initialise a repository in your project folder and commit the `cfg` folder. Keep source data and `%LocalDataDir%` out of the repository; they are large, and results are reproducible from the configuration.
-* **Decouple stable intermediates when runs get slow.** Once part of your model is stable (source data integration, base layers), write its results to disk with the native formats from Module 2C and let the rest of the model read from there. Which items are decoupled is declared in the configuration itself, so it is visible and versioned. See [Strategic decoupling](https://github.com/ObjectVision/GeoDMS/wiki/Strategic-decoupling) for when and how.
-* **Follow the naming conventions.** Lowercase keywords, singular object names, `_rel` suffix for relations, meaningful item names. See [Naming conventions](https://github.com/ObjectVision/GeoDMS/wiki/Naming-conventions) and [Good scripting practices](https://github.com/ObjectVision/GeoDMS/wiki/Good-scripting-practices).
+* Keep SourceData reads separate from calculations. Everything that reads a file goes in `SourceData`; everything derived goes in `Results` (or `Analyses`). It stays immediately clear which items are inputs and which are model output, and you can swap a data source without touching the model logic.
+* Split the configuration into thematic files. When the root file gets long, move branches like `Units`, `Geography` and `SourceData` to their own `.dms` files and pull them in with `#include <Units.dms>`. Included files go in the subfolder named after the including configuration file, so files included from `cfg/MyProject.dms` live in `cfg/MyProject/`. See [Include](https://github.com/ObjectVision/GeoDMS/wiki/Include).
+* Put the configuration under version control from day one. Configuration files are plain text, so git handles them perfectly. Initialise a repository in your project folder and commit the `cfg` folder. Keep source data and `%LocalDataDir%` out of the repository; they are large, and results are reproducible from the configuration.
+* Decouple stable intermediates when runs get slow. Once part of your model is stable (source data integration, base layers), write its results to disk with the native formats from Module 2C and let the rest of the model read from there. Which items are decoupled is declared in the configuration itself, so it is visible and versioned. See [Strategic decoupling](https://github.com/ObjectVision/GeoDMS/wiki/Strategic-decoupling) for when and how.
+* Follow the naming conventions. Lowercase keywords, singular object names, `_rel` suffix for relations, meaningful item names. See [Naming conventions](https://github.com/ObjectVision/GeoDMS/wiki/Naming-conventions) and [Good scripting practices](https://github.com/ObjectVision/GeoDMS/wiki/Good-scripting-practices).
 
 ## try it yourself!
 
